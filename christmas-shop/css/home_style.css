@@ -6,6 +6,14 @@
   font-weight: 400;
   src: url('../fonts/montserrat-v29-latin-regular.woff2') format('woff2');
 }
+/* allura-regular - latin */
+@font-face {
+  font-display: swap;
+  font-family: 'Allura';
+  font-style: normal;
+  font-weight: 400;
+  src: url('../fonts/allura-v21-latin-regular.woff2') format('woff2');
+}
 html{
   box-sizing: border-box;
   scroll-behavior: smooth;
@@ -88,4 +96,57 @@ body{
 }
 .header-container_menu-list-item:nth-child(4){
   width: 112px;
+}
+.main{
+  background: #ff4646;
+  border-radius: 20px 20px 0 0;
+}
+.section-hero{
+  background-image: url(../img/font_hero.png);
+  background-position: center;
+  background-size: cover;
+  border-radius: 20px 20px 0 0;
+  padding: 60px 8px;
+  width: 1440px;
+  height: 524px;
+}
+.section-hero-container{
+  margin: 0 auto;
+  padding: 60px 0px;
+  width: 426px;
+  height: 404px;
+  max-width: 426px;
+}
+.section-hero-container_caption{
+  margin-top: 0;
+  margin-bottom: 3%;
+  font: 400 24px/100% 'Allura';
+  letter-spacing: 0.05em;
+  text-align: center;
+  color: #fff;
+}
+.section-hero-container_header{
+  margin-top: 0;
+  margin-bottom: 3%;
+  font: 600 32px/150% 'Montserrat';
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  text-align: center;
+  color: #fff;
+}
+.section-hero-container_btn{
+  border-radius: 20px;
+  padding: 18px 31.5px;
+  width: 235px;
+  height: 56px;
+  background-color: #181c29;
+  font: 500 12px/130% 'Montserrat';
+  letter-spacing: 0.052em;
+  text-transform: uppercase;
+  text-align: center;
+  color: #fff;
+  margin-bottom: 2.8%;
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
 }
