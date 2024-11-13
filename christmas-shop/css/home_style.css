@@ -27,6 +27,7 @@ body{
   flex-wrap: wrap;
   width: 1440px;
   height: 3442px;
+  overflow-x: hidden;
 }
 .header{
   padding: 0px 8px;
@@ -201,4 +202,89 @@ body{
   width: 638px;
   height: 528px;
   background: url(../img/home-page_santa.png);
+}
+.section-slider{
+  padding: 60px 8px;
+  width: 1440px;
+  height: 488px;
+}
+.section-slider-container{
+  width: 1276px;
+  height: 368px;
+  max-width: 1277px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.3em;
+}
+.section-slider-container_title{
+  width: 426px;
+  height: 72px;
+  max-width: 426px;
+}
+.section-slider-container_title-caption{
+  font: 400 24px/100% 'Allura';
+  letter-spacing: 0.04em;
+  text-align: center;
+  color: #fff;
+  margin-top: 0;
+  margin-bottom: 3%;
+}
+.section-slider-container_title-header{
+  font: 600 24px/162% 'Montserrat';
+  letter-spacing: 0.162em;
+  text-transform: uppercase;
+  text-align: center;
+  color: #fff;
+  margin-top: 0;
+}
+.section-slider-container_row{
+  width: 1276px;
+  height: 200px;
+}
+.section-slider-container_row-slider{
+  width: 1993px;
+  height: 200px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.section-slider-container_row-slider-text{
+  font: 600 76.5px 'Montserrat';
+  letter-spacing: 0.055em;
+  text-transform: uppercase;
+  text-align: center;
+  color: #fff;
+}
+.section-slider-container_row-slider-img{
+  border-radius: 20px;
+  width: 200px;
+  height: 200px;
+}
+.section-slider-container_row-slider-img:nth-child(2){
+  background: url(../img/slider-img1.png);
+}
+.section-slider-container_row-slider-img:nth-child(4){
+  background: url(../img/slider-img2.png);
+}
+.section-slider-container_row-slider-img:nth-child(6){
+  background: url(../img/slider-img3.png);
+}
+.section-slider-container_row-slider-img:nth-child(8){
+  background: url(../img/slider-img4.png);
+}
+.section-slider-container_switch{
+  width: 1276px;
+  height: 56px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 1.3em;
+}
+.section-slider-container_switch-btn{
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 20px;
+  width: 56px;
+  height: 56px;
+  background-color: rgba(0, 125, 215, 0.0);
 }
