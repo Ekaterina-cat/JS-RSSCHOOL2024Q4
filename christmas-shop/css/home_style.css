@@ -383,3 +383,104 @@ body{
   color: #181c29;
   margin-top: 0;
 }
+.section-cta{
+  border-radius: 0 0 20px 20px;
+  padding: 60px 8px;
+  width: 1440px;
+  height: 668px;
+  background: url(../img/bg-snow.png), url(../img/bg-forest.png);
+  background-position: center;
+  background-size: 100%;
+}
+.section-cta-container{
+  border-radius: 20px;
+  padding: 60px 0px;
+  width: 1276px;
+  height: 548px;
+  max-width: 1276px;
+  margin: 0 auto;
+}
+.section-cta-container_content{
+  padding: 60px 0px;
+  width: 426px;
+  height: 428px;
+  max-width: 426px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6.3%;
+}
+.section-cta-container_content-header{
+  font: 600 24px/152% 'Montserrat';
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-align: center;
+  color: #fff;
+  margin-top: 0;
+  margin-bottom: 0;
+}
+.section-cta-container_content-btn{
+  border-radius: 20px;
+  padding: 19px 31.5px;
+  width: 235px;
+  height: 56px;
+  background: #181c29;
+  font: 500 12px/130% 'Montserrat';
+  letter-spacing: 0.052em;
+  text-transform: uppercase;
+  text-align: center;
+  color: #fff;
+}
+.section-cta-container_content-timer{
+  width: 426px;
+  height: 104px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.timer-title{
+  font: 400 24px/100% 'Allura';
+  letter-spacing: 0.05em;
+  text-align: center;
+  color: #fff;
+}
+.timer-block{
+  border-radius: 20px;
+  padding: 8px 12px 12px 12px;
+  width: 344px;
+  height: 72px;
+  background: rgba(255, 255, 255, 0.4);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 2%;
+}
+.timer-block_data{
+  width: 59.5px;
+  height: 52px;
+}
+.timer-block_data-num{
+  font: 600 24px/152% 'Montserrat';
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-align: center;
+  color: #fff;
+  margin-top: 0;
+  margin-bottom: 0;
+}
+.timer-block_data-dimension{
+  font: 600 12px/130% 'Montserrat';
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  text-align: center;
+  color: #fff;
+  margin-top: 0;
+  margin-bottom: 0;
+}
+.timer-block_line{
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  width: 20px;
+  height: 0px;
+  transform: rotate(90deg);
+}
