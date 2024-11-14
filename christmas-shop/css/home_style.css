@@ -29,6 +29,9 @@ body{
   height: 3442px;
   overflow-x: hidden;
 }
+
+/*Start Header */
+
 .header{
   padding: 0px 8px;
   width: 1440px;
@@ -98,10 +101,16 @@ body{
 .header-container_menu-list-item:nth-child(4){
   width: 112px;
 }
+
+/*End Header*/
+
 .main{
   background: #ff4646;
   border-radius: 20px 20px 0 0;
 }
+
+/*Start Section Hero*/
+
 .section-hero{
   background-image: url(../img/font_hero.png);
   background-position: center;
@@ -151,6 +160,11 @@ body{
   margin-left: auto;
   margin-right: auto;
 }
+
+/*End Section Hero*/
+
+/*Start Section About*/
+
 .section-about{
   padding: 60px 8px;
   width: 1440px;
@@ -203,6 +217,11 @@ body{
   height: 528px;
   background: url(../img/home-page_santa.png);
 }
+
+/*End Section About*/
+
+/*Start Section Slider*/
+
 .section-slider{
   padding: 60px 8px;
   width: 1440px;
@@ -288,6 +307,11 @@ body{
   height: 56px;
   background-color: rgba(0, 125, 215, 0.0);
 }
+
+/*End Section Slider*/
+
+/*Start Section Best Gifts*/
+
 .section-gifts{
   padding: 60px 8px;
   width: 1440px;
@@ -383,6 +407,11 @@ body{
   color: #181c29;
   margin-top: 0;
 }
+
+/*End Section Best Gifts*/
+
+/*Start Section CTA*/
+
 .section-cta{
   border-radius: 0 0 20px 20px;
   padding: 60px 8px;
@@ -484,6 +513,11 @@ body{
   height: 0px;
   transform: rotate(90deg);
 }
+
+/*End Section CTA*/
+
+/*Start Footer*/
+
 .footer{
   padding: 60px 8px;
   width: 1440px;
@@ -575,3 +609,5 @@ body{
   margin-top: 0;
   margin-bottom: 0;
 }
+
+/*End Footer*/
