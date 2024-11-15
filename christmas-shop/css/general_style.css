@@ -41,6 +41,7 @@ html{
 body{
   margin: 0 auto;
   flex-wrap: wrap;
+  width: 1440px;
   overflow-x: hidden;
 }
 .main{
