@@ -6,6 +6,22 @@
   font-weight: 400;
   src: url('../fonts/montserrat-v29-latin-regular.woff2') format('woff2');
 }
+/* montserrat-500 - latin */
+@font-face {
+  font-display: swap; 
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 500;
+  src: url('../fonts/montserrat-v29-latin-500.woff2') format('woff2');
+}
+/* montserrat-600 - latin */
+@font-face {
+  font-display: swap;
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 600;
+  src: url('../fonts/montserrat-v29-latin-600.woff2') format('woff2');
+}
 /* allura-regular - latin */
 @font-face {
   font-display: swap;
@@ -85,7 +101,7 @@ body{
   padding: 12px 20px;
   height: 40px;
   font: 600 12px/130% 'Montserrat';
-  letter-spacing: 0.05em;
+  letter-spacing: 0.038em;
   text-transform: uppercase;
   color: #181c29;
 }
@@ -123,9 +139,9 @@ body{
 .section-hero-container{
   margin: 0 auto;
   padding: 60px 0px;
-  width: 426px;
+  width: 430px;
   height: 404px;
-  max-width: 426px;
+  max-width: 430px;
 }
 .section-hero-container_caption{
   margin-top: 0;
@@ -138,8 +154,8 @@ body{
 .section-hero-container_header{
   margin-top: 0;
   margin-bottom: 3%;
-  font: 600 32px/150% 'Montserrat';
-  letter-spacing: 0.18em;
+  font: 600 31.9px/149% 'Montserrat';
+  letter-spacing: 0.185em;
   text-transform: uppercase;
   text-align: center;
   color: #fff;
@@ -150,8 +166,8 @@ body{
   width: 235px;
   height: 56px;
   background-color: #181c29;
-  font: 500 12px/130% 'Montserrat';
-  letter-spacing: 0.052em;
+  font: 600 11.8px/130% 'Montserrat';
+  letter-spacing: 0.05em;
   text-transform: uppercase;
   text-align: center;
   color: #fff;
@@ -206,6 +222,7 @@ body{
   text-transform: uppercase;
   color: #181c29;
   margin-top: 0;
+  margin-bottom: 4.5%;
 }
 .section-about-container_block-content_text{
   font: 400 16px/148% 'Montserrat';
@@ -235,7 +252,7 @@ body{
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 1.3em;
+  gap: 1.28em;
 }
 .section-slider-container_title{
   width: 426px;
@@ -251,8 +268,8 @@ body{
   margin-bottom: 3%;
 }
 .section-slider-container_title-header{
-  font: 600 24px/162% 'Montserrat';
-  letter-spacing: 0.162em;
+  font: 600 24px/152% 'Montserrat';
+  letter-spacing: 0.155em;
   text-transform: uppercase;
   text-align: center;
   color: #fff;
@@ -270,8 +287,8 @@ body{
   align-items: center;
 }
 .section-slider-container_row-slider-text{
-  font: 600 76.5px 'Montserrat';
-  letter-spacing: 0.055em;
+  font: 600 78px 'Montserrat';
+  letter-spacing: 0.02em;
   text-transform: uppercase;
   text-align: center;
   color: #fff;
@@ -298,7 +315,7 @@ body{
   height: 56px;
   display: flex;
   justify-content: flex-end;
-  gap: 1.3em;
+  gap: 1.2em;
 }
 .section-slider-container_switch-btn{
   border: 1px solid rgba(255, 255, 255, 0.4);
@@ -333,7 +350,7 @@ body{
   max-width: 426px;
 }
 .section-gifts-container_title-caption{
-  font: 400 24px/100% 'Allura';
+  font: 400 24px/102% 'Allura';
   letter-spacing: 0.05em;
   text-align: center;
   color: #fff;
@@ -342,7 +359,7 @@ body{
 }
 .section-gifts-container_title-header{
   font: 600 24px/152% 'Montserrat';
-  letter-spacing: 0.17em;
+  letter-spacing: 0.158em;
   text-transform: uppercase;
   text-align: center;
   color: #fff;
@@ -388,7 +405,7 @@ body{
   letter-spacing: 0.05em;
   text-transform: uppercase;
   margin-top: 0;
-  margin-bottom: 3.2%;
+  margin-bottom: 3.3%;
 }
 .card-title_color-first,
 .card-title_color-third{
@@ -402,7 +419,7 @@ body{
 }
 .card-content-text{
   font: 600 16px/152% 'Montserrat';
-  letter-spacing: 0.08em;
+  letter-spacing: 0.085em;
   text-transform: uppercase;
   color: #181c29;
   margin-top: 0;
@@ -438,16 +455,17 @@ body{
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 6.3%;
+  gap: 6.6%;
 }
 .section-cta-container_content-header{
   font: 600 24px/152% 'Montserrat';
-  letter-spacing: 0.16em;
+  letter-spacing: 0.158em;
   text-transform: uppercase;
   text-align: center;
   color: #fff;
   margin-top: 0;
   margin-bottom: 0;
+  height: 108px;
 }
 .section-cta-container_content-btn{
   border-radius: 20px;
@@ -455,8 +473,8 @@ body{
   width: 235px;
   height: 56px;
   background: #181c29;
-  font: 500 12px/130% 'Montserrat';
-  letter-spacing: 0.052em;
+  font: 600 11.8px/130% 'Montserrat';
+  letter-spacing: 0.05132em;
   text-transform: uppercase;
   text-align: center;
   color: #fff;
@@ -490,17 +508,18 @@ body{
   height: 52px;
 }
 .timer-block_data-num{
-  font: 600 24px/152% 'Montserrat';
+  font: 600 24px/151% 'Montserrat';
   letter-spacing: 0.16em;
   text-transform: uppercase;
   text-align: center;
   color: #fff;
   margin-top: 0;
   margin-bottom: 0;
+  padding-left: 3%;
 }
 .timer-block_data-dimension{
-  font: 600 12px/130% 'Montserrat';
-  letter-spacing: 0.05em;
+  font: 600 12px/132% 'Montserrat';
+  letter-spacing: 0.048em;
   text-transform: uppercase;
   text-align: center;
   color: #fff;
@@ -550,20 +569,21 @@ body{
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 8%;
+  gap: 8.2%;
 }
 .footer-container_contact-img{
   width: 80px;
   height: 80px;
 }
 .contact-data_info{
-  font: 600 24px/150% 'Montserrat';
-  letter-spacing: 0.166em;
+  font: 600 24px/152% 'Montserrat';
+  letter-spacing: 0.16em;
   text-transform: uppercase;
   text-align: center;
   color: #181c29;
   margin-top: 0;
   margin-bottom: 0;
+  padding-left: 1%;
 }
 .contact-data_destination{
   font: 600 16px/148% 'Montserrat';
