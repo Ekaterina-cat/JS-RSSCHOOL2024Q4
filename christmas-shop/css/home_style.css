@@ -9,7 +9,7 @@ body{
 /*Start Section Hero*/
 
 .section-hero{
-  background-image: url(../img/font_hero.png);
+  background-image: url(../img/font_hero.png), url(../img/bg-snow.png);
   background-position: center;
   background-size: cover;
   border-radius: 20px 20px 0 0;
@@ -62,6 +62,9 @@ body{
 /*Start Section About*/
 
 .section-about{
+  background-image: url(../img/bg-snow.png);
+  background-position: center;
+  background-size: cover;
   padding: 60px 8px;
   width: 1440px;
   height: 648px;
@@ -120,6 +123,9 @@ body{
 /*Start Section Slider*/
 
 .section-slider{
+  background-image: url(../img/bg-snow.png);
+  background-position: center;
+  background-size: cover;
   padding: 60px 8px;
   width: 1440px;
   height: 488px;
@@ -210,6 +216,9 @@ body{
 /*Start Section Best Gifts*/
 
 .section-gifts{
+  background-image: url(../img/bg-snow.png);
+  background-position: center;
+  background-size: cover;
   padding: 60px 8px;
   width: 1440px;
   height: 554px;
@@ -324,7 +333,7 @@ body{
   height: 668px;
   background: url(../img/bg-snow.png), url(../img/bg-forest.png);
   background-position: center;
-  background-size: 100%;
+  background-size: cover;
 }
 .section-cta-container{
   border-radius: 20px;
