@@ -96,6 +96,16 @@ body{
   background-color: #ecf3f8;
   display: flex;
   flex-direction: column;
+  overflow: hidden;
+}
+.block-cards_card:hover{
+  cursor: pointer;
+}
+.block-cards_card:hover > img{
+  transform: scale(1.2);
+}
+.block-cards_card > img{
+  transition: 1s;
 }
 .block-cards_card-title{
   border-radius: 20px;

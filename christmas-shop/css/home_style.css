@@ -256,10 +256,18 @@ body{
   width: 310px;
   height: 342px;
   background: #ecf3f8;
+  overflow: hidden;
+}
+.cards_card:hover{
+  cursor: pointer;
+}
+.cards_card:hover > .card-img{
+  transform: scale(1.2);
 }
 .card-img{
   width: 310px;
   height: 230px;
+  transition: 1s;
 }
 .card-img_first{
   background: url(../img/image_card1.png);
