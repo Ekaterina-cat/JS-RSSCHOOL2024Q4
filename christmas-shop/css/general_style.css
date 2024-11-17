@@ -73,6 +73,7 @@ body{
   display: flex;
   justify-content: space-between;
   align-items: center;
+  text-decoration: none;
 }
 .header-container_logo-img{
   width: 24px;
@@ -106,7 +107,10 @@ body{
   font: 600 12px/130% 'Montserrat';
   letter-spacing: 0.038em;
   text-transform: uppercase;
+}
+.header-menu_link{
   color: #181c29;
+  text-decoration: none;
 }
 .header-container_menu-list-item:nth-child(1){
   width: 78px;

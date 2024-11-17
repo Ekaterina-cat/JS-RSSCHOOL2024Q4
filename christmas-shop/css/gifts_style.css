@@ -1,6 +1,19 @@
 body{
   height: 1954px;
 }
+
+/*Start Header*/
+
+.menu-list-item_activ{
+  background-color: rgba(255, 70, 70, 0.1);
+}
+.header-menu_link-activ{
+  text-decoration: none;
+ color: #ff4646;
+}
+
+/*End Header*/
+
 .section-gifts{
   border-radius: 20px;
   padding: 60px 8px;
