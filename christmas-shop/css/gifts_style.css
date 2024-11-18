@@ -7,9 +7,13 @@ body{
 .menu-list-item_activ{
   background-color: rgba(255, 70, 70, 0.1);
 }
+.header-container_menu-list-item:nth-child(1):hover{
+  cursor: auto;
+}
 .header-menu_link-activ{
   text-decoration: none;
- color: #ff4646;
+  cursor: default;
+  color: #ff4646;
 }
 
 /*End Header*/
@@ -67,10 +71,18 @@ body{
   letter-spacing: 0.05em;
   text-transform: uppercase;
   color: #fff;
+  transition: 1s;
+}
+.gift-tab:hover{
+  cursor: pointer;
+  background-color: rgba(255, 255, 255, 0.2);
 }
 .gift-tab:nth-child(1){
   width: 65px;
   background-color: rgba(255, 255, 255, 0.2);
+}
+.gift-tab:nth-child(1):hover{
+  cursor: default;
 }
 .gift-tab:nth-child(2){
   width: 116px;
@@ -104,6 +116,9 @@ body{
 .block-cards_card:hover > img{
   transform: scale(1.2);
 }
+.block-cards_card:hover > .block-cards_card-title > .card-title-title{
+  color: #ff4646;
+}
 .block-cards_card > img{
   transition: 1s;
 }
@@ -127,6 +142,7 @@ body{
   text-transform: uppercase;
   color: #181c29;
   margin-top: 0;
+  transition: .7s;
 }
 .text-color-purple{
   color: #4361ff;

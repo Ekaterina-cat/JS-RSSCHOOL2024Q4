@@ -107,10 +107,12 @@ body{
   font: 600 12px/130% 'Montserrat';
   letter-spacing: 0.038em;
   text-transform: uppercase;
+  transition: 1s;
 }
 .header-menu_link{
   color: #181c29;
   text-decoration: none;
+  transition: 1s;
 }
 .header-container_menu-list-item:nth-child(1){
   width: 78px;
@@ -123,6 +125,13 @@ body{
 }
 .header-container_menu-list-item:nth-child(4){
   width: 112px;
+}
+.header-container_menu-list-item:hover{
+  cursor: pointer;
+  background-color: rgba(255, 70, 70, 0.1);
+}
+.header-container_menu-list-item:hover > .header-menu_link{
+  color: #ff4646;
 }
   
 /*End Header*/
@@ -162,6 +171,11 @@ body{
   flex-direction: column;
   align-items: center;
   gap: 8.2%;
+  text-decoration: none;
+}
+.footer-container_contact-data:hover > .contact-data_info,
+.footer-container_contact-data:hover > .contact-data_destination{
+  color: #ff4646;
 }
 .footer-container_contact-img{
   width: 80px;
@@ -176,6 +190,7 @@ body{
   margin-top: 0;
   margin-bottom: 0;
   padding-left: 1%;
+  transition: 1s;
 }
 .contact-data_destination{
   font: 600 16px/148% 'Montserrat';
@@ -185,6 +200,7 @@ body{
   color: #181c29;
   margin-top: 0;
   margin-bottom: 0;
+  transition: 1s;
 }
 .footer-container_social{
   width: 1276px;
@@ -206,6 +222,16 @@ body{
   width: 40px;
   height: 40px;
 }
+.social-icon:hover{
+  cursor: pointer;
+}
+path{
+  transition: 1.2s;
+}
+.social-icon:hover > svg > path{
+  cursor: pointer;
+  stroke: #ff4646;
+}
 .footer-container_data{
   font: 400 16px/150% 'Montserrat';
   text-align: center;
@@ -220,6 +246,12 @@ body{
   color: #181c29;
   margin-top: 0;
   margin-bottom: 0;
+  text-decoration: none;
+  transition: 1s;
+}
+.footer-container_info:hover{
+  cursor: pointer;
+  color: #ff4646;
 }
   
 /*End Footer*/
