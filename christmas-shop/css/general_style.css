@@ -173,6 +173,9 @@ body{
   gap: 8.2%;
   text-decoration: none;
 }
+.footer-container_contact-data:nth-child(2) > .contact-data_destination{
+  margin-top: -0.5%;
+}
 .footer-container_contact-data:hover > .contact-data_info,
 .footer-container_contact-data:hover > .contact-data_destination{
   color: #ff4646;
@@ -226,7 +229,7 @@ body{
   cursor: pointer;
 }
 path{
-  transition: 1.2s;
+  transition: 1.3s;
 }
 .social-icon:hover > svg > path{
   cursor: pointer;

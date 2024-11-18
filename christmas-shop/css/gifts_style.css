@@ -99,7 +99,7 @@ body{
   display: flex;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 0.8%;
+  gap: 0.94%;
 }
 .block-cards_card{
   border-radius: 20px;
@@ -109,6 +109,12 @@ body{
   display: flex;
   flex-direction: column;
   overflow: hidden;
+}
+.block-cards_card:nth-child(9),
+.block-cards_card:nth-child(10),
+.block-cards_card:nth-child(11),
+.block-cards_card:nth-child(12){
+  margin-top: 0.2%;
 }
 .block-cards_card:hover{
   cursor: pointer;
@@ -120,7 +126,7 @@ body{
   color: #ff4646;
 }
 .block-cards_card > img{
-  transition: 1s;
+  transition: 1.5s;
 }
 .block-cards_card-title{
   border-radius: 20px;
@@ -134,7 +140,7 @@ body{
   letter-spacing: 0.05em;
   text-transform: uppercase;
   margin-top: 0;
-  margin-bottom: 3.5%;
+  margin-bottom: 3.4%;
 }
 .card-title-title{
   font: 600 16px/152% 'Montserrat';
@@ -142,7 +148,7 @@ body{
   text-transform: uppercase;
   color: #181c29;
   margin-top: 0;
-  transition: .7s;
+  transition: 1.2s;
 }
 .text-color-purple{
   color: #4361ff;

@@ -43,11 +43,11 @@ body{
 }
 .section-hero-container_btn{
   border-radius: 20px;
-  padding: 18px 31.5px;
+  padding: 19px 31.5px;
   width: 235px;
   height: 56px;
   background-color: #181c29;
-  font: 600 11.8px/130% 'Montserrat';
+  font: 600 12px/130% 'Montserrat';
   letter-spacing: 0.05em;
   text-transform: uppercase;
   text-align: center;
@@ -295,7 +295,7 @@ path{
 .card-img{
   width: 310px;
   height: 230px;
-  transition: 1s;
+  transition: 1.5s;
 }
 .card-img_first{
   background: url(../img/image_card1.png);
@@ -390,7 +390,7 @@ path{
   width: 235px;
   height: 56px;
   background: #181c29;
-  font: 600 11.8px/130% 'Montserrat';
+  font: 600 12px/130% 'Montserrat';
   letter-spacing: 0.05132em;
   text-transform: uppercase;
   text-align: center;
