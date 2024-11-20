@@ -1,7 +1,3 @@
-body{
-  height: 1954px;
-}
-
 /*Start Header*/
 
 .menu-list-item_activ{
@@ -10,7 +6,6 @@ body{
 .header-container_menu-list > li:nth-child(1):hover{
   cursor: auto;
 }
-
 .header-container_menu-list > li:nth-child(1) > .header-menu_link{
   text-decoration: none;
   cursor: default;

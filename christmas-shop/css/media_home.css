@@ -26,4 +26,34 @@
   .section-about-container_block-content_header{
     margin-bottom: 7.9%;
   }
+  .section-slider{
+    width: 100%;
+  }
+  .section-slider-container{
+    width: 100%;
+  }
+  .section-slider-container_title{
+    width: 57%;
+  }
+  .section-slider-container_row{
+    width: 100%;
+  }
+  .section-slider-container_switch{
+    width: 100%;
+  }
+  .section-gifts{
+    height: 56.75rem;
+  }
+  .section-gifts-container_cards{
+    width: 93.5%;
+    height: 43.5rem;
+    flex-wrap: wrap;
+    row-gap: 1.9%;
+  }
+  .section-cta{
+    width: 100%;
+  }
+  .section-cta-container{
+    width: 90%;
+  }
 }
