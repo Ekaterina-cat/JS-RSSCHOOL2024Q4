@@ -1,0 +1,29 @@
+@media screen and (max-width: 768px) {
+  .section-hero{
+    width: 100%;
+  }
+  .section-about{
+    width: 100%;
+  }
+  .section-about-container{
+    width: 100%;
+  }
+  .section-about-container_block{
+    padding: 2.9rem 0rem;
+    justify-content: center;
+    align-items: flex-start;
+  }
+  .section-about-container_block-content{
+    width: 68%;
+  }
+  .section-about-container_img{
+    width: 85%;
+    background-position: center;
+  }
+  .section-about-container_block-content_caption{
+    margin-bottom: 7.8%;
+  }
+  .section-about-container_block-content_header{
+    margin-bottom: 7.9%;
+  }
+}

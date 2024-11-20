@@ -1,0 +1,17 @@
+@media screen and (max-width: 768px) {
+  body{
+    width: 48rem;
+  }
+  .header{
+    width: 100%;
+  }
+  .header-container{
+    width: 100%;
+  }
+  .header-container_menu{
+    display: none;
+  }
+  .header_burger{
+    display: flex;
+  }
+}
