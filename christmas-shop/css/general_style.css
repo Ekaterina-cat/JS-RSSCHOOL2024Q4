@@ -98,13 +98,14 @@ body{
   list-style-type: none;
   display: flex;
   justify-content: end;
-  gap: 0.56em;
+  align-items: center;
+  gap: 0.58em;
 }
 .header-container_menu-list-item{
   border-radius: 12px;
-  padding: 12px 20px;
+  padding: 13px 19.8px;
   height: 40px;
-  font: 600 12px/130% 'Montserrat';
+  font: 600 12.05px/130% 'Montserrat';
   letter-spacing: 0.038em;
   text-transform: uppercase;
   transition: 1s;
@@ -114,23 +115,23 @@ body{
   text-decoration: none;
   transition: 1s;
 }
-.header-container_menu-list-item:nth-child(1){
+.header-container_menu-list-item > li:nth-child(1) > .header-container_menu-list-item{
   width: 78px;
 }
-.header-container_menu-list-item:nth-child(2){
+.header-container_menu-list-item > li:nth-child(2) > .header-container_menu-list-item{
   width: 88px;
 }
-.header-container_menu-list-item:nth-child(3){
+.header-container_menu-list-item > li:nth-child(3) > .header-container_menu-list-item{
   width: 74px;
 }
-.header-container_menu-list-item:nth-child(4){
+.header-container_menu-list-item > li:nth-child(4) > .header-container_menu-list-item{
   width: 112px;
 }
 .header-container_menu-list-item:hover{
   cursor: pointer;
   background-color: rgba(255, 70, 70, 0.1);
 }
-.header-container_menu-list-item:hover > .header-menu_link{
+.header-container_menu-list > li:hover > .header-menu_link{
   color: #ff4646;
 }
   

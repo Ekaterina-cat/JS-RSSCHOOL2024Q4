@@ -7,10 +7,11 @@ body{
 .menu-list-item_activ{
   background-color: rgba(255, 70, 70, 0.1);
 }
-.header-container_menu-list-item:nth-child(1):hover{
+.header-container_menu-list > li:nth-child(1):hover{
   cursor: auto;
 }
-.header-menu_link-activ{
+
+.header-container_menu-list > li:nth-child(1) > .header-menu_link{
   text-decoration: none;
   cursor: default;
   color: #ff4646;
