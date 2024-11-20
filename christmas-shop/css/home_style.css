@@ -43,19 +43,21 @@ body{
 }
 .section-hero-container_btn{
   border-radius: 20px;
-  padding: 19px 31.5px;
+  padding: 0.5px 31.5px;
   width: 235px;
   height: 56px;
   background-color: #181c29;
-  font: 600 12px/130% 'Montserrat';
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  text-align: center;
   margin-bottom: 2.8%;
   display: block;
   margin-left: auto;
   margin-right: auto;
   transition: 1.2s;
+}
+.section-hero-container_btn-text{
+  font: 600 12px/130% 'Montserrat';
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  text-align: center;
 }
 .section-hero-container_btn:hover{
   cursor: pointer;
@@ -387,16 +389,21 @@ path{
 }
 .section-cta-container_content-btn{
   border-radius: 20px;
-  padding: 19px 31.5px;
+  padding: 0.5px 31.5px;
   width: 235px;
   height: 56px;
-  background: #181c29;
+  background-color: #181c29;
+  margin-bottom: 0;
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+  transition: 1.2s;
+}
+.section-cta-container_content-btn-text{
   font: 600 12px/130% 'Montserrat';
-  letter-spacing: 0.05132em;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
   text-align: center;
-  color: #fff;
-  transition: 1.2s;
 }
 .section-cta-container_content-btn:hover{
   cursor: pointer;
