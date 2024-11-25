@@ -1,3 +1,41 @@
+@media screen and (max-width: 1300px) {
+  .section-gifts{
+    height: 56.75em;
+  }
+  .section-gifts-container{
+    height: 49.25em;
+    gap: 3%;
+  }
+  .section-gifts-container_cards{
+    width: 80%;
+    height: 43.5em;
+    flex-wrap: wrap;
+    gap: 1.5%;
+  }
+  .section-cta{
+    width: 100%;
+  }
+  .section-cta-container{
+    width: 95%;
+  }
+}
+@media screen and (max-width: 1252px) {
+  .section-about-container{
+    width: 100%;
+  }
+}
+@media screen and (max-width: 970px) {
+  .section-slider-container_title{
+    width: 60%;
+  }
+  .section-slider,
+  .section-slider-container{
+    width: 100%;
+  }
+  .section-gifts-container_cards{
+    width: 93%;
+  }
+}
 @media screen and (max-width: 768px) {
   .section-hero{
     width: 100%;
@@ -14,10 +52,11 @@
     align-items: flex-start;
   }
   .section-about-container_block-content{
+    padding: 60px 0px;
     width: 68%;
   }
   .section-about-container_img{
-    width: 85%;
+    width: 50%;
     background-position: center;
   }
   .section-about-container_block-content_caption{
