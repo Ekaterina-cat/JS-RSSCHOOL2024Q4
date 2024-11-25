@@ -96,3 +96,127 @@
     width: 90%;
   }
 }
+@media screen and (max-width: 764px) {
+  .section-gifts{
+    height: 101em;
+  }
+  .section-gifts-container{
+    height: 93.5em;
+  }
+  .section-gifts-container_cards{
+    width: 90%;
+    justify-content: center;
+    height: 87.75em;
+  }
+}
+@media screen and (max-width: 615px) {
+  .section-about{
+    height: 68.75em;
+  }
+  .section-about-container{
+    height: 61.25em;
+    flex-direction: column;
+  }
+  .section-about-container_block{
+    width: 100%;
+  }
+  .section-about-container_block-content{
+    padding-top: 0px;
+  }
+  .section-about-container_img{
+    width: 100%;
+    background-size: cover;
+  }
+  .section-cta-container_content{
+    width: 95%;
+  }
+}
+@media screen and (max-width: 500px) {
+  .section-slider{
+    width: 100%;
+  }
+  .section-slider-container_title-caption{
+    margin-bottom: 4.7%;
+  }
+  .section-slider-container_title-header{
+    letter-spacing: 0.15em;
+  }
+  .section-slider-container_title{
+    width: 75.16%;
+  }
+  .section-cta-container{
+    width: 100%;
+  }
+  .section-cta-container_content-header{
+    width: 100%;
+    height: 9em;
+  }
+}
+@media screen and (max-width: 445px) {
+  .section-hero{
+    height: 33em;
+  }
+  .section-hero-container{
+    width: 95%;
+    height: 28.25em;
+  }  
+}
+@media screen and (max-width: 380px) {
+  .section-hero{
+    height: 35.75em;
+  }
+  .section-hero-container_caption{
+    margin-bottom: 3.4%;
+  }
+  .section-hero-container_header{
+    font: 600 32px/150% 'Montserrat';
+    margin-bottom: 3.1%;
+  }
+  .section-hero-container_btn{
+    margin-bottom: 4%;
+  }
+  .section-about{
+    height: 62.5em;
+  }
+  .section-about-container{
+    height: 55em;
+  }
+  .section-about-container_block{
+    height: 40%;
+  }
+  .section-about-container_block-content{
+    width: 89.5%;
+    padding-top: 0.85em;
+  }
+  .section-about-container_block-content_caption{
+    margin-bottom: 6.2%;
+  }
+  .section-about-container_block-content_header{
+    margin-bottom: 6.1%;
+  }
+  .section-gifts-container{
+    gap: 1.3%;
+  }
+  .section-gifts-container_cards{
+    width: 100%;
+    align-content: space-between;
+  }
+  .section-cta{
+    height: 44em;
+  }
+  .section-cta-container{
+    width: 100%;
+    height: 36.5em;
+  }
+  .section-cta-container_content{
+    width: 100%;
+    height: 29em;
+  }
+  .section-cta-container_content-header{
+    height: 9em;
+    margin-bottom: -0.4%;
+  }
+  .section-cta-container_content-btn{
+    margin-top: -1.3%;
+  }
+}
