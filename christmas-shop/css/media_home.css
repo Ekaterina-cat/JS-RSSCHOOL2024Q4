@@ -4,7 +4,7 @@
   }
   .section-gifts-container{
     height: 49.25em;
-    gap: 3%;
+    gap: 2.5%;
   }
   .section-gifts-container_cards{
     width: 80%;
@@ -87,7 +87,7 @@
     width: 93.5%;
     height: 43.5rem;
     flex-wrap: wrap;
-    row-gap: 1.9%;
+    align-content: space-between;
   }
   .section-cta{
     width: 100%;
