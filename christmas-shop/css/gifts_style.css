@@ -28,6 +28,7 @@
   height: 14.35%;
   background-position: top;
   background-size: 100%;
+  background-repeat: no-repeat;
 }
 .section-gifts-block{
   width: 90%;
@@ -42,7 +43,7 @@
 .section-gifts-block_title{
   width: 426px;
   height: 144px;
-  max-width: 426px;
+  overflow-wrap: break-word;
 }
 .section-gifts-block_title-header{
   font: 600 32px/150% 'Montserrat';
@@ -53,7 +54,7 @@
   margin-top: 0;
 }
 .section-gifts-block_tabs{
-  width: 474px;
+  width: 29.625em;
   height: 40px;
   display: flex;
   justify-content: space-between;
