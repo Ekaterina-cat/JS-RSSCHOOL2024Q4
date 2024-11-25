@@ -110,11 +110,12 @@
     width: 90%;
     height: 284.75em;
     margin-top: 1.6%;
-    gap: 0.44%;
+    gap: 0.45%;
   }
   .section-gifts-block_cards{
+    width: 91%;
     height: 4236px;
-    gap: 0.3%;
+    gap: 0.28%;
   }
   .gift-tab{
     padding: 12px 8px;
