@@ -62,3 +62,27 @@
     width: 100%;
   }
 }
+@media (hover: hover) {
+  .header-container_menu-list-item:hover{
+    cursor: pointer;
+    background-color: rgba(255, 70, 70, 0.1);
+  }
+  .header-container_menu-list > li:hover > .header-menu_link{
+    color: #ff4646;
+  }
+  .footer-container_contact-data:hover > .contact-data_info,
+  .footer-container_contact-data:hover > .contact-data_destination{
+    color: #ff4646;
+  }
+  .social-icon:hover{
+    cursor: pointer;
+  }
+  .social-icon:hover > svg > path{
+    cursor: pointer;
+    stroke: #ff4646;
+  }
+  .footer-container_info:hover{
+    cursor: pointer;
+    color: #ff4646;
+  }
+}
