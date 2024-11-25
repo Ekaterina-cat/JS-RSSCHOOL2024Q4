@@ -1,7 +1,3 @@
-body{
-  height: 1954px;
-}
-
 /*Start Header*/
 
 .menu-list-item_activ{
@@ -10,7 +6,6 @@ body{
 .header-container_menu-list > li:nth-child(1):hover{
   cursor: auto;
 }
-
 .header-container_menu-list > li:nth-child(1) > .header-menu_link{
   text-decoration: none;
   cursor: default;
@@ -22,24 +17,24 @@ body{
 .section-gifts{
   border-radius: 20px;
   padding: 60px 8px;
-  width: 1440px;
-  height: 1394px;
+  width: 100%;
+  height: 87.125rem;
   background-color: #ff4646;
   padding: 0;
 }
 .section-gifts_bg{
   background: url(../img/bg-garland.png);
-  width: 1440px;
-  height: 200px;
+  width: 100%;
+  height: 14.35%;
   background-position: top;
   background-size: 100%;
+  background-repeat: no-repeat;
 }
 .section-gifts-block{
-  width: 1276px;
+  width: 90%;
   height: 1274px;
-  max-width: 1276px;
   margin: 0 auto;
-  margin-top: -140px;
+  margin-top: -9.8%;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -48,7 +43,7 @@ body{
 .section-gifts-block_title{
   width: 426px;
   height: 144px;
-  max-width: 426px;
+  overflow-wrap: break-word;
 }
 .section-gifts-block_title-header{
   font: 600 32px/150% 'Montserrat';
@@ -59,7 +54,7 @@ body{
   margin-top: 0;
 }
 .section-gifts-block_tabs{
-  width: 474px;
+  width: 29.625em;
   height: 40px;
   display: flex;
   justify-content: space-between;
@@ -95,12 +90,12 @@ body{
   width: 143px;
 }
 .section-gifts-block_cards{
-  width: 1276px;
-  height: 1050px;
+  width: 98.5%;
+  height: 75%;
   display: flex;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 0.94%;
+  gap: 0.95%;
 }
 .block-cards_card{
   border-radius: 20px;
@@ -111,6 +106,10 @@ body{
   flex-direction: column;
   overflow: hidden;
 }
+.block-cards_card:nth-child(5),
+.block-cards_card:nth-child(6),
+.block-cards_card:nth-child(7),
+.block-cards_card:nth-child(8),
 .block-cards_card:nth-child(9),
 .block-cards_card:nth-child(10),
 .block-cards_card:nth-child(11),
