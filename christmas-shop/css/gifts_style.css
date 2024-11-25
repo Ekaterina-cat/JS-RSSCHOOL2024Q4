@@ -3,9 +3,6 @@
 .menu-list-item_activ{
   background-color: rgba(255, 70, 70, 0.1);
 }
-.header-container_menu-list > li:nth-child(1):hover{
-  cursor: auto;
-}
 .header-container_menu-list > li:nth-child(1) > .header-menu_link{
   text-decoration: none;
   cursor: default;
@@ -69,16 +66,9 @@
   color: #fff;
   transition: 1s;
 }
-.gift-tab:hover{
-  cursor: pointer;
-  background-color: rgba(255, 255, 255, 0.2);
-}
 .gift-tab:nth-child(1){
   width: 65px;
   background-color: rgba(255, 255, 255, 0.2);
-}
-.gift-tab:nth-child(1):hover{
-  cursor: default;
 }
 .gift-tab:nth-child(2){
   width: 116px;
@@ -115,15 +105,6 @@
 .block-cards_card:nth-child(11),
 .block-cards_card:nth-child(12){
   margin-top: 0.2%;
-}
-.block-cards_card:hover{
-  cursor: pointer;
-}
-.block-cards_card:hover > img{
-  transform: scale(1.2);
-}
-.block-cards_card:hover > .block-cards_card-title > .card-title-title{
-  color: #ff4646;
 }
 .block-cards_card > img{
   transition: 1.5s;

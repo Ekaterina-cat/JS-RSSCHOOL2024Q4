@@ -125,13 +125,6 @@ body{
 .header-container_menu-list-item > li:nth-child(4) > .header-container_menu-list-item{
   width: 112px;
 }
-.header-container_menu-list-item:hover{
-  cursor: pointer;
-  background-color: rgba(255, 70, 70, 0.1);
-}
-.header-container_menu-list > li:hover > .header-menu_link{
-  color: #ff4646;
-}
 .header_burger{
   display: none;
   width: 2.5rem;
@@ -189,10 +182,6 @@ body{
 .footer-container_contact-data:nth-child(2) > .contact-data_destination{
   margin-top: -0.5%;
 }
-.footer-container_contact-data:hover > .contact-data_info,
-.footer-container_contact-data:hover > .contact-data_destination{
-  color: #ff4646;
-}
 .footer-container_contact-img{
   width: 80px;
   height: 80px;
@@ -238,15 +227,8 @@ body{
   width: 40px;
   height: 40px;
 }
-.social-icon:hover{
-  cursor: pointer;
-}
 path{
   transition: 1.3s;
-}
-.social-icon:hover > svg > path{
-  cursor: pointer;
-  stroke: #ff4646;
 }
 .footer-container_data{
   font: 400 16px/150% 'Montserrat';
@@ -264,10 +246,6 @@ path{
   margin-bottom: 0;
   text-decoration: none;
   transition: 1s;
-}
-.footer-container_info:hover{
-  cursor: pointer;
-  color: #ff4646;
 }
   
 /*End Footer*/

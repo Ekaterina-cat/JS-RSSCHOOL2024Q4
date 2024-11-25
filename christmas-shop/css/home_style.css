@@ -55,10 +55,6 @@
   text-transform: uppercase;
   text-align: center;
 }
-.section-hero-container_btn:hover{
-  cursor: pointer;
-  filter: invert(1);
-}
 
 /*End Section Hero*/
 
@@ -213,15 +209,8 @@
   background-color: rgba(0, 125, 215, 0.0);
   transition: 1.2s;
 }
-.section-slider-container_switch-btn:hover{
-  cursor: pointer;
-  background-color: #fff;
-}
 path{
   transition: 1.2s;
-}
-.section-slider-container_switch-btn:hover > svg > path{
-  stroke: #ff4646;
 }
 
 /*End Section Slider*/
@@ -278,15 +267,6 @@ path{
   height: 342px;
   background: #ecf3f8;
   overflow: hidden;
-}
-.cards_card:hover{
-  cursor: pointer;
-}
-.cards_card:hover > .card-content > .card-content-text{
-  color: #ff4646;
-}
-.cards_card:hover > .card-img{
-  transform: scale(1.2);
 }
 .card-img{
   width: 310px;
@@ -397,10 +377,6 @@ path{
   letter-spacing: 0.05em;
   text-transform: uppercase;
   text-align: center;
-}
-.section-cta-container_content-btn:hover{
-  cursor: pointer;
-  filter: invert(1);
 }
 .section-cta-container_content-timer{
   width: 426px;
