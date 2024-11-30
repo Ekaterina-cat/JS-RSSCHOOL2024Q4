@@ -32,8 +32,11 @@
   .section-slider-container{
     width: 100%;
   }
+  .section-gifts{
+    width: 100%;
+  }
   .section-gifts-container_cards{
-    width: 93%;
+    width: 100%;
   }
 }
 @media screen and (max-width: 768px) {
@@ -84,9 +87,10 @@
     height: 56.75rem;
   }
   .section-gifts-container_cards{
-    width: 93.5%;
+    width: 46.8em;
     height: 43.5rem;
     flex-wrap: wrap;
+    justify-content: center;
     align-content: space-between;
   }
   .section-cta{
@@ -96,7 +100,7 @@
     width: 90%;
   }
 }
-@media screen and (max-width: 764px) {
+@media screen and (max-width: 767px) {
   .section-gifts{
     height: 101em;
   }
