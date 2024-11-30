@@ -4,7 +4,12 @@ const closeBurger = document.querySelector('.header_burger');
 const firstLineBurgerMenu = document.querySelector('.burger_line_first');
 const secondLineBurgerMenu = document.querySelector('.burger_line_second');
 const linkInBurgers = document.getElementsByTagName('li');
+const daysUntilNewYear = document.querySelector('.days');
+const hoursUntilNewYear = document.querySelector('.hours');
+const mimutesUntilNewYear = document.querySelector('.minutes');
+const secondsUntilNewYear = document.querySelector('.seconds')
 
+//Burger
 function burgerOpenClose () {
   if (menu.classList.contains('header-container_menu-active')) {
     menu.classList.remove('header-container_menu-active');
@@ -25,7 +30,7 @@ function burgerOpenClose () {
 }
 
 btnBurger.addEventListener('click', () => {
-    burgerOpenClose();
+  burgerOpenClose();
 });
 
 Object.values(linkInBurgers).forEach(linkInBurger => {
@@ -33,3 +38,26 @@ Object.values(linkInBurgers).forEach(linkInBurger => {
     burgerOpenClose();
   })
 });
+
+// Timer
+const currentYear = new Date().getFullYear();
+const nextYear = new Date(`January 01 ${currentYear + 1} 00:00:00`);
+setInterval(() => {
+  countdownToNewYear();
+}, 1000);
+
+function countdownToNewYear() {
+  const currentTime = new Date();
+  const leftTime = nextYear - currentTime;
+
+  const leftDays = Math.floor(leftTime / 1000 / 60 / 60 / 24);
+  const leftHours = Math.floor(leftTime / 1000 / 60 / 60) % 24;
+  const leftMinutes = Math.floor(leftTime / 1000 / 60) % 60;
+  const leftSeconds = Math.floor(leftTime / 1000) % 60;
+  
+  daysUntilNewYear.innerHTML = leftDays;
+  hoursUntilNewYear.innerHTML = leftHours;
+  mimutesUntilNewYear.innerHTML = leftMinutes;
+  secondsUntilNewYear.innerHTML = leftSeconds; 
+}
+countdownToNewYear();
