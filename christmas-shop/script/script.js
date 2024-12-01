@@ -53,6 +53,16 @@ Object.values(linkInBurgers).forEach(linkInBurger => {
   })
 });
 
+//Card Generation
+
+const card = document.createElement('div')
+card.classList.add('block-cards_card');
+
+
+function addingCards() {
+  
+}
+
 //Modal Window
 let url = "https://raw.githubusercontent.com/rolling-scopes-school/tasks/refs/heads/master/tasks/christmas-shop/gifts.json";
 let arrJSON = new XMLHttpRequest();

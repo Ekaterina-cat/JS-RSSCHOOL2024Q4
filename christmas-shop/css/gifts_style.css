@@ -15,21 +15,20 @@
   border-radius: 20px;
   padding: 60px 8px;
   width: 100%;
-  height: 87.125rem;
+  height: 217.125rem;
   background-color: #ff4646;
   padding: 0;
 }
 .section-gifts_bg{
   background: url(../img/bg-garland.png);
   width: 100%;
-  height: 14.35%;
+  height: 200px;
   background-position: top;
   background-size: 100%;
   background-repeat: no-repeat;
 }
 .section-gifts-block{
   width: 90%;
-  height: 1274px;
   margin: 0 auto;
   margin-top: -9.8%;
   display: flex;
@@ -81,9 +80,9 @@
 }
 .section-gifts-block_cards{
   width: 98.5%;
-  height: 75%;
   display: flex;
   justify-content: space-between;
+  align-content: space-between;
   flex-wrap: wrap;
   gap: 0.95%;
 }
