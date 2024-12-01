@@ -4,6 +4,7 @@ const closeBurger = document.querySelector('.header_burger');
 const firstLineBurgerMenu = document.querySelector('.burger_line_first');
 const secondLineBurgerMenu = document.querySelector('.burger_line_second');
 const linkInBurgers = document.getElementsByTagName('li');
+const btnSwitchGifts = document.querySelectorAll('.gift-tab');
 const cardGifts = document.querySelectorAll('.block-cards_card');
 const modalWindow = document.querySelector('.modal-window');
 const categoryGiftModal = document.querySelector('.modal-window_text');
@@ -21,7 +22,7 @@ const btnCloseModal = document.querySelector('.modal-window_conteiner-close');
 const daysUntilNewYear = document.querySelector('.days');
 const hoursUntilNewYear = document.querySelector('.hours');
 const mimutesUntilNewYear = document.querySelector('.minutes');
-const secondsUntilNewYear = document.querySelector('.seconds')
+const secondsUntilNewYear = document.querySelector('.seconds');
 
 //Burger
 function burgerOpenClose () {
@@ -53,15 +54,30 @@ Object.values(linkInBurgers).forEach(linkInBurger => {
   })
 });
 
-//Card Generation
+//Implementation Of Tabs
 
-const card = document.createElement('div')
-card.classList.add('block-cards_card');
-
-
-function addingCards() {
-  
-}
+btnSwitchGifts.forEach(btnSwitchGift => {
+  btnSwitchGift.addEventListener('click', () => {
+    btnSwitchGift.style.backgroundColor = 'rgba(255, 255, 255, 0.2)'
+    btnSwitchGifts.forEach(notActiveBtn => {
+      if (notActiveBtn !== btnSwitchGift) {
+        notActiveBtn.style.backgroundColor = 'inherit';
+      }
+    });
+    for (let i = 0; i < cardGifts.length; i++) {
+      if (cardGifts[i].style.display = 'none') {
+        cardGifts[i].style.display = 'block';
+      }
+      let category = cardGifts[i].childNodes[2].nextElementSibling.firstElementChild.innerHTML;
+      if (!(String(btnSwitchGift.innerHTML).toUpperCase() === String(category).toUpperCase())) {
+        cardGifts[i].style.display = 'none';
+      }
+      if (btnSwitchGift.innerHTML === 'all'){
+        cardGifts[i].style.display = 'block';
+      }
+    }
+  }) 
+});
 
 //Modal Window
 let url = "https://raw.githubusercontent.com/rolling-scopes-school/tasks/refs/heads/master/tasks/christmas-shop/gifts.json";
