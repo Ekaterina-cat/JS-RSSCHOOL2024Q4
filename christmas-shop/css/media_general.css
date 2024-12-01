@@ -110,4 +110,7 @@
     cursor: pointer;
     color: #ff4646;
   }
+  .modal-window_conteiner-close{
+    cursor: pointer;
+  }
 }

@@ -4,6 +4,20 @@ const closeBurger = document.querySelector('.header_burger');
 const firstLineBurgerMenu = document.querySelector('.burger_line_first');
 const secondLineBurgerMenu = document.querySelector('.burger_line_second');
 const linkInBurgers = document.getElementsByTagName('li');
+const cardGifts = document.querySelectorAll('.block-cards_card');
+const modalWindow = document.querySelector('.modal-window');
+const categoryGiftModal = document.querySelector('.modal-window_text');
+const titleGiftModal = document.querySelector('.modal-window_title');
+const descriptionModal = document.querySelector('.modal-window_info');
+const modalRatingLive = document.querySelector('.rating-live');
+const modalRatingCreate = document.querySelector('.rating-create');
+const modalRatingLove = document.querySelector('.rating-love');
+const modalRatingDream = document.querySelector('.rating-dream');
+const modalSnowLive = document.querySelector('.snow-live');
+const modalSnowCreate = document.querySelector('.snow-create');
+const modalSnowLove = document.querySelector('.snow-love');
+const modalSnowDream = document.querySelector('.snow-dream');
+const btnCloseModal = document.querySelector('.modal-window_conteiner-close');
 const daysUntilNewYear = document.querySelector('.days');
 const hoursUntilNewYear = document.querySelector('.hours');
 const mimutesUntilNewYear = document.querySelector('.minutes');
@@ -38,6 +52,119 @@ Object.values(linkInBurgers).forEach(linkInBurger => {
     burgerOpenClose();
   })
 });
+
+//Modal Window
+let url = "https://raw.githubusercontent.com/rolling-scopes-school/tasks/refs/heads/master/tasks/christmas-shop/gifts.json";
+let arrJSON = new XMLHttpRequest();
+arrJSON.open("GET", url);
+arrJSON.responseType = 'json';
+arrJSON.send();
+arrJSON.onload = function () {
+  let infoCard = arrJSON.response;
+  modalWindowInfo(infoCard)
+  console.log(infoCard);
+  
+}
+
+let numRepeatImgCreate;
+let numRepeatImgDream;
+let numRepeatImgLive;
+let numRepeatImgLove;
+
+function modalWindowInfo(jsonObj) {
+  for (let i = 0; i < jsonObj.length; i++) {
+    let textJsonObj = jsonObj[i].name;
+    for (let j = 0; j < cardGifts.length; j++) {
+      cardGifts[j].addEventListener('click', () => {
+        let textCards = cardGifts[j].childNodes[2].nextElementSibling.lastElementChild.innerHTML;
+        if (String(textJsonObj).toLowerCase() === String(textCards)) {
+          modalWindow.style.display = 'block';
+          document.body.style.overflowY = 'hidden';
+          document.body.style.height = '100vh'
+          categoryGiftModal.innerHTML = jsonObj[i].category;
+          titleGiftModal.innerHTML = jsonObj[i].name;
+          descriptionModal.innerHTML = jsonObj[i].description;
+          modalRatingLive.innerHTML = jsonObj[i].superpowers.live;
+          modalRatingCreate.innerHTML = jsonObj[i].superpowers.create;
+          modalRatingLove.innerHTML = jsonObj[i].superpowers.love;
+          modalRatingDream.innerHTML = jsonObj[i].superpowers.dream;
+          numRepeatImgLive = Number((jsonObj[i].superpowers.live).slice(1, 2));
+          numRepeatImgCreate = Number((jsonObj[i].superpowers.create).slice(1, 2));
+          numRepeatImgLove = Number((jsonObj[i].superpowers.love).slice(1, 2));
+          numRepeatImgDream = Number((jsonObj[i].superpowers.dream).slice(1, 2));
+          modalSnowLive.append(...createImgSnowModalLive());
+          modalSnowCreate.append(...createImgSnowModalCreate());
+          modalSnowLove.append(...createImgSnowModalLove());
+          modalSnowDream.append(...createImgSnowModalDream());
+        }
+      })
+    }
+  }
+}
+
+function createImgSnowModalLive() {
+  let result =[];
+  for (let i = 1; i <= numRepeatImgLive; i++) {
+    let imgBall = document.createElement('img');
+    imgBall.src = `./img/favicon_home-16x16.png`
+    imgBall.append(numRepeatImgLive);
+    result.push(imgBall);
+  }
+  return result;
+}
+
+function createImgSnowModalCreate() {
+  let result = [];
+  for (let i = 1; i <= numRepeatImgCreate; i++) {
+    let imgBall = document.createElement('img');
+    imgBall.src = `./img/favicon_home-16x16.png`
+    imgBall.append(numRepeatImgCreate);
+    result.push(imgBall);
+  }
+  return result;
+}
+
+function createImgSnowModalLove() {
+  let result = [];
+  for (let i = 1; i <= numRepeatImgLove; i++) {
+    let imgBall = document.createElement('img');
+    imgBall.src = `./img/favicon_home-16x16.png`
+    imgBall.append(numRepeatImgLove);
+    result.push(imgBall);
+  }
+  return result;
+}
+
+function createImgSnowModalDream() {
+  result = [];
+  for (let i = 1; i <= numRepeatImgDream; i++) {
+    let imgBall = document.createElement('img');
+    imgBall.src = `./img/favicon_home-16x16.png`
+    imgBall.append(numRepeatImgDream);
+    result.push(imgBall);
+  }
+  return result;
+}
+
+function closeModalWindow() {
+  modalWindow.style.display = 'none';
+  document.body.style.overflowY = null;
+  document.body.style.height = null;
+  modalSnowLive.innerHTML = '';
+  modalSnowCreate.innerHTML = '';
+  modalSnowLove.innerHTML = '';
+  modalSnowDream.innerHTML = '';
+}
+
+window.addEventListener('click', (event) => {
+  if (event.target == modalWindow) {
+    closeModalWindow();
+  }
+});
+
+btnCloseModal.addEventListener('click', () => {
+  closeModalWindow();
+})
 
 // Timer
 const currentYear = new Date().getFullYear();
