@@ -22,7 +22,7 @@ const modalSnowDream = document.querySelector('.snow-dream');
 const btnCloseModal = document.querySelector('.modal-window_conteiner-close');
 const btnScrollingUp = document.querySelector(".btn-scrolling-up");
 const btnSliders = document.querySelectorAll('.section-slider-container_switch-btn');
-const blockSlider = document.querySelector('.section-slider-container_row-slider');
+
 
 //Burger
 function burgerOpenClose () {
@@ -228,7 +228,44 @@ function randomInfoCard(jsonObj) {
 }
 
 //Slider Show
+let position = 0;
+let sliderToShow = 3;
+let sliderToScroll = 1;
+let sliderContainer = document.querySelector('.section-slider-container_row');
+let sliderTrack = document.querySelector('.section-slider-container_row-slider');
+let sliderItems = document.querySelectorAll('.section-slider-container_row-slider-item');
+let sliderItemWidth = sliderContainer.clientWidth / sliderToShow;
+let movePosition = sliderToScroll * sliderItemWidth;
 
-btnSliders[1].addEventListener('click', () => {})
 
-btnSliders[0].addEventListener('click', () => {})
+checkDisabledBtns();
+
+sliderItems.forEach(item => {
+  item.style.minWidth = `${sliderItemWidth}px`;
+});
+
+btnSliders[1].addEventListener('click', () => {
+  checkDisabledBtns()
+  const itemsRigth = (Math.abs(position) + sliderToShow * sliderItemWidth) / sliderItemWidth;
+  position -= itemsRigth >= sliderToScroll ? movePosition : itemsRigth * sliderItemWidth;
+  changesSliderPosition();
+})
+
+btnSliders[0].addEventListener('click', () => {
+  checkDisabledBtns()
+  const itemsLeft = Math.abs(position) / sliderItemWidth;
+  position += itemsLeft >= sliderToScroll ? movePosition : itemsLeft * sliderItemWidth;
+  changesSliderPosition();
+})
+
+function changesSliderPosition () {
+  sliderTrack.style.transform = `translateX(${position}px)`
+}
+function checkDisabledBtns() {
+  if (position === 0){
+    btnSliders[1].disabled
+  }
+  if (position === -850) {
+    btnSliders[0].disabled
+  }
+}
