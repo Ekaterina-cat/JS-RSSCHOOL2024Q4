@@ -207,26 +207,3 @@ document.addEventListener("DOMContentLoaded", function () {
     window.scrollTo({ top: 0, behavior: "smooth" });
   });
 });
-
-// Timer
-const currentYear = new Date().getFullYear();
-const nextYear = new Date(`January 01 ${currentYear + 1} 00:00:00`);
-setInterval(() => {
-  countdownToNewYear();
-}, 1000);
-
-function countdownToNewYear() {
-  const currentTime = new Date();
-  const leftTime = nextYear - currentTime;
-
-  const leftDays = Math.floor(leftTime / 1000 / 60 / 60 / 24);
-  const leftHours = Math.floor(leftTime / 1000 / 60 / 60) % 24;
-  const leftMinutes = Math.floor(leftTime / 1000 / 60) % 60;
-  const leftSeconds = Math.floor(leftTime / 1000) % 60;
-  
-  daysUntilNewYear.innerHTML = leftDays;
-  hoursUntilNewYear.innerHTML = leftHours;
-  mimutesUntilNewYear.innerHTML = leftMinutes;
-  secondsUntilNewYear.innerHTML = leftSeconds; 
-}
-countdownToNewYear();
