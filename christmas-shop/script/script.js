@@ -7,6 +7,7 @@ const linkInBurgers = document.getElementsByTagName('li');
 const btnSwitchGifts = document.querySelectorAll('.gift-tab');
 const cardGifts = document.querySelectorAll('.block-cards_card');
 const modalWindow = document.querySelector('.modal-window');
+const modalImg = document.querySelector('.modal-window_conteiner-img');
 const categoryGiftModal = document.querySelector('.modal-window_text');
 const titleGiftModal = document.querySelector('.modal-window_title');
 const descriptionModal = document.querySelector('.modal-window_info');
@@ -20,10 +21,6 @@ const modalSnowLove = document.querySelector('.snow-love');
 const modalSnowDream = document.querySelector('.snow-dream');
 const btnCloseModal = document.querySelector('.modal-window_conteiner-close');
 const btnScrollingUp = document.querySelector(".btn-scrolling-up");
-const daysUntilNewYear = document.querySelector('.days');
-const hoursUntilNewYear = document.querySelector('.hours');
-const mimutesUntilNewYear = document.querySelector('.minutes');
-const secondsUntilNewYear = document.querySelector('.seconds');
 
 //Burger
 function burgerOpenClose () {
@@ -89,8 +86,7 @@ arrJSON.send();
 arrJSON.onload = function () {
   let infoCard = arrJSON.response;
   modalWindowInfo(infoCard)
-  console.log(infoCard);
-  
+  randomInfoCard(infoCard)
 }
 
 let numRepeatImgCreate;
@@ -104,11 +100,12 @@ function modalWindowInfo(jsonObj) {
     for (let j = 0; j < cardGifts.length; j++) {
       cardGifts[j].addEventListener('click', () => {
         let textCards = cardGifts[j].childNodes[2].nextElementSibling.lastElementChild.innerHTML;
-        if (String(textJsonObj).toLowerCase() === String(textCards)) {
+        if (String(textJsonObj).toLowerCase() === String(textCards).toLowerCase()) {
           modalWindow.style.display = 'block';
           document.body.style.overflowY = 'hidden';
-          document.body.style.height = '100vh'
+          document.body.style.height = '100vh';
           categoryGiftModal.innerHTML = jsonObj[i].category;
+          modalImg.style.backgroundImage = `url('./img/${cardGifts[j].children[1].children[0].innerHTML.toLowerCase()}.png')`
           titleGiftModal.innerHTML = jsonObj[i].name;
           descriptionModal.innerHTML = jsonObj[i].description;
           modalRatingLive.innerHTML = jsonObj[i].superpowers.live;
@@ -207,3 +204,23 @@ document.addEventListener("DOMContentLoaded", function () {
     window.scrollTo({ top: 0, behavior: "smooth" });
   });
 });
+
+//Random Cards
+
+function randomInfoCard(jsonObj) {
+  cardGifts.forEach(card => {
+    let randomIndex = Math.floor(Math.random() * jsonObj.length)
+    card.querySelector('img').src = `./img/${jsonObj[randomIndex].category}.png`
+    card.children[1].children[0].innerHTML = jsonObj[randomIndex].category
+    card.children[1].children[1].innerHTML = jsonObj[randomIndex].name;
+    if (String(jsonObj[randomIndex].category) === 'For Work') {
+      card.children[1].querySelector('.card-title-text').style.color = '#4361ff'
+    }
+    if (jsonObj[randomIndex].category === 'For Health') {
+      card.children[1].querySelector('.card-title-text').style.color = '#06a44f'
+    }
+    if (jsonObj[randomIndex].category === 'For Harmony') {
+      card.children[1].querySelector('.card-title-text').style.color = '#ff43f7'
+    }    
+  });
+}

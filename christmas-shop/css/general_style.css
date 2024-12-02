@@ -179,7 +179,6 @@ body{
 .modal-window_conteiner-img{
   width: 400px;
   height: 230px;
-  background-image: url(../img/image_card1.png);
   background-position: center;
   background-size: contain;
   background-repeat: no-repeat;

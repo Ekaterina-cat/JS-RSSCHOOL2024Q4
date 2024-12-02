@@ -1,4 +1,8 @@
-// Timer
+const daysUntilNewYear = document.querySelector('.days');
+const hoursUntilNewYear = document.querySelector('.hours');
+const mimutesUntilNewYear = document.querySelector('.minutes');
+const secondsUntilNewYear = document.querySelector('.seconds');
+
 const currentYear = new Date().getFullYear();
 const nextYear = new Date(`January 01 ${currentYear + 1} 00:00:00`);
 setInterval(() => {
