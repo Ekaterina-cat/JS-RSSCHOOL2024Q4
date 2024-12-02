@@ -19,6 +19,7 @@ const modalSnowCreate = document.querySelector('.snow-create');
 const modalSnowLove = document.querySelector('.snow-love');
 const modalSnowDream = document.querySelector('.snow-dream');
 const btnCloseModal = document.querySelector('.modal-window_conteiner-close');
+const btnScrollingUp = document.querySelector(".btn-scrolling-up");
 const daysUntilNewYear = document.querySelector('.days');
 const hoursUntilNewYear = document.querySelector('.hours');
 const mimutesUntilNewYear = document.querySelector('.minutes');
@@ -191,6 +192,21 @@ window.addEventListener('click', (event) => {
 btnCloseModal.addEventListener('click', () => {
   closeModalWindow();
 })
+
+
+document.addEventListener("DOMContentLoaded", function () {
+  window.addEventListener("scroll", function () {
+    if (window.scrollY > 300) {
+      btnScrollingUp.style.display = "flex";
+    } else {
+      btnScrollingUp.style.display = "none";
+    }
+  });
+  btnScrollingUp.addEventListener("click", function (event) {
+    event.preventDefault();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+});
 
 // Timer
 const currentYear = new Date().getFullYear();
