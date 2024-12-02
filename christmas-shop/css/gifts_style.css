@@ -12,30 +12,32 @@
 /*End Header*/
 
 .section-gifts{
+  height: 100vh;
   border-radius: 20px;
   padding: 60px 8px;
   width: 100%;
-  height: 87.125rem;
+  height: 217.125rem;
   background-color: #ff4646;
   padding: 0;
 }
 .section-gifts_bg{
   background: url(../img/bg-garland.png);
   width: 100%;
-  height: 14.35%;
+  height: 200px;
   background-position: top;
   background-size: 100%;
   background-repeat: no-repeat;
 }
 .section-gifts-block{
   width: 90%;
-  height: 1274px;
+  height: 100vh;
   margin: 0 auto;
-  margin-top: -9.8%;
+  position: relative;
+  bottom: 8.72em;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 1.6%;
+  gap: 2.5%;
 }
 .section-gifts-block_title{
   width: 426px;
@@ -81,11 +83,9 @@
 }
 .section-gifts-block_cards{
   width: 98.5%;
-  height: 75%;
   display: flex;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 0.95%;
 }
 .block-cards_card{
   border-radius: 20px;
@@ -95,16 +95,7 @@
   display: flex;
   flex-direction: column;
   overflow: hidden;
-}
-.block-cards_card:nth-child(5),
-.block-cards_card:nth-child(6),
-.block-cards_card:nth-child(7),
-.block-cards_card:nth-child(8),
-.block-cards_card:nth-child(9),
-.block-cards_card:nth-child(10),
-.block-cards_card:nth-child(11),
-.block-cards_card:nth-child(12){
-  margin-top: 0.2%;
+  margin-bottom: 1%;
 }
 .block-cards_card > img{
   transition: 1.5s;

@@ -1,77 +1,77 @@
 @media screen and (max-width: 1438px){
-  .section-gifts{
-    height: 115em;
-  }
-}
-@media screen and (max-width: 1069px){
-  .section-gifts{
-    height: 153.5em;
-  }
+  .section-gifts,
   .section-gifts-block{
-    margin-top: -25%;
-  }
-}
-@media screen and (max-width: 930px){
-  .section-gifts-block{
-    margin-top: -32%;
+    height: auto;
   }
 }
 @media screen and (max-width: 768px) {
-  .section-gifts{
+  .section-gifts,
+  .section-gifts-block{
     width: 100%;
-    height: 153.5em;
+    height: auto;
   }
   .section-gifts_bg{
     width: 100.5%;
-    height: 4.3%;
-  }
-  .section-gifts-block{
-    width: 90%;
-    margin-top: -5.95%;
   }
   .section-gifts-block_cards{
     width: 100%;
-    height: 88%;
     justify-content: center;
     column-gap: 1.55%;
   }
-}
-@media screen and (max-width: 714px) {
-  .section-gifts-block{
-    width: 100%;
-    margin-top: -10%;
+  .btn-scrolling-up{
+    border: 1px solid #ff4646;
+    border-radius: 100px;
+    width: 56px;
+    height: 56px;
+    background-color: #fff;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    position: fixed;
+    left: 90%;
+    bottom: 5%;
   }
-  .section-gifts-block_cards{
-    width: 100%;
+  .btn-scrolling-up_line-rigth,
+  .btn-scrolling-up_line-left{
+    width: 0.5em;
+    height: 0.1rem;
+    background-color: #ff4646;
+    position: relative;
+    bottom: 0.25em;
+  }
+  .btn-scrolling-up_line-rigth{
+    left: 0.85em;
+    transform: rotate(45deg);
+  }
+  .btn-scrolling-up_line-left{
+    right: 0.85em;
+    transform: rotate(-45deg);
+  }
+  .btn-scrolling-up_line-centre{
+    width: 0.9rem;
+    height: 0.1rem;
+    background-color: #ff4646;
+    transform: rotate(90deg);
   }
 }
 @media screen and (max-width: 648px) {
-  .section-gifts{
-    height: 285em;
-  }
-  .section-gifts-block{
-    width: 90%;
-    margin-top: -20%;
-  }
   .section-gifts-block_cards{
     width: 90%;
   }
+  .btn-scrolling-up{
+    left: 85%;
+  }
 }
 @media screen and (max-width: 490px) {
-  .section-gifts{
-    height: 290em;
-  }
-  .section-gifts-block{
-    margin-top: -22%;
-  }
-  .section-gifts-block_title{
-    width: 100%;
-    height: 15em;
+  .section-gifts-block_title {
+    width: 90%;
+    height: auto;
+    overflow-wrap: break-word;
   }
   .section-gifts-block_tabs{
     width: 22.125em;
     justify-content: center;
-    align-items: center;
+    margin-bottom: 3.2%;
   }
   .gift-tab{
     padding: 0.75em 0.5em;
@@ -89,47 +89,6 @@
   .gift-tab:nth-child(4){
     width: 119px;
   }
-}
-@media screen and (max-width: 427px) {
-  .section-gifts{
-    height: 290em;
-  }
-  .section-gifts-block{
-    margin-top: -36%;
-  }
-}
-@media screen and (max-width: 380px) {
-  .section-gifts{
-    width: 100%;
-    height: 292.25em;
-  }
-  .section-gifts_bg{
-    height: 53px;
-  }
-  .section-gifts-block{
-    width: 90%;
-    height: 284.75em;
-    margin-top: 1.6%;
-    gap: 0.45%;
-  }
-  .section-gifts-block_cards{
-    width: 91%;
-    height: 4236px;
-    gap: 0.28%;
-  }
-  .gift-tab{
-    padding: 12px 8px;
-  }
-  .block-cards_card:nth-child(5),
-.block-cards_card:nth-child(6),
-.block-cards_card:nth-child(7),
-.block-cards_card:nth-child(8),
-.block-cards_card:nth-child(9),
-.block-cards_card:nth-child(10),
-.block-cards_card:nth-child(11),
-.block-cards_card:nth-child(12){
-  margin-top: 0%;
-}
 }
 @media (hover: hover) {
   .header-container_menu-list > li:nth-child(1):hover{
@@ -150,5 +109,8 @@
   }
   .block-cards_card:hover > .block-cards_card-title > .card-title-title{
     color: #ff4646;
+  }
+  .btn-scrolling-up:hover{
+    cursor: pointer;
   }
 }

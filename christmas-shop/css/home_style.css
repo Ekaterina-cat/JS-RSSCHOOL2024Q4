@@ -170,6 +170,11 @@
   justify-content: space-between;
   align-items: center;
 }
+.section-slider-container_row-slider-item{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
 .section-slider-container_row-slider-text{
   font: 600 78px 'Montserrat';
   letter-spacing: 0.02em;
@@ -177,22 +182,48 @@
   text-align: center;
   color: #fff;
 }
+.section-slider-container_row-slider-item:nth-child(1){
+  width: 404px;
+}
+.section-slider-container_row-slider-item:nth-child(2){
+  width: 550px;
+}
+.section-slider-container_row-slider-item:nth-child(3){
+  width: 444px;
+}
+.section-slider-container_row-slider-item:nth-child(4){
+  width: 535px;
+}
+.section-slider-container_row-slider-item:nth-child(1) > .section-slider-container_row-slider-text{
+  width: 184px;
+}
+.section-slider-container_row-slider-item:nth-child(2) > .section-slider-container_row-slider-text{
+  width: 330px;
+}
+.section-slider-container_row-slider-item:nth-child(3) > .section-slider-container_row-slider-text{
+  width: 224px;
+}
+.section-slider-container_row-slider-item:nth-child(4) > .section-slider-container_row-slider-text{
+  width: 315px;
+}
 .section-slider-container_row-slider-img{
   border-radius: 20px;
   width: 200px;
   height: 200px;
+  background-position: center;
+  background-size: contain;
 }
-.section-slider-container_row-slider-img:nth-child(2){
-  background: url(../img/slider-img1.png);
+.section-slider-container_row-slider-item:nth-child(1) > .section-slider-container_row-slider-img{
+  background-image: url(../img/slider-img1.png);
 }
-.section-slider-container_row-slider-img:nth-child(4){
-  background: url(../img/slider-img2.png);
+.section-slider-container_row-slider-item:nth-child(2) > .section-slider-container_row-slider-img{
+  background-image: url(../img/slider-img2.png);
 }
-.section-slider-container_row-slider-img:nth-child(6){
-  background: url(../img/slider-img3.png);
+.section-slider-container_row-slider-item:nth-child(3) > .section-slider-container_row-slider-img{
+  background-image: url(../img/christmas-tree-ball.png);
 }
-.section-slider-container_row-slider-img:nth-child(8){
-  background: url(../img/slider-img4.png);
+.section-slider-container_row-slider-item:nth-child(4) > .section-slider-container_row-slider-img{
+  background-image: url(../img/fairytale-house.png);
 }
 .section-slider-container_switch{
   width: 99.5%;
@@ -261,38 +292,21 @@ path{
   display: flex;
   justify-content: space-between;
 }
-.cards_card{
+.block-cards_card{
   border-radius: 20px;
   width: 310px;
   height: 342px;
   background: #ecf3f8;
   overflow: hidden;
 }
-.card-img{
-  width: 310px;
-  height: 230px;
-  transition: 1.5s;
-}
-.card-img_first{
-  background: url(../img/image_card1.png);
-}
-.card-img_second{
-  background: url(../img/image_card2.png);
-}
-.card-img_third{
-  background: url(../img/image_card3.png);
-}
-.card-img_fourth{
-  background: url(../img/image_card4.png);
-}
-.card-content{
+.block-cards_card-title{
   border-radius: 20px;
   padding: 20px;
   width: 310px;
   height: 112px;
   background: #fff;
 }
-.card-content-title{
+.card-title-text{
   font: 600 12px/130% 'Montserrat';
   letter-spacing: 0.05em;
   text-transform: uppercase;
@@ -309,7 +323,7 @@ path{
 .card-title_color-fourth{
   color: #ff43f7;
 }
-.card-content-text{
+.card-title-title{
   font: 600 16px/152% 'Montserrat';
   letter-spacing: 0.085em;
   text-transform: uppercase;
@@ -430,6 +444,7 @@ path{
   width: 20px;
   height: 0px;
   transform: rotate(90deg);
+  transform: translateX();
 }
 
 /*End Section CTA*/
