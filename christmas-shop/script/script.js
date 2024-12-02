@@ -21,6 +21,8 @@ const modalSnowLove = document.querySelector('.snow-love');
 const modalSnowDream = document.querySelector('.snow-dream');
 const btnCloseModal = document.querySelector('.modal-window_conteiner-close');
 const btnScrollingUp = document.querySelector(".btn-scrolling-up");
+const btnSliders = document.querySelectorAll('.section-slider-container_switch-btn');
+const blockSlider = document.querySelector('.section-slider-container_row-slider');
 
 //Burger
 function burgerOpenClose () {
@@ -224,3 +226,9 @@ function randomInfoCard(jsonObj) {
     }    
   });
 }
+
+//Slider Show
+
+btnSliders[1].addEventListener('click', () => {})
+
+btnSliders[0].addEventListener('click', () => {})

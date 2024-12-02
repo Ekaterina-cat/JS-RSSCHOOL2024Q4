@@ -170,6 +170,11 @@
   justify-content: space-between;
   align-items: center;
 }
+.section-slider-container_row-slider-item{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
 .section-slider-container_row-slider-text{
   font: 600 78px 'Montserrat';
   letter-spacing: 0.02em;
@@ -177,22 +182,48 @@
   text-align: center;
   color: #fff;
 }
+.section-slider-container_row-slider-item:nth-child(1){
+  width: 404px;
+}
+.section-slider-container_row-slider-item:nth-child(2){
+  width: 550px;
+}
+.section-slider-container_row-slider-item:nth-child(3){
+  width: 444px;
+}
+.section-slider-container_row-slider-item:nth-child(4){
+  width: 535px;
+}
+.section-slider-container_row-slider-item:nth-child(1) > .section-slider-container_row-slider-text{
+  width: 184px;
+}
+.section-slider-container_row-slider-item:nth-child(2) > .section-slider-container_row-slider-text{
+  width: 330px;
+}
+.section-slider-container_row-slider-item:nth-child(3) > .section-slider-container_row-slider-text{
+  width: 224px;
+}
+.section-slider-container_row-slider-item:nth-child(4) > .section-slider-container_row-slider-text{
+  width: 315px;
+}
 .section-slider-container_row-slider-img{
   border-radius: 20px;
   width: 200px;
   height: 200px;
+  background-position: center;
+  background-size: contain;
 }
-.section-slider-container_row-slider-img:nth-child(2){
-  background: url(../img/slider-img1.png);
+.section-slider-container_row-slider-item:nth-child(1) > .section-slider-container_row-slider-img{
+  background-image: url(../img/slider-img1.png);
 }
-.section-slider-container_row-slider-img:nth-child(4){
-  background: url(../img/slider-img2.png);
+.section-slider-container_row-slider-item:nth-child(2) > .section-slider-container_row-slider-img{
+  background-image: url(../img/slider-img2.png);
 }
-.section-slider-container_row-slider-img:nth-child(6){
-  background: url(../img/slider-img3.png);
+.section-slider-container_row-slider-item:nth-child(3) > .section-slider-container_row-slider-img{
+  background-image: url(../img/christmas-tree-ball.png);
 }
-.section-slider-container_row-slider-img:nth-child(8){
-  background: url(../img/slider-img4.png);
+.section-slider-container_row-slider-item:nth-child(4) > .section-slider-container_row-slider-img{
+  background-image: url(../img/fairytale-house.png);
 }
 .section-slider-container_switch{
   width: 99.5%;
@@ -413,6 +444,7 @@ path{
   width: 20px;
   height: 0px;
   transform: rotate(90deg);
+  transform: translateX();
 }
 
 /*End Section CTA*/
