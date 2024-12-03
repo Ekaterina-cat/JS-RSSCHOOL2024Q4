@@ -77,6 +77,26 @@
     justify-content: space-between;
   }
 }
+@media screen and (max-width: 420px) {
+  .modal-window_conteiner,
+  .modal-window_conteiner-img,
+  .modal-window_conteiner-content{
+    width: 22.75em;
+  }
+  .modal-window-superpowers > p:nth-child(1){
+    width: 9.3em;
+  }
+  .modal-window_conteiner-content-info_superpowers,
+  .modal-window-superpowers{
+    width: 20.2em;
+  }
+  .modal-window_snow{
+    align-self: center;
+  }
+  .modal-window_conteiner-close{
+    left: 312px;
+  }
+}
 @media screen and (max-width: 380px) {
   body,
   .header,
