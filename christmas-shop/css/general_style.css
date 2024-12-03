@@ -171,22 +171,22 @@ body{
 }
 .modal-window_conteiner{
   border-radius: 20px;
-  width: 400px;
+  width: 25em;
   height: 514px;
   background-color: #ecf3f8;
   margin: 0 auto;
 }
 .modal-window_conteiner-img{
-  width: 400px;
+  width: 25em;
   height: 230px;
   background-position: center;
-  background-size: contain;
+  background-size: cover;
   background-repeat: no-repeat;
 }
 .modal-window_conteiner-content{
   border-radius: 20px;
   padding: 20px;
-  width: 400px;
+  width: 25em;
   height: 284px;
   background-color: #fff;
 }
@@ -195,7 +195,7 @@ body{
   letter-spacing: 0.05em;
   text-transform: uppercase;
   margin-top: 0;
-  margin-bottom: 3.4%;
+  margin-bottom: 2.6%;
 }
 .modal-window_title{
   font: 600 16px/152% 'Montserrat';
@@ -203,11 +203,14 @@ body{
   text-transform: uppercase;
   color: #181c29;
   margin-top: 0;
+  margin-bottom: 2.3%;
   transition: 1.2s;
 }
 .modal-window_info{
   font: 400 16px/148% 'Montserrat';
   color: #181c29;
+  margin-top: 0;
+  margin-bottom: 0;
 }
 .modal-window_conteiner-content-info{
   width: 360px;
@@ -218,14 +221,15 @@ body{
   letter-spacing: 0.05em;
   text-transform: uppercase;
   color: #181c29;
-  margin-bottom: 0;
+  margin-top: 5.5%;
+  margin-bottom: 2.75%;
 }
 .modal-window_conteiner-content-info_superpowers{
-  width: 360px;
+  width: 22.5;
   height: 96px;
 }
 .modal-window-superpowers{
-  width: 360px;
+  width: 22.5em;
   height: 24px;
   font: 400 16px/148% 'Montserrat';
   color: #181c29;
@@ -236,20 +240,22 @@ body{
   margin-top: 0;
 }
 .modal-window-superpowers > p:nth-child(1){
- width: 117px;
+ width: 11.25em;
 }
 .modal-window_snow{
   display: flex;
-  align-items: center;
+  align-content: space-between;
   justify-content: start;
+  align-self: center;
   width: 112px;
   height: 16px;
+  gap: 7%;
 }
 .modal-window_conteiner-close{
   width: 40px;
   height: 40px;
   position: relative;
-  bottom: 500px;
+  bottom: 502px;
   left: 350px;
   display: flex;
   flex-direction: column;
@@ -268,6 +274,8 @@ body{
   transform: rotate(45deg);
 }
 .modal-window_conteiner-close_line-second{
+  position: relative;
+  top: 0.01em;
   transform: rotate(-45deg);
 }
 
