@@ -28,8 +28,12 @@ const btnSliders = document.querySelectorAll('.section-slider-container_switch-b
 function burgerOpenClose () {
   if (menu.classList.contains('header-container_menu-active')) {
     menu.classList.remove('header-container_menu-active');
+    document.body.style.overflowY = null;
+    document.body.style.height = null;
   } else {
     menu.classList.add('header-container_menu-active');
+    document.body.style.overflowY = 'hidden';
+    document.body.style.height = '100vh';
   }
   if (closeBurger.classList.contains('header_burger-close') &&
     firstLineBurgerMenu.classList.contains('burger_line_first-repeat') &&
@@ -235,7 +239,7 @@ function randomInfoCard(jsonObj) {
 
 //Slider Show
 let position = 0;
-let sliderToShow = 5;
+let sliderToShow = 5.5;
 let sliderToScroll = 1;
 let sliderContainer = document.querySelector('.section-slider-container_row');
 let sliderTrack = document.querySelector('.section-slider-container_row-slider');
@@ -243,35 +247,33 @@ let sliderItems = document.querySelectorAll('.section-slider-container_row-slide
 let sliderItemWidth = sliderContainer.clientWidth / sliderToShow;
 let movePosition = sliderToScroll * sliderItemWidth;
 
-
-checkDisabledBtns();
-
 sliderItems.forEach(item => {
   item.style.minWidth = `${sliderItemWidth}px`;
+  checkDisabledBtns();
 });
 
 btnSliders[1].addEventListener('click', () => {
-  checkDisabledBtns()
   const itemsRigth = (Math.abs(position) + sliderToShow * sliderItemWidth) / sliderItemWidth;
   position -= itemsRigth >= sliderToScroll ? movePosition : itemsRigth * sliderItemWidth;
   changesSliderPosition();
 })
 
 btnSliders[0].addEventListener('click', () => {
-  checkDisabledBtns()
   const itemsLeft = Math.abs(position) / sliderItemWidth;
   position += itemsLeft >= sliderToScroll ? movePosition : itemsLeft * sliderItemWidth;
   changesSliderPosition();
 })
 
 function changesSliderPosition () {
-  sliderTrack.style.transform = `translateX(${position}px)`
+  checkDisabledBtns();
+  sliderTrack.style.transform = `translateX(${position}px)`;
 }
 function checkDisabledBtns() {
-  if (position === 0){
-    btnSliders[1].disabled
+  btnSliders[0].disabled = position === 0
+  if (screen.width > 768) {
+    btnSliders[1].disabled = Math.abs(position) === (sliderItemWidth * 3);
   }
-  if (position === -850) {
-    btnSliders[0].disabled
+  if (screen.width < 768) {
+    btnSliders[1].disabled = Math.abs(position) === (sliderItemWidth * 6);
   }
 }
