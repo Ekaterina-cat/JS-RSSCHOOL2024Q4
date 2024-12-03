@@ -210,8 +210,14 @@ document.addEventListener("DOMContentLoaded", function () {
 //Random Cards
 
 function randomInfoCard(jsonObj) {
+  const numUsed = new Set();
   cardGifts.forEach(card => {
-    let randomIndex = Math.floor(Math.random() * jsonObj.length)
+    let randomIndex;
+    do {
+      randomIndex = Math.floor(Math.random() * jsonObj.length);
+    }
+    while (numUsed.has(randomIndex));
+    numUsed.add(randomIndex);
     card.querySelector('img').src = `./img/${jsonObj[randomIndex].category}.png`
     card.children[1].children[0].innerHTML = jsonObj[randomIndex].category
     card.children[1].children[1].innerHTML = jsonObj[randomIndex].name;
@@ -223,13 +229,13 @@ function randomInfoCard(jsonObj) {
     }
     if (jsonObj[randomIndex].category === 'For Harmony') {
       card.children[1].querySelector('.card-title-text').style.color = '#ff43f7'
-    }    
+    }
   });
 }
 
 //Slider Show
 let position = 0;
-let sliderToShow = 3;
+let sliderToShow = 5;
 let sliderToScroll = 1;
 let sliderContainer = document.querySelector('.section-slider-container_row');
 let sliderTrack = document.querySelector('.section-slider-container_row-slider');
