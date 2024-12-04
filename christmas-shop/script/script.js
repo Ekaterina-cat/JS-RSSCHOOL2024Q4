@@ -243,12 +243,12 @@ function randomInfoCard(jsonObj) {
 
 //Slider Show
 let position = 0;
-let sliderToShow = 5.5;
+let sliderToShow = 5;
 let sliderToScroll = 1;
 let sliderContainer = document.querySelector('.section-slider-container_row');
 let sliderTrack = document.querySelector('.section-slider-container_row-slider');
 let sliderItems = document.querySelectorAll('.section-slider-container_row-slider-item');
-let sliderItemWidth = sliderContainer.clientWidth / sliderToShow;
+let sliderItemWidth = Math.round(sliderContainer.clientWidth / sliderToShow);
 let movePosition = sliderToScroll * sliderItemWidth;
 
 sliderItems.forEach(item => {
@@ -270,14 +270,29 @@ btnSliders[0].addEventListener('click', () => {
 
 function changesSliderPosition () {
   checkDisabledBtns();
+  window.addEventListener('resize', () => {
+    position = 0;
+    sliderTrack.style.transform = `translateX(${position}px)`;
+    checkDisabledBtns();
+  });
+  window.removeEventListener('resize', () => {
+    position = 0;
+  });
   sliderTrack.style.transform = `translateX(${position}px)`;
 }
+
 function checkDisabledBtns() {
   btnSliders[0].disabled = position === 0
-  if (screen.width > 768) {
-    btnSliders[1].disabled = Math.abs(position) === (sliderItemWidth * 3);
-  }
-  if (screen.width < 768) {
-    btnSliders[1].disabled = Math.abs(position) === (sliderItemWidth * 6);
+  btnSliders[1].disabled = Math.abs(position) === (sliderItemWidth * 3);
+  for (let i = 0; i < btnSliders.length; i++) {    
+    if (btnSliders[i].hasAttribute('disabled')) {
+      btnSliders[i].style.border = '1px solid rgba(255, 255, 255, 0.5)'
+      btnSliders[i].children[0].children[0].attributes[1].nodeValue = 'rgba(255, 255, 255, 0.5)'
+      btnSliders[i].style.cursor = 'auto'
+    } else {
+      btnSliders[i].style.border = '1px solid rgba(255, 255, 255)'
+      btnSliders[i].children[0].children[0].attributes[1].nodeValue = 'rgba(255, 255, 255)'
+      btnSliders[i].style.cursor = 'pointer';
+    }
   }
 }
