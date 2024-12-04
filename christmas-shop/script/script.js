@@ -75,6 +75,10 @@ btnSwitchGifts.forEach(btnSwitchGift => {
       let category = cardGifts[i].childNodes[2].nextElementSibling.firstElementChild.innerHTML;
       if (!(String(btnSwitchGift.innerHTML).toUpperCase() === String(category).toUpperCase())) {
         cardGifts[i].style.display = 'none';
+        document.querySelector('.section-gifts').style.height = 'auto';
+        document.querySelector('.section-gifts-block').style.height = 'auto';
+        document.querySelector('.section-gifts-block_title').style.marginBottom = '1.8%';
+        document.querySelector('.section-gifts-block_tabs').style.marginBottom = '1.8%';
       }
       if (btnSwitchGift.innerHTML === 'all'){
         cardGifts[i].style.display = 'block';
