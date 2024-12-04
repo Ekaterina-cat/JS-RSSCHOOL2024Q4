@@ -99,7 +99,7 @@
     background-color: rgba(255, 255, 255, 0.2);
   }
   .gift-tab:nth-child(1):hover{
-    cursor: default;
+    cursor: pointer;
   }
   .block-cards_card:hover{
     cursor: pointer;
