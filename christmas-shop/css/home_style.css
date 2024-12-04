@@ -233,7 +233,7 @@
   gap: 1.2em;
 }
 .section-slider-container_switch-btn{
-  border: 1px solid rgba(255, 255, 255, 0.4);
+  border: 1px solid rgba(255, 255, 255);
   border-radius: 20px;
   width: 56px;
   height: 56px;
