@@ -19,7 +19,7 @@ function countdownToNewYear() {
   const leftSeconds = Math.floor(leftTime / 1000) % 60;
   
   daysUntilNewYear.innerHTML = leftDays;
-  hoursUntilNewYear.innerHTML = leftHours;
+  hoursUntilNewYear.innerHTML = leftHours + 3;
   mimutesUntilNewYear.innerHTML = leftMinutes;
   secondsUntilNewYear.innerHTML = leftSeconds; 
 }
