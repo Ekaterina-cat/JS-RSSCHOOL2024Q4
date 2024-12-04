@@ -228,17 +228,17 @@
 /*Disabling Hover for mobile*/
 
 @media (hover: hover) {
-  .section-hero-container_btn:hover{
+  /* .section-hero-container_btn:hover{
     cursor: pointer;
     filter: invert(1);
-  }
-  .section-slider-container_switch-btn:hover{
+  } */
+  /* .section-slider-container_switch-btn:hover{
     cursor: pointer;
     background-color: #fff;
   }
   .section-slider-container_switch-btn:hover > svg > path{
     stroke: #ff4646;
-  }
+  } */
   .cards_card:hover{
     cursor: pointer;
   }
