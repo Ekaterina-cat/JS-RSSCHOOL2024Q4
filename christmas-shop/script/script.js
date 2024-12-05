@@ -226,7 +226,7 @@ function randomInfoCard(jsonObj) {
     }
     while (numUsed.has(randomIndex));
     numUsed.add(randomIndex);
-    card.querySelector('img').src = `./img/${jsonObj[randomIndex].category}.png`
+    card.querySelector('img').src = `./img/${jsonObj[randomIndex].category.toLowerCase()}.png`
     card.children[1].children[0].innerHTML = jsonObj[randomIndex].category
     card.children[1].children[1].innerHTML = jsonObj[randomIndex].name;
     if (String(jsonObj[randomIndex].category) === 'For Work') {
