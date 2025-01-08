@@ -2,6 +2,11 @@ const headerElem = document.createElement('header');
 headerElem.classList.add('header');
 document.body.append(headerElem);
 
+const titleGame = document.createElement('h1');
+titleGame.classList.add('header-title');
+headerElem.prepend(titleGame);
+titleGame.innerHTML = 'SIMON SAYS'
+
 const mainElem = document.createElement('main');
 mainElem.classList.add('main');
 headerElem.after(mainElem);
@@ -22,6 +27,31 @@ const settingsBlockElem = document.createElement('div');
 settingsBlockElem.classList.add('section-block-settings');
 globalBlockElem.prepend(settingsBlockElem);
 
+const settingsLevel = document.createElement('div');
+settingsLevel.classList.add('section-block-settings_level');
+settingsBlockElem.prepend(settingsLevel);
+
+const settingsLevelTitle = document.createElement('h2');
+settingsLevel.prepend(settingsLevelTitle);
+settingsLevelTitle.innerHTML = 'LEVEL';
+
+const levelBlockChoice = document.createElement('div');
+levelBlockChoice.classList.add('settings_level-choice');
+settingsLevel.append(levelBlockChoice);
+
+const settingsRound = document.createElement('div');
+settingsRound.classList.add('section-block-settings_round');
+settingsBlockElem.append(settingsRound);
+
+const settingsRoundTitle = document.createElement('h2');
+settingsRound.prepend(settingsRoundTitle)
+settingsRoundTitle.innerHTML = "ROUND";
+
+const roundBlockDisplay = document.createElement('div');
+roundBlockDisplay.classList.add('settings_round-display');
+settingsRound.append(roundBlockDisplay);
+
+
 const keyboadBlockElem = document.createElement('div');
 keyboadBlockElem.classList.add('section-block-keyboard');
 globalBlockElem.append(keyboadBlockElem);
@@ -30,21 +60,53 @@ const listKeys = document.createElement('ul');
 listKeys.classList.add('section-block-keyboard_list');
 keyboadBlockElem.append(listKeys);
 
+const gameBlock = document.createElement('div');
+gameBlock.classList.add('section-block-game');
+settingsBlockElem.after(gameBlock)
+
 const arrNumKeys = [];
 const firstArrKeys = ["Q", "W", "E", "R", "T", "Y", "U", "I", "O", "P"];
 const secondArrKeys = ["A", "S", "D", "F", "G", "H", "J", "K", "L"];
 const thirdArrKeys = ["Z", "X", "C", "V", "B", "N", "M"];
 const arrKeys = [...firstArrKeys, ...secondArrKeys, ...thirdArrKeys];
 
-let itemList;
+let itemKeys;
 function addElemKeyboard () {
-  itemList = result = [];
+  itemKeys = result = [];
   for(let i = 0; i < arrKeys.length; i++){
     li = document.createElement("li");
     li.append(arrKeys[i]);
-    li.classList.add("keyboard_list-item")
+    li.classList.add("keyboard_list-item");
     result.push(li);
   };
   return result;
 };
 listKeys.append(...addElemKeyboard());
+
+const arrLevel = ['EASY', 'MEDIUM', 'DIFFICULT'];
+let itemLevel;
+function addElemLevel() {
+  itemLevel = result = [];
+  for (let i = 0; i < arrLevel.length; i++){
+    btnLevel = document.createElement('button');
+    btnLevel.append(arrLevel[i]);
+    btnLevel.classList.add('btn-level');
+    result.push(btnLevel);
+  }
+  return result;
+}
+levelBlockChoice.append(...addElemLevel());
+
+const arrRound = ['I', 'II', 'III', 'IV', 'V'];
+let itemRound;
+function addElemRound() {
+  itemRound = result = [];
+  for (let i = 0; i < arrRound.length; i++) {
+    btnRound = document.createElement('button');
+    btnRound.append(arrRound[i]);
+    btnRound.classList.add("btn-round");
+    result.push(btnRound)
+  }
+  return result;
+}
+roundBlockDisplay.append(...addElemRound());
