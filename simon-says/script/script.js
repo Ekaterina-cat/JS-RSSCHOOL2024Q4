@@ -60,11 +60,11 @@ const keyboadBlockElem = document.createElement('div');
 keyboadBlockElem.classList.add('section-block-keyboard');
 globalBlockElem.append(keyboadBlockElem);
 
-const listNumKey = document.createElement('ul');
+const listNumKey = document.createElement('div');
 listNumKey.classList.add('section-block-keyboardNum_list');
 keyboadBlockElem.prepend(listNumKey);
 
-const listKeys = document.createElement('ul');
+const listKeys = document.createElement('div');
 listKeys.classList.add('section-block-keyboard_list');
 keyboadBlockElem.append(listKeys);
 
@@ -83,7 +83,7 @@ let itemNumKeys;
 function addElemNumKeyboard() {
   itemNumKeys = result = [];
   for(let i = 0; i < arrNumKeys.length; i++) {
-    liNum = document.createElement('li');
+    liNum = document.createElement('button');
     liNum.append(arrNumKeys[i]);
     liNum.classList.add("keyboardNum_list-item");
     result.push(liNum);
@@ -96,7 +96,7 @@ let itemKeys;
 function addElemKeyboard () {
   itemKeys = result = [];
   for(let i = 0; i < arrKeys.length; i++){
-    li = document.createElement("li");
+    li = document.createElement("button");
     li.append(arrKeys[i]);
     li.classList.add("keyboard_list-item");
     result.push(li);
@@ -146,3 +146,30 @@ function addElemBasicBtn() {
   return result;
 }
 blockBtns.append(...addElemBasicBtn());
+
+itemLevel.forEach(level => {
+  level.addEventListener('click', () => {
+    for(let i = 0; i < itemNumKeys.length; i++) {
+      for(let j = 0; j < itemKeys.length; j++) {
+        if(level.textContent === "EASY") {
+          itemKeys[j].disabled = true;
+          itemKeys[j].style.pointerEvents = "none";
+          itemNumKeys[i].disabled = false;
+          itemNumKeys[i].style.pointerEvents = "inherit";
+        }
+        if(level.textContent === "MEDIUM") {
+          itemNumKeys[i].disabled = true;
+          itemNumKeys[i].style.pointerEvents = "none";
+          itemKeys[j].disabled = false;
+          itemKeys[j].style.pointerEvents = "inherit";
+        }
+        if(level.textContent === "DIFFICULT") {
+          itemNumKeys[i].disabled = false;
+          itemNumKeys[i].style.pointerEvents = "inherit";
+          itemKeys[j].disabled = false;
+          itemKeys[j].style.pointerEvents = "inherit";
+        }
+      }
+    }
+  });
+});

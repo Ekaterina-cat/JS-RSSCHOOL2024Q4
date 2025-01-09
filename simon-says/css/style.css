@@ -57,6 +57,19 @@ body {
 .btn-level {
   height: 3em;
   border: solid 2px;
+  cursor: pointer;
+  transition: .7s;
+  transform: scale(1);
+  position: relative;
+  transform-style: preserve-3d;
+  pointer-events: inherit;
+}
+.btn-level:hover {
+  transform: translateY(-0.1em);
+  box-shadow: 0.1em 0.1em rgb(105, 105, 105, 0.8);
+}
+.btn-level:active {
+  background-color: blue;
 }
 .btn-round {
   width: 3rem;
