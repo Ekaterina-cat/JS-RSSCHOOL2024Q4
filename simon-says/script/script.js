@@ -60,6 +60,10 @@ const keyboadBlockElem = document.createElement('div');
 keyboadBlockElem.classList.add('section-block-keyboard');
 globalBlockElem.append(keyboadBlockElem);
 
+const listNumKey = document.createElement('ul');
+listNumKey.classList.add('section-block-keyboardNum_list');
+keyboadBlockElem.prepend(listNumKey);
+
 const listKeys = document.createElement('ul');
 listKeys.classList.add('section-block-keyboard_list');
 keyboadBlockElem.append(listKeys);
@@ -68,11 +72,25 @@ const gameBlock = document.createElement('div');
 gameBlock.classList.add('section-block-game');
 settingsBlockElem.after(gameBlock)
 
-const arrNumKeys = [];
+const arrNumKeys = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'];
 const firstArrKeys = ["Q", "W", "E", "R", "T", "Y", "U", "I", "O", "P"];
 const secondArrKeys = ["A", "S", "D", "F", "G", "H", "J", "K", "L"];
 const thirdArrKeys = ["Z", "X", "C", "V", "B", "N", "M"];
 const arrKeys = [...firstArrKeys, ...secondArrKeys, ...thirdArrKeys];
+const arrAllKeys = [...arrNumKeys, ...arrKeys];
+
+let itemNumKeys;
+function addElemNumKeyboard() {
+  itemNumKeys = result = [];
+  for(let i = 0; i < arrNumKeys.length; i++) {
+    liNum = document.createElement('li');
+    liNum.append(arrNumKeys[i]);
+    liNum.classList.add("keyboardNum_list-item");
+    result.push(liNum);
+  }
+  return result;
+}
+listNumKey.append(...addElemNumKeyboard());
 
 let itemKeys;
 function addElemKeyboard () {
@@ -115,7 +133,7 @@ function addElemRound() {
 }
 roundBlockDisplay.append(...addElemRound());
 
-const arrBasicBtn = ['START', 'REPEAT', 'NEW GAME'];
+const arrBasicBtn = ['NEW GAME', 'REPEAT', 'START'];
 let itemBasicBtn;
 function addElemBasicBtn() {
   itemBasicBtn = result = [];

@@ -71,7 +71,11 @@ body {
 .section-block-keyboard {
   width: 95%;
   margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1.8rem;
 }
+.section-block-keyboardNum_list,
 .section-block-keyboard_list {
   width: 95%;
   margin: 0 auto;
@@ -80,15 +84,45 @@ body {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 2em;
+  gap: 1.8em;
 }
-.keyboard_list-item{
-  width: 2em;
-  height: 2em;
+.keyboardNum_list-item,
+.keyboard_list-item {
+  height: 2.1em;
+  font-weight: bold;
   background-color: aliceblue;
   text-align: center;
   border: 2px solid black;
+  cursor: pointer;
+  transition: .7s;
+  transform: scale(1);
+  position: relative;
+  transform-style: preserve-3d;
+}
+.keyboardNum_list-item {
+  width: 3.3em;
+  padding-top: 0.15rem;
+  padding-bottom: 0.15rem;
+  font-size: 1rem;
+  line-height: 1.6rem;
+  border-radius: 18%;
+}
+.keyboard_list-item {
+  width: 2.1em;
+  padding-top: 0.28rem;
+  padding-bottom: 0.28rem;
+  font-size: 1.5rem;
+  line-height: 2.4rem;
   border-radius: 20%;
+}
+.keyboardNum_list-item:hover,
+.keyboard_list-item:hover {
+  transform: translateY(-0.1em);
+  box-shadow: 0.1em 0.1em rgb(105, 105, 105, 0.8);
+}
+.keyboardNum_list-item:active,
+.keyboard_list-item:active {
+  background-color: blue;
 }
 .footer {
   width: 100%;
