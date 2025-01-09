@@ -39,6 +39,10 @@ const levelBlockChoice = document.createElement('div');
 levelBlockChoice.classList.add('settings_level-choice');
 settingsLevel.append(levelBlockChoice);
 
+const blockBtns = document.createElement('div');
+blockBtns.classList.add('section-block-settings_btns');
+settingsLevel.after(blockBtns);
+
 const settingsRound = document.createElement('div');
 settingsRound.classList.add('section-block-settings_round');
 settingsBlockElem.append(settingsRound);
@@ -110,3 +114,17 @@ function addElemRound() {
   return result;
 }
 roundBlockDisplay.append(...addElemRound());
+
+const arrBasicBtn = ['START', 'REPEAT', 'NEW GAME'];
+let itemBasicBtn;
+function addElemBasicBtn() {
+  itemBasicBtn = result = [];
+  for (let i = 0; i < arrBasicBtn.length; i++) {
+    basicBtn = document.createElement('button');
+    basicBtn.append(arrBasicBtn[i]);
+    basicBtn.classList.add('btn-basic');
+    result.push(basicBtn);
+  }
+  return result;
+}
+blockBtns.append(...addElemBasicBtn());
