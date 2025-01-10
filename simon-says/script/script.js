@@ -231,4 +231,22 @@ function getFillRandomSymbol() {
       }
     }
   });
-}
+};
+
+function levelDefault() {
+  itemLevel.forEach(levelDef => {
+    if(levelDef.textContent === "EASY") {
+      levelDef.classList.add('active');
+      getFillRandomSymbol();
+      for(let i = 0; i < itemNumKeys.length; i++) {
+        for(let j = 0; j < itemKeys.length; j++) {
+            itemKeys[j].disabled = true;
+            itemKeys[j].style.pointerEvents = "none";
+            itemNumKeys[i].disabled = false;
+            itemNumKeys[i].style.pointerEvents = "inherit";
+        }
+      }
+    };
+  });
+};
+levelDefault();
