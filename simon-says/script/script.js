@@ -79,6 +79,8 @@ const thirdArrKeys = ["Z", "X", "C", "V", "B", "N", "M"];
 const arrKeys = [...firstArrKeys, ...secondArrKeys, ...thirdArrKeys];
 const arrAllKeys = [...arrNumKeys, ...arrKeys];
 
+let countIndex = 0;
+
 let itemNumKeys;
 function addElemNumKeyboard() {
   itemNumKeys = result = [];
@@ -176,8 +178,9 @@ itemLevel.forEach(level => {
 
 itemBasicBtn.forEach(elem => {
   elem.addEventListener('click', () => {
-    for(let i = 0; i < itemBasicBtn.length; i++) {
-      if(elem.textContent === 'START') {
+    if(elem.textContent === 'START') {
+      appearanceOfHints()
+      for(let i = 0; i < itemBasicBtn.length; i++) {
         elem.style.display = "none";
         itemLevel[i].disabled = true;
         itemLevel[i].style.pointerEvents = "inherit";
@@ -250,3 +253,43 @@ function levelDefault() {
   });
 };
 levelDefault();
+
+function appearanceOfHints() {
+  if (countIndex < ) {
+    setTimeout(() => {
+      requestAnimationFrame(() => {
+        if(countIndex > 0) {
+          itemGameField[countIndex - 1].style.display = 'none';
+        }
+        keyHintNum(itemGameField[countIndex]);
+        keyHintWord(itemGameField[countIndex])
+        itemGameField[countIndex].style.display = 'block';
+        countIndex++;
+        setTimeout(() => {
+          setTimeout(appearanceOfHints, 3000);
+        }, 500);
+      });
+    }, 16);
+  }
+};
+
+function keyHintNum(x) {
+  for (let i = 0; i < itemNumKeys.length; i++) {
+    if (x.textContent === itemNumKeys[i].textContent) {
+      itemNumKeys[i].style.backgroundColor = 'red';
+      setTimeout(() => {
+        itemNumKeys[i].style.backgroundColor = 'aliceblue';
+      }, 3200);
+    }
+  }
+}
+function keyHintWord(y) {
+  for (let i = 0; i < itemKeys.length; i++) {
+    if (y.textContent === itemKeys[i].textContent) {
+      itemKeys[i].style.backgroundColor = 'red';
+      setTimeout(() => {
+        itemKeys[i].style.backgroundColor = 'aliceblue';
+      }, 3200);
+    }
+  }
+}

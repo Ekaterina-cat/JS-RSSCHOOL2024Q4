@@ -92,11 +92,16 @@ body {
 .cell-field {
   width: 4rem;
   height: 4rem;
-  border: solid 2px purple;
   text-align: center;
-  padding-top: 0.7rem;
-  padding-bottom: 0.7rem;
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
   font-size: 2rem;
+}
+.cell-field:nth-child(odd) {
+  border: solid 5px purple;
+}
+.cell-field:nth-child(even) {
+  border: solid 5px greenyellow;
 }
 .section-block-keyboard {
   width: 95%;
