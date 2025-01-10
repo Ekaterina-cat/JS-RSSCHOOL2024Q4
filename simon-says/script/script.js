@@ -173,3 +173,62 @@ itemLevel.forEach(level => {
     }
   });
 });
+
+itemBasicBtn.forEach(elem => {
+  elem.addEventListener('click', () => {
+    for(let i = 0; i < itemBasicBtn.length; i++) {
+      if(elem.textContent === 'START') {
+        elem.style.display = "none";
+        itemLevel[i].disabled = true;
+        itemLevel[i].style.pointerEvents = "inherit";
+        itemRound[0].classList.add('active')
+      }
+    }
+  });
+});
+
+function styleActivLevel() {
+  itemLevel.forEach(elem => {
+    elem.addEventListener('click', (e) => {
+      e.preventDefault(); 
+      itemLevel.forEach(otherItem => {
+        otherItem.classList.remove('active');
+      });
+      elem.classList.add('active');
+      getFillRandomSymbol();
+    })
+  });
+}
+styleActivLevel();
+
+let itemGameField;
+function createElemGameField() {
+  itemGameField = result = [];
+  for(let i = 0; i < 10; i++) {
+    cellField = document.createElement('p');
+    cellField.append();
+    cellField.classList.add('cell-field');
+    cellField.style.display = 'none'
+    result.push(cellField);
+  }
+  return result;
+}
+gameBlock.append(...createElemGameField());
+
+function getFillRandomSymbol() {
+  itemLevel.forEach(e => {
+    if(e.classList.contains('active')) {
+      for (let i = 0; i < itemGameField.length; i++) {
+        if (e.textContent === "EASY") {
+          itemGameField[i].innerHTML = arrNumKeys[Math.floor(Math.random() * arrNumKeys.length)];
+        }
+        if (e.textContent === "MEDIUM") {
+          itemGameField[i].innerHTML = arrKeys[Math.floor(Math.random() * arrKeys.length)]
+        }
+        if (e.textContent === "DIFFICULT") {
+          itemGameField[i].innerHTML = arrAllKeys[Math.floor(Math.random() * arrAllKeys.length)]
+        }
+      }
+    }
+  });
+}
