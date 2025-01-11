@@ -80,6 +80,7 @@ const arrKeys = [...firstArrKeys, ...secondArrKeys, ...thirdArrKeys];
 const arrAllKeys = [...arrNumKeys, ...arrKeys];
 
 let countIndex = 0;
+let countRepeat;
 
 let itemNumKeys;
 function addElemNumKeyboard() {
@@ -149,43 +150,50 @@ function addElemBasicBtn() {
 }
 blockBtns.append(...addElemBasicBtn());
 
-itemLevel.forEach(level => {
-  level.addEventListener('click', () => {
-    for(let i = 0; i < itemNumKeys.length; i++) {
-      for(let j = 0; j < itemKeys.length; j++) {
-        if(level.textContent === "EASY") {
-          itemKeys[j].disabled = true;
-          itemKeys[j].style.pointerEvents = "none";
-          itemNumKeys[i].disabled = false;
-          itemNumKeys[i].style.pointerEvents = "inherit";
-        }
-        if(level.textContent === "MEDIUM") {
-          itemNumKeys[i].disabled = true;
-          itemNumKeys[i].style.pointerEvents = "none";
-          itemKeys[j].disabled = false;
-          itemKeys[j].style.pointerEvents = "inherit";
-        }
-        if(level.textContent === "DIFFICULT") {
-          itemNumKeys[i].disabled = false;
-          itemNumKeys[i].style.pointerEvents = "inherit";
-          itemKeys[j].disabled = false;
-          itemKeys[j].style.pointerEvents = "inherit";
-        }
+
+
+function keyboardActivation(activLevel) {
+  for(let i = 0; i < itemNumKeys.length; i++) {
+    for(let j = 0; j < itemKeys.length; j++) {
+      if(activLevel.textContent === "EASY") {
+        itemKeys[j].disabled = true;
+        itemKeys[j].style.pointerEvents = "none";
+        itemNumKeys[i].disabled = false;
+        itemNumKeys[i].style.pointerEvents = "inherit";
+      }
+      if(activLevel.textContent === "MEDIUM") {
+        itemNumKeys[i].disabled = true;
+        itemNumKeys[i].style.pointerEvents = "none";
+        itemKeys[j].disabled = false;
+        itemKeys[j].style.pointerEvents = "inherit";
+      }
+      if(activLevel.textContent === "DIFFICULT") {
+        itemNumKeys[i].disabled = false;
+        itemNumKeys[i].style.pointerEvents = "inherit";
+        itemKeys[j].disabled = false;
+        itemKeys[j].style.pointerEvents = "inherit";
       }
     }
+  }
+}
+
+itemLevel.forEach(level => {
+  level.addEventListener('click', () => {
+    keyboardActivation(level);
   });
 });
 
 itemBasicBtn.forEach(elem => {
   elem.addEventListener('click', () => {
     if(elem.textContent === 'START') {
-      appearanceOfHints()
       for(let i = 0; i < itemBasicBtn.length; i++) {
         elem.style.display = "none";
         itemLevel[i].disabled = true;
         itemLevel[i].style.pointerEvents = "inherit";
         itemRound[0].classList.add('active')
       }
+      numSymbolsOnField()
+      appearanceOfHints()
     }
   });
 });
@@ -255,7 +263,12 @@ function levelDefault() {
 levelDefault();
 
 function appearanceOfHints() {
-  if (countIndex < ) {
+  if (countIndex === countRepeat){
+    itemGameField[countIndex - 1].style.display = 'none'
+    cancelClickBan()
+  }
+  if (countIndex < countRepeat) {
+    clickBan()
     setTimeout(() => {
       requestAnimationFrame(() => {
         if(countIndex > 0) {
@@ -292,4 +305,49 @@ function keyHintWord(y) {
       }, 3200);
     }
   }
+};
+
+function numSymbolsOnField() {
+  itemRound.forEach(elem => {
+    for (let i = 0; i < arrRound.length; i++) {
+      if (elem.classList.contains('active') && elem.textContent === arrRound[i]) {
+        countRepeat = (i + 1) * 2;
+      }
+    }
+  });
+};
+
+function clickBan() {
+  itemKeys.forEach(key => {
+    key.style.pointerEvents = "none"
+    key.addEventListener ('click', (e) => {
+      e.preventDefault()
+    });
+  });
+  itemNumKeys.forEach(numKey => {
+    numKey.style.pointerEvents = "none"
+    numKey.addEventListener('click', (e) => {
+      e.preventDefault();
+    })  
+  });
+}
+
+function cancelClickBan() {
+  itemKeys.forEach(key => {
+    key.style.pointerEvents = "inherit"
+    key.addEventListener ('click', (e) => {
+      e.stopPropagation()
+    });
+  });
+  itemNumKeys.forEach(numKey => {
+    numKey.style.pointerEvents = "inherit"
+    numKey.addEventListener('click', (e) => {
+      e.stopPropagation();
+    })  
+  });
+itemLevel.forEach(level => {
+  if (level.classList.contains('active')) {
+    keyboardActivation(level)
+  }
+});
 }
