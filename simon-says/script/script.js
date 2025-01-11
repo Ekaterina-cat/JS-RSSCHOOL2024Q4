@@ -277,6 +277,7 @@ function appearanceOfHints() {
         keyHintNum(itemGameField[countIndex]);
         keyHintWord(itemGameField[countIndex])
         itemGameField[countIndex].style.display = 'block';
+        itemGameField[countIndex].classList.add('active');
         countIndex++;
         setTimeout(() => {
           setTimeout(appearanceOfHints, 3000);
@@ -330,6 +331,9 @@ function clickBan() {
       e.preventDefault();
     })  
   });
+  document.addEventListener('keydown', (e) => {
+    e.preventDefault()
+  });
 }
 
 function cancelClickBan() {
@@ -345,9 +349,52 @@ function cancelClickBan() {
       e.stopPropagation();
     })  
   });
-itemLevel.forEach(level => {
-  if (level.classList.contains('active')) {
-    keyboardActivation(level)
-  }
-});
+  itemLevel.forEach(level => {
+    if (level.classList.contains('active')) {
+      keyboardActivation(level)
+    }
+  });
+  document.addEventListener('keydown', (e) => {
+    e.stopPropagation();
+  });
+}
+
+let count = 1;
+function logicGames() {
+  itemKeys.forEach(wordKey => { 
+    wordKey.addEventListener('click', () => {
+      sortingThroughHints(wordKey)
+      count++
+    })
+  });
+  itemNumKeys.forEach(numKey => {
+    numKey.addEventListener('click', (e) => {
+      sortingThroughHints(numKey)
+      count++
+    })
+  });
+  document.addEventListener('keydown', (e) => {
+    sortingThroughHints(e)
+    count++
+  })
+}
+logicGames()
+
+function sortingThroughHints(word) {
+  console.log(count, countRepeat);
+  itemGameField.forEach(hints => {
+    if (hints.classList.contains('active')) {
+      if (word.textContent === hints.textContent
+       || word.code === `Key${hints.textContent}`
+       || word.code === `Key${hints.textContent}`.toLowerCase()
+       || word.code === `Digit${Number(hints.textContent)}`){
+        hints.style.display = 'block';
+      }
+    }
+    if (count === countRepeat) {
+      setTimeout(() => {
+      hints.style.display = 'none';
+      }, 1000);
+    }
+  });
 }
