@@ -145,6 +145,9 @@ function addElemBasicBtn() {
     basicBtn.append(arrBasicBtn[i]);
     basicBtn.classList.add('btn-basic');
     result.push(basicBtn);
+    if(arrBasicBtn[i] === 'NEW GAME' || arrBasicBtn[i] === 'REPEAT') {
+      basicBtn.style.display = 'none';
+    }
   }
   return result;
 }
@@ -193,8 +196,14 @@ itemBasicBtn.forEach(elem => {
         itemRound[0].classList.add('active')
       }
       numSymbolsOnField()
-      appearanceOfHints()
+      setTimeout(() => {appearanceOfHints()
+      }, 1000);
     }
+    itemBasicBtn.forEach(element => {
+      if(element.textContent === 'NEW GAME' || element.textContent === 'REPEAT') {
+        element.style.display = 'block';
+      }    
+    });
   });
 });
 
