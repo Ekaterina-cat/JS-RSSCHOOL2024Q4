@@ -89,6 +89,9 @@ body {
   padding-top: 1rem;
   padding-bottom: 1rem;
 }
+.section-block-game.nonedisplay{
+  display: none;
+}
 .cell-field {
   width: 4rem;
   height: 4rem;

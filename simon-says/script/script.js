@@ -83,7 +83,9 @@ let countIndex = 0;
 let countRepeat;
 let user = [];
 let mistakesCount = 0;
-let currentActiveLevel = 0;
+let currentActiveRound = 0;
+let countClick = 0;
+let simon = [];
 
 let itemNumKeys;
 function addElemNumKeyboard() {
@@ -196,7 +198,7 @@ itemBasicBtn.forEach(elem => {
         elem.style.display = "none";
         itemLevel[i].disabled = true;
         itemLevel[i].style.pointerEvents = "inherit";
-        itemRound[currentActiveLevel].classList.add('active')
+        itemRound[currentActiveRound].classList.add('active')
       }
       numSymbolsOnField()
       setTimeout(() => {appearanceOfHints()
@@ -208,8 +210,8 @@ itemBasicBtn.forEach(elem => {
       }    
     });
     if(elem.textContent === 'NEXT') {
-      currentActiveLevel++;
-      elem.innerHTML = 'REPEAT'
+      elem.innerHTML = 'REPEAT';
+      continueTheGame()
     }
   });
 });
@@ -278,7 +280,6 @@ function levelDefault() {
 };
 levelDefault();
 
-let simon = [];
 function appearanceOfHints() {
   if (countIndex === countRepeat){
     itemGameField[countIndex - 1].style.display = 'none'
@@ -329,10 +330,8 @@ function keyHintWord(y) {
 
 function numSymbolsOnField() {
   itemRound.forEach(elem => {
-    for (let i = 0; i < arrRound.length; i++) {
-      if (elem.classList.contains('active') && elem.textContent === arrRound[i]) {
-        countRepeat = (i + 1) * 2;
-      }
+      if (elem.classList.contains('active')) {
+        countRepeat = (currentActiveRound + 1) * 2;
     }
   });
 };
@@ -357,22 +356,21 @@ function cancelClickBan() {
   });
 }
 
-let countClick = 0;
 function logicGames() {
   itemKeys.forEach(wordKey => { 
     wordKey.addEventListener('click', () => {
-      sortingThroughHints(wordKey)
+      sortingThroughHints(wordKey.textContent)
       countClick++
     })
   });
   itemNumKeys.forEach(numKey => {
     numKey.addEventListener('click', (e) => {
-      sortingThroughHints(numKey)
+      sortingThroughHints(numKey.textContent)
       countClick++
     })
   });
   document.addEventListener('keydown', (e) => {
-    sortingThroughHints(e)
+    sortingThroughHints(e.key.toUpperCase())
     countClick++
   })
 }
@@ -381,7 +379,7 @@ logicGames()
 
 function sortingThroughHints(symbol) {
   let correctClick = (countClick - mistakesCount) < 0 ? 0 : countClick - mistakesCount;
-  user.push(symbol.textContent);
+  user.push(symbol);
     if(simon[correctClick] === user[correctClick]) {
       itemGameField[correctClick].style.display = 'block';
     } else {
@@ -390,7 +388,27 @@ function sortingThroughHints(symbol) {
     }
     if(simon.length === user.length) {
       console.log('basic', itemBasicBtn[1]);
-      itemBasicBtn[1].innerHTML = 'NEXT'
+      itemBasicBtn[1].innerHTML = 'NEXT';
     }
+}
+
+function continueTheGame() {
+  countClick = 0
+  countIndex = 0;
+  countRepeat = 0;
+  user = [];
+  mistakesCount = 0;
+  currentActiveRound = 0;
+  simon = [];
+  itemGameField.forEach(element => {
+    element.style.display = 'none'
+  });
+  getFillRandomSymbol()
+  itemRound[currentActiveRound].classList.remove('active')
+  currentActiveRound++;
+  itemRound[currentActiveRound].classList.add('active')
+  numSymbolsOnField()
+  setTimeout(() => {appearanceOfHints()}, 1000);
+  logicGames()
 }
 
