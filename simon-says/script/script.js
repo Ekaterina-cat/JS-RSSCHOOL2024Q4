@@ -81,6 +81,9 @@ const arrAllKeys = [...arrNumKeys, ...arrKeys];
 
 let countIndex = 0;
 let countRepeat;
+let user = [];
+let mistakesCount = 0;
+let currentActiveLevel = 0;
 
 let itemNumKeys;
 function addElemNumKeyboard() {
@@ -193,7 +196,7 @@ itemBasicBtn.forEach(elem => {
         elem.style.display = "none";
         itemLevel[i].disabled = true;
         itemLevel[i].style.pointerEvents = "inherit";
-        itemRound[0].classList.add('active')
+        itemRound[currentActiveLevel].classList.add('active')
       }
       numSymbolsOnField()
       setTimeout(() => {appearanceOfHints()
@@ -204,6 +207,10 @@ itemBasicBtn.forEach(elem => {
         element.style.display = 'block';
       }    
     });
+    if(elem.textContent === 'NEXT') {
+      currentActiveLevel++;
+      elem.innerHTML = 'REPEAT'
+    }
   });
 });
 
@@ -271,6 +278,7 @@ function levelDefault() {
 };
 levelDefault();
 
+let simon = [];
 function appearanceOfHints() {
   if (countIndex === countRepeat){
     itemGameField[countIndex - 1].style.display = 'none'
@@ -287,6 +295,7 @@ function appearanceOfHints() {
         keyHintWord(itemGameField[countIndex])
         itemGameField[countIndex].style.display = 'block';
         itemGameField[countIndex].classList.add('active');
+        simon.push(itemGameField[countIndex].textContent);
         countIndex++;
         setTimeout(() => {
           setTimeout(appearanceOfHints, 3000);
@@ -295,6 +304,7 @@ function appearanceOfHints() {
     }, 16);
   }
 };
+
 
 function keyHintNum(x) {
   for (let i = 0; i < itemNumKeys.length; i++) {
@@ -327,37 +337,16 @@ function numSymbolsOnField() {
   });
 };
 
+
 function clickBan() {
-  itemKeys.forEach(key => {
-    key.style.pointerEvents = "none"
-    key.addEventListener ('click', (e) => {
-      e.preventDefault()
-    });
-  });
-  itemNumKeys.forEach(numKey => {
-    numKey.style.pointerEvents = "none"
-    numKey.addEventListener('click', (e) => {
-      e.preventDefault();
-    })  
-  });
+  keyboadBlockElem.classList.add('disabled');
   document.addEventListener('keydown', (e) => {
     e.preventDefault()
   });
 }
 
 function cancelClickBan() {
-  itemKeys.forEach(key => {
-    key.style.pointerEvents = "inherit"
-    key.addEventListener ('click', (e) => {
-      e.stopPropagation()
-    });
-  });
-  itemNumKeys.forEach(numKey => {
-    numKey.style.pointerEvents = "inherit"
-    numKey.addEventListener('click', (e) => {
-      e.stopPropagation();
-    })  
-  });
+  keyboadBlockElem.classList.remove('disabled')
   itemLevel.forEach(level => {
     if (level.classList.contains('active')) {
       keyboardActivation(level)
@@ -368,42 +357,40 @@ function cancelClickBan() {
   });
 }
 
-let count = 1;
+let countClick = 0;
 function logicGames() {
   itemKeys.forEach(wordKey => { 
     wordKey.addEventListener('click', () => {
       sortingThroughHints(wordKey)
-      count++
+      countClick++
     })
   });
   itemNumKeys.forEach(numKey => {
     numKey.addEventListener('click', (e) => {
       sortingThroughHints(numKey)
-      count++
+      countClick++
     })
   });
   document.addEventListener('keydown', (e) => {
     sortingThroughHints(e)
-    count++
+    countClick++
   })
 }
 logicGames()
 
-function sortingThroughHints(word) {
-  console.log(count, countRepeat);
-  itemGameField.forEach(hints => {
-    if (hints.classList.contains('active')) {
-      if (word.textContent === hints.textContent
-       || word.code === `Key${hints.textContent}`
-       || word.code === `Key${hints.textContent}`.toLowerCase()
-       || word.code === `Digit${Number(hints.textContent)}`){
-        hints.style.display = 'block';
-      }
+
+function sortingThroughHints(symbol) {
+  let correctClick = (countClick - mistakesCount) < 0 ? 0 : countClick - mistakesCount;
+  user.push(symbol.textContent);
+    if(simon[correctClick] === user[correctClick]) {
+      itemGameField[correctClick].style.display = 'block';
+    } else {
+      user.pop()      
+      mistakesCount++
     }
-    if (count === countRepeat) {
-      setTimeout(() => {
-      hints.style.display = 'none';
-      }, 1000);
+    if(simon.length === user.length) {
+      console.log('basic', itemBasicBtn[1]);
+      itemBasicBtn[1].innerHTML = 'NEXT'
     }
-  });
 }
+

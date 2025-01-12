@@ -110,6 +110,9 @@ body {
   flex-direction: column;
   gap: 1.8rem;
 }
+.section-block-keyboard.disabled {
+  pointer-events: none;
+}
 .section-block-keyboardNum_list,
 .section-block-keyboard_list {
   width: 95%;
