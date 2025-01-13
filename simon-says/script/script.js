@@ -1,0 +1,503 @@
+const headerElem = document.createElement('header');
+headerElem.classList.add('header');
+document.body.append(headerElem);
+
+const titleGame = document.createElement('h1');
+titleGame.classList.add('header-title');
+headerElem.prepend(titleGame);
+titleGame.innerHTML = 'SIMON SAYS'
+
+const mainElem = document.createElement('main');
+mainElem.classList.add('main');
+headerElem.after(mainElem);
+
+const footerElem = document.createElement('footer');
+footerElem.classList.add('footer');
+mainElem.after(footerElem);
+
+const sectionElem = document.createElement('section');
+sectionElem.classList.add('section');
+mainElem.prepend(sectionElem);
+
+const globalBlockElem = document.createElement('div');
+globalBlockElem.classList.add('section-block');
+sectionElem.prepend(globalBlockElem);
+
+const settingsBlockElem = document.createElement('div');
+settingsBlockElem.classList.add('section-block-settings');
+globalBlockElem.prepend(settingsBlockElem);
+
+const settingsLevel = document.createElement('div');
+settingsLevel.classList.add('section-block-settings_level');
+settingsBlockElem.prepend(settingsLevel);
+
+const settingsLevelTitle = document.createElement('h2');
+settingsLevel.prepend(settingsLevelTitle);
+settingsLevelTitle.innerHTML = 'LEVEL';
+
+const levelBlockChoice = document.createElement('div');
+levelBlockChoice.classList.add('settings_level-choice');
+settingsLevel.append(levelBlockChoice);
+
+const blockBtns = document.createElement('div');
+blockBtns.classList.add('section-block-settings_btns');
+settingsLevel.after(blockBtns);
+
+const settingsRound = document.createElement('div');
+settingsRound.classList.add('section-block-settings_round');
+settingsBlockElem.append(settingsRound);
+
+const settingsRoundTitle = document.createElement('h2');
+settingsRound.prepend(settingsRoundTitle)
+settingsRoundTitle.innerHTML = "ROUND";
+
+const roundBlockDisplay = document.createElement('div');
+roundBlockDisplay.classList.add('settings_round-display');
+settingsRound.append(roundBlockDisplay);
+
+
+const keyboadBlockElem = document.createElement('div');
+keyboadBlockElem.classList.add('section-block-keyboard');
+globalBlockElem.append(keyboadBlockElem);
+
+const listNumKey = document.createElement('div');
+listNumKey.classList.add('section-block-keyboardNum_list');
+keyboadBlockElem.prepend(listNumKey);
+
+const listKeys = document.createElement('div');
+listKeys.classList.add('section-block-keyboard_list');
+keyboadBlockElem.append(listKeys);
+
+const gameBlock = document.createElement('div');
+gameBlock.classList.add('section-block-game');
+settingsBlockElem.after(gameBlock)
+
+const modalBlock = document.createElement('section');
+modalBlock.classList.add('section-modal');
+sectionElem.after(modalBlock);
+
+const modalWindBlock = document.createElement('div');
+modalWindBlock.classList.add('section-modal-block');
+modalBlock.prepend(modalWindBlock);
+
+const modalWind = document.createElement('div');
+modalWind.classList.add('section-modal-block-window');
+modalWindBlock.prepend(modalWind);
+
+const modalContent = document.createElement('h3');
+modalContent.classList.add('section-modal-window_content');
+modalWind.prepend(modalContent);
+modalContent.innerHTML = "You made TWO mistakes. Game over!"
+
+const modalBtn = document.createElement('button');
+modalBtn.classList.add('section-modal-window_btn');
+modalContent.after(modalBtn);
+modalBtn.innerHTML = "CLOSE"
+
+const arrNumKeys = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'];
+const firstArrKeys = ["Q", "W", "E", "R", "T", "Y", "U", "I", "O", "P"];
+const secondArrKeys = ["A", "S", "D", "F", "G", "H", "J", "K", "L"];
+const thirdArrKeys = ["Z", "X", "C", "V", "B", "N", "M"];
+const arrKeys = [...firstArrKeys, ...secondArrKeys, ...thirdArrKeys];
+const arrAllKeys = [...arrNumKeys, ...arrKeys];
+
+let countIndex = 0;
+let countRepeat;
+let user = [];
+let mistakesCount = 0;
+let currentActiveRound = 0;
+let countClick = 0;
+let simon = [];
+
+let itemNumKeys;
+function addElemNumKeyboard() {
+  itemNumKeys = result = [];
+  for(let i = 0; i < arrNumKeys.length; i++) {
+    liNum = document.createElement('button');
+    liNum.append(arrNumKeys[i]);
+    liNum.classList.add("keyboardNum_list-item");
+    result.push(liNum);
+  }
+  return result;
+}
+listNumKey.append(...addElemNumKeyboard());
+
+let itemKeys;
+function addElemKeyboard () {
+  itemKeys = result = [];
+  for(let i = 0; i < arrKeys.length; i++){
+    li = document.createElement("button");
+    li.append(arrKeys[i]);
+    li.classList.add("keyboard_list-item");
+    result.push(li);
+  };
+  return result;
+};
+listKeys.append(...addElemKeyboard());
+
+const arrLevel = ['EASY', 'MEDIUM', 'DIFFICULT'];
+let itemLevel;
+function addElemLevel() {
+  itemLevel = result = [];
+  for (let i = 0; i < arrLevel.length; i++){
+    btnLevel = document.createElement('button');
+    btnLevel.append(arrLevel[i]);
+    btnLevel.classList.add('btn-level');
+    result.push(btnLevel);
+  }
+  return result;
+}
+levelBlockChoice.append(...addElemLevel());
+
+const arrRound = ['I', 'II', 'III', 'IV', 'V'];
+let itemRound;
+function addElemRound() {
+  itemRound = result = [];
+  for (let i = 0; i < arrRound.length; i++) {
+    btnRound = document.createElement('button');
+    btnRound.append(arrRound[i]);
+    btnRound.classList.add("btn-round");
+    result.push(btnRound)
+  }
+  return result;
+}
+roundBlockDisplay.append(...addElemRound());
+
+const arrBasicBtn = ['NEW GAME', 'REPEAT', 'START'];
+let itemBasicBtn;
+function addElemBasicBtn() {
+  itemBasicBtn = result = [];
+  for (let i = 0; i < arrBasicBtn.length; i++) {
+    basicBtn = document.createElement('button');
+    basicBtn.append(arrBasicBtn[i]);
+    basicBtn.classList.add('btn-basic');
+    result.push(basicBtn);
+    if(arrBasicBtn[i] === 'NEW GAME' || arrBasicBtn[i] === 'REPEAT') {
+      basicBtn.style.display = 'none';
+    }
+  }
+  return result;
+}
+blockBtns.append(...addElemBasicBtn());
+
+
+
+function keyboardActivation(activLevel) {
+  for(let i = 0; i < itemNumKeys.length; i++) {
+    for(let j = 0; j < itemKeys.length; j++) {
+      if(activLevel.textContent === "EASY") {
+        itemKeys[j].disabled = true;
+        itemKeys[j].style.pointerEvents = "none";
+        itemNumKeys[i].disabled = false;
+        itemNumKeys[i].style.pointerEvents = "inherit";
+      }
+      if(activLevel.textContent === "MEDIUM") {
+        itemNumKeys[i].disabled = true;
+        itemNumKeys[i].style.pointerEvents = "none";
+        itemKeys[j].disabled = false;
+        itemKeys[j].style.pointerEvents = "inherit";
+      }
+      if(activLevel.textContent === "DIFFICULT") {
+        itemNumKeys[i].disabled = false;
+        itemNumKeys[i].style.pointerEvents = "inherit";
+        itemKeys[j].disabled = false;
+        itemKeys[j].style.pointerEvents = "inherit";
+      }
+    }
+  }
+}
+
+itemLevel.forEach(level => {
+  level.addEventListener('click', () => {
+    keyboardActivation(level);
+  });
+});
+
+itemBasicBtn.forEach(elem => {
+  elem.addEventListener('click', () => {
+    if(elem.textContent === 'START') {
+      for(let i = 0; i < itemLevel.length; i++) {
+        elem.style.display = "none";
+        itemLevel[i].disabled = true;
+        itemLevel[i].style.pointerEvents = "inherit";
+        itemRound[currentActiveRound].classList.add('active')
+        settingsRound.style.display = 'block';
+      }
+      numSymbolsOnField()
+      setTimeout(() => {appearanceOfHints()
+      }, 1000);
+    }
+    itemBasicBtn.forEach(element => {
+      if(element.textContent === 'NEW GAME' || element.textContent === 'REPEAT') {
+        element.style.display = 'block';
+      }    
+    });
+    if(elem.textContent === 'NEXT') {
+      elem.innerHTML = 'REPEAT';
+      continueTheGame()
+    }
+    if(elem.textContent === 'NEW GAME') {
+      startTheGameOver()
+    }
+  });
+});
+
+function styleActivLevel() {
+  itemLevel.forEach(elem => {
+    elem.addEventListener('click', (e) => {
+      e.preventDefault(); 
+      itemLevel.forEach(otherItem => {
+        otherItem.classList.remove('active');
+      });
+      elem.classList.add('active');
+      getFillRandomSymbol();
+    })
+  });
+}
+styleActivLevel();
+
+let itemGameField;
+function createElemGameField() {
+  itemGameField = result = [];
+  for(let i = 0; i < 10; i++) {
+    cellField = document.createElement('p');
+    cellField.append();
+    cellField.classList.add('cell-field');
+    cellField.style.display = 'none'
+    result.push(cellField);
+  }
+  return result;
+}
+gameBlock.append(...createElemGameField());
+
+function getFillRandomSymbol() {
+  itemLevel.forEach(e => {
+    if(e.classList.contains('active')) {
+      for (let i = 0; i < itemGameField.length; i++) {
+        if (e.textContent === "EASY") {
+          itemGameField[i].innerHTML = arrNumKeys[Math.floor(Math.random() * arrNumKeys.length)];
+        }
+        if (e.textContent === "MEDIUM") {
+          itemGameField[i].innerHTML = arrKeys[Math.floor(Math.random() * arrKeys.length)]
+        }
+        if (e.textContent === "DIFFICULT") {
+          itemGameField[i].innerHTML = arrAllKeys[Math.floor(Math.random() * arrAllKeys.length)]
+        }
+      }
+    }
+  });
+};
+
+function levelDefault() {
+  itemLevel.forEach(levelDef => {
+    if(levelDef.textContent === "EASY") {
+      levelDef.classList.add('active');
+      getFillRandomSymbol();
+      for(let i = 0; i < itemNumKeys.length; i++) {
+        for(let j = 0; j < itemKeys.length; j++) {
+            itemKeys[j].disabled = true;
+            itemKeys[j].style.pointerEvents = "none";
+            itemNumKeys[i].disabled = false;
+            itemNumKeys[i].style.pointerEvents = "inherit";
+        }
+      }
+    };
+  });
+};
+levelDefault();
+
+function appearanceOfHints() {
+  if (countIndex === countRepeat){
+    itemGameField[countIndex - 1].style.display = 'none'
+    cancelClickBan()
+  }
+  if (countIndex < countRepeat) {
+    clickBan()
+    setTimeout(() => {
+      requestAnimationFrame(() => {
+        if(countIndex > 0) {
+          itemGameField[countIndex - 1].style.display = 'none';
+        }
+        keyHintNum(itemGameField[countIndex]);
+        keyHintWord(itemGameField[countIndex])
+        itemGameField[countIndex].style.display = 'block';
+        itemGameField[countIndex].classList.add('active');
+        simon.push(itemGameField[countIndex].textContent);
+        countIndex++;
+        setTimeout(() => {
+          setTimeout(appearanceOfHints, 3000);
+        }, 500);
+      });
+    }, 16);
+  }
+};
+
+
+function keyHintNum(x) {
+  for (let i = 0; i < itemNumKeys.length; i++) {
+    if (x.textContent === itemNumKeys[i].textContent) {
+      itemNumKeys[i].style.backgroundColor = 'red';
+      setTimeout(() => {
+        itemNumKeys[i].style.backgroundColor = 'aliceblue';
+      }, 3200);
+    }
+  }
+}
+function keyHintWord(y) {
+  for (let i = 0; i < itemKeys.length; i++) {
+    if (y.textContent === itemKeys[i].textContent) {
+      itemKeys[i].style.backgroundColor = 'red';
+      setTimeout(() => {
+        itemKeys[i].style.backgroundColor = 'aliceblue';
+      }, 3200);
+    }
+  }
+};
+
+function numSymbolsOnField() {
+  itemRound.forEach(elem => {
+      if (elem.classList.contains('active')) {
+        countRepeat = (currentActiveRound + 1) * 2;
+    }
+  });
+};
+
+
+function clickBan() {
+  keyboadBlockElem.classList.add('disabled');
+  document.addEventListener('keydown', (e) => {
+    e.preventDefault()
+  });
+  itemBasicBtn.forEach(element => {
+    if(element.textContent === 'NEW GAME' || element.textContent === 'REPEAT') {
+      element.disabled = true;
+    }    
+  });
+}
+
+function cancelClickBan() {
+  keyboadBlockElem.classList.remove('disabled')
+  itemLevel.forEach(level => {
+    if (level.classList.contains('active')) {
+      keyboardActivation(level)
+    }
+  });
+  document.addEventListener('keydown', (e) => {
+    e.stopPropagation();
+  });
+  itemBasicBtn.forEach(element => {
+    if(element.textContent === 'NEW GAME' || element.textContent === 'REPEAT') {
+      element.disabled = false;
+    } 
+  });
+}
+
+function logicGames() {
+  itemKeys.forEach(wordKey => { 
+    wordKey.addEventListener('click', () => {
+      sortingThroughHints(wordKey.textContent)
+      countClick++
+    })
+  });
+  itemNumKeys.forEach(numKey => {
+    numKey.addEventListener('click', (e) => {
+      sortingThroughHints(numKey.textContent)
+      countClick++
+    })
+  });
+  document.addEventListener('keydown', (e) => {
+    sortingThroughHints(e.key.toUpperCase())
+    countClick++
+  })
+}
+logicGames()
+
+function sortingThroughHints(symbol) {
+  let correctClick = (countClick - mistakesCount) < 0 ? 0 : countClick - mistakesCount;
+  user.push(symbol);
+    if(simon[correctClick] === user[correctClick]) {
+      gameSounds('./audio/correct_answer.mp3')
+      itemGameField[correctClick].style.display = 'block';
+    } else {
+      user.pop()      
+      mistakesCount++
+      if (mistakesCount === 1) {
+        gameSounds('./audio/first_mistakes.mp3')
+      }
+      if (mistakesCount === 2) {
+        gameSounds('./audio/z_uk-proigrysha.mp3')
+        modalBlock.style.display = 'block';
+      }
+    }
+    if(simon.length === user.length) {
+      if (countRepeat === 10) {
+        setTimeout(() => {
+          gameSounds('./audio/winning_the_game.mp3');
+        }, 1500);
+        modalBlock.style.display = 'block';
+        modalContent.innerHTML = "Game over. VICTORY!";
+        modalBtn.innerHTML = "NEW GAME"
+      } else {
+        setTimeout(() => {
+          gameSounds('./audio/correct_round.mp3');
+        }, 1000);
+        itemBasicBtn[1].innerHTML = 'NEXT';
+      }
+    }
+}
+
+function continueTheGame() {
+  countClick = 0
+  countIndex = 0;
+  countRepeat = 0;
+  user = [];
+  mistakesCount = 0;
+  simon = [];
+  itemGameField.forEach(element => {
+    element.style.display = 'none'
+  });
+  getFillRandomSymbol()
+  itemRound[currentActiveRound].classList.remove('active')
+  currentActiveRound++;
+  itemRound[currentActiveRound].classList.add('active')
+  numSymbolsOnField()
+  setTimeout(() => {appearanceOfHints()}, 1000);
+}
+
+function gameSounds(urlTrak) {
+  var audio = new Audio();
+  audio.preload = 'auto';
+  audio.src = urlTrak;
+  audio.play();
+}
+
+modalBtn.addEventListener('click', () => {
+  modalBlock.style.display = 'none';
+  startTheGameOver()
+});
+
+function startTheGameOver() {
+  itemRound[currentActiveRound].classList.remove('active')
+  currentActiveRound = 0;
+  itemRound[currentActiveRound].classList.add('active')
+  countClick = 0
+  countIndex = 0;
+  countRepeat = 0;
+  user = [];
+  mistakesCount = 0;
+  simon = [];
+  getFillRandomSymbol()
+  itemBasicBtn.forEach(element => {
+    if(element.textContent === 'NEW GAME' || element.textContent === 'REPEAT') {
+      element.style.display = 'none';
+    }
+    if(element.textContent === "START") {
+      element.style.display = 'block'
+    }
+  });
+  settingsRound.style.display = 'none';
+  for(let i = 0; i < itemLevel.length; i++) {
+    itemLevel[i].disabled = false;
+    itemLevel[i].style.pointerEvents = "inherit";
+  }
+}
