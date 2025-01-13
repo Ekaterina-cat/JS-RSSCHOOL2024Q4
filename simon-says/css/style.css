@@ -47,6 +47,13 @@ body {
   margin: 0 auto;
   text-align: center;
 }
+.btn-basic:nth-child(3) {
+  margin-top: -4.5rem;
+  height: 20%;
+}
+.section-block-settings_round {
+  display: none;
+}
 .settings_level-choice,
 .settings_round-display{
   display: flex;

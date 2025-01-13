@@ -216,16 +216,16 @@ itemLevel.forEach(level => {
 itemBasicBtn.forEach(elem => {
   elem.addEventListener('click', () => {
     if(elem.textContent === 'START') {
-      for(let i = 0; i < itemBasicBtn.length; i++) {
+      for(let i = 0; i < itemLevel.length; i++) {
         elem.style.display = "none";
         itemLevel[i].disabled = true;
         itemLevel[i].style.pointerEvents = "inherit";
         itemRound[currentActiveRound].classList.add('active')
+        settingsRound.style.display = 'block';
       }
       numSymbolsOnField()
       setTimeout(() => {appearanceOfHints()
       }, 1000);
-      logicGames()
     }
     itemBasicBtn.forEach(element => {
       if(element.textContent === 'NEW GAME' || element.textContent === 'REPEAT') {
@@ -235,6 +235,9 @@ itemBasicBtn.forEach(elem => {
     if(elem.textContent === 'NEXT') {
       elem.innerHTML = 'REPEAT';
       continueTheGame()
+    }
+    if(elem.textContent === 'NEW GAME') {
+      startTheGameOver()
     }
   });
 });
@@ -365,6 +368,11 @@ function clickBan() {
   document.addEventListener('keydown', (e) => {
     e.preventDefault()
   });
+  itemBasicBtn.forEach(element => {
+    if(element.textContent === 'NEW GAME' || element.textContent === 'REPEAT') {
+      element.disabled = true;
+    }    
+  });
 }
 
 function cancelClickBan() {
@@ -376,6 +384,11 @@ function cancelClickBan() {
   });
   document.addEventListener('keydown', (e) => {
     e.stopPropagation();
+  });
+  itemBasicBtn.forEach(element => {
+    if(element.textContent === 'NEW GAME' || element.textContent === 'REPEAT') {
+      element.disabled = false;
+    } 
   });
 }
 
@@ -397,7 +410,7 @@ function logicGames() {
     countClick++
   })
 }
-
+logicGames()
 
 function sortingThroughHints(symbol) {
   let correctClick = (countClick - mistakesCount) < 0 ? 0 : countClick - mistakesCount;
@@ -460,4 +473,31 @@ function gameSounds(urlTrak) {
 
 modalBtn.addEventListener('click', () => {
   modalBlock.style.display = 'none';
+  startTheGameOver()
 });
+
+function startTheGameOver() {
+  itemRound[currentActiveRound].classList.remove('active')
+  currentActiveRound = 0;
+  itemRound[currentActiveRound].classList.add('active')
+  countClick = 0
+  countIndex = 0;
+  countRepeat = 0;
+  user = [];
+  mistakesCount = 0;
+  simon = [];
+  getFillRandomSymbol()
+  itemBasicBtn.forEach(element => {
+    if(element.textContent === 'NEW GAME' || element.textContent === 'REPEAT') {
+      element.style.display = 'none';
+    }
+    if(element.textContent === "START") {
+      element.style.display = 'block'
+    }
+  });
+  settingsRound.style.display = 'none';
+  for(let i = 0; i < itemLevel.length; i++) {
+    itemLevel[i].disabled = false;
+    itemLevel[i].style.pointerEvents = "inherit";
+  }
+}
