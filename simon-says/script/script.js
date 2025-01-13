@@ -381,14 +381,29 @@ function sortingThroughHints(symbol) {
   let correctClick = (countClick - mistakesCount) < 0 ? 0 : countClick - mistakesCount;
   user.push(symbol);
     if(simon[correctClick] === user[correctClick]) {
+      gameSounds('./audio/correct_answer.mp3')
       itemGameField[correctClick].style.display = 'block';
     } else {
       user.pop()      
       mistakesCount++
+      if (mistakesCount === 1) {
+        gameSounds('./audio/first_mistakes.mp3')
+      }
+      if (mistakesCount === 2) {
+        gameSounds('./audio/z_uk-proigrysha.mp3')
+      }
     }
     if(simon.length === user.length) {
-      console.log('basic', itemBasicBtn[1]);
-      itemBasicBtn[1].innerHTML = 'NEXT';
+      if (countRepeat === 10) {
+        setTimeout(() => {
+          gameSounds('./audio/winning_the_game.mp3');
+        }, 1000);
+      } else {
+        setTimeout(() => {
+          gameSounds('./audio/correct_round.mp3');
+        }, 1000);
+        itemBasicBtn[1].innerHTML = 'NEXT';
+      }
     }
 }
 
@@ -398,7 +413,6 @@ function continueTheGame() {
   countRepeat = 0;
   user = [];
   mistakesCount = 0;
-  currentActiveRound = 0;
   simon = [];
   itemGameField.forEach(element => {
     element.style.display = 'none'
@@ -409,6 +423,11 @@ function continueTheGame() {
   itemRound[currentActiveRound].classList.add('active')
   numSymbolsOnField()
   setTimeout(() => {appearanceOfHints()}, 1000);
-  logicGames()
 }
 
+function gameSounds(urlTrak) {
+  var audio = new Audio();
+  audio.preload = 'auto';
+  audio.src = urlTrak;
+  audio.play();
+}
