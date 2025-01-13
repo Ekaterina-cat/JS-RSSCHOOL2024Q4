@@ -72,6 +72,28 @@ const gameBlock = document.createElement('div');
 gameBlock.classList.add('section-block-game');
 settingsBlockElem.after(gameBlock)
 
+const modalBlock = document.createElement('section');
+modalBlock.classList.add('section-modal');
+sectionElem.after(modalBlock);
+
+const modalWindBlock = document.createElement('div');
+modalWindBlock.classList.add('section-modal-block');
+modalBlock.prepend(modalWindBlock);
+
+const modalWind = document.createElement('div');
+modalWind.classList.add('section-modal-block-window');
+modalWindBlock.prepend(modalWind);
+
+const modalContent = document.createElement('h3');
+modalContent.classList.add('section-modal-window_content');
+modalWind.prepend(modalContent);
+modalContent.innerHTML = "You made TWO mistakes. Game over!"
+
+const modalBtn = document.createElement('button');
+modalBtn.classList.add('section-modal-window_btn');
+modalContent.after(modalBtn);
+modalBtn.innerHTML = "CLOSE"
+
 const arrNumKeys = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'];
 const firstArrKeys = ["Q", "W", "E", "R", "T", "Y", "U", "I", "O", "P"];
 const secondArrKeys = ["A", "S", "D", "F", "G", "H", "J", "K", "L"];
@@ -203,6 +225,7 @@ itemBasicBtn.forEach(elem => {
       numSymbolsOnField()
       setTimeout(() => {appearanceOfHints()
       }, 1000);
+      logicGames()
     }
     itemBasicBtn.forEach(element => {
       if(element.textContent === 'NEW GAME' || element.textContent === 'REPEAT') {
@@ -374,7 +397,6 @@ function logicGames() {
     countClick++
   })
 }
-logicGames()
 
 
 function sortingThroughHints(symbol) {
@@ -391,13 +413,17 @@ function sortingThroughHints(symbol) {
       }
       if (mistakesCount === 2) {
         gameSounds('./audio/z_uk-proigrysha.mp3')
+        modalBlock.style.display = 'block';
       }
     }
     if(simon.length === user.length) {
       if (countRepeat === 10) {
         setTimeout(() => {
           gameSounds('./audio/winning_the_game.mp3');
-        }, 1000);
+        }, 1500);
+        modalBlock.style.display = 'block';
+        modalContent.innerHTML = "Game over. VICTORY!";
+        modalBtn.innerHTML = "NEW GAME"
       } else {
         setTimeout(() => {
           gameSounds('./audio/correct_round.mp3');
@@ -431,3 +457,7 @@ function gameSounds(urlTrak) {
   audio.src = urlTrak;
   audio.play();
 }
+
+modalBtn.addEventListener('click', () => {
+  modalBlock.style.display = 'none';
+});
