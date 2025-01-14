@@ -170,7 +170,10 @@ body {
 }
 .keyboardNum_list-item:active,
 .keyboard_list-item:active {
-  background-color: blue;
+  background-color: aliceblue;
+}
+.active-click {
+  background-color: chartreuse;
 }
 .section-modal{
   display: none;

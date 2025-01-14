@@ -108,6 +108,7 @@ let mistakesCount = 0;
 let currentActiveRound = 0;
 let countClick = 0;
 let simon = [];
+let selectedLevel;
 
 let itemNumKeys;
 function addElemNumKeyboard() {
@@ -210,6 +211,7 @@ function keyboardActivation(activLevel) {
 itemLevel.forEach(level => {
   level.addEventListener('click', () => {
     keyboardActivation(level);
+    selectedLevel = level;
   });
 });
 
@@ -291,6 +293,7 @@ function getFillRandomSymbol() {
 function levelDefault() {
   itemLevel.forEach(levelDef => {
     if(levelDef.textContent === "EASY") {
+      selectedLevel = levelDef;
       levelDef.classList.add('active');
       getFillRandomSymbol();
       for(let i = 0; i < itemNumKeys.length; i++) {
@@ -336,20 +339,14 @@ function appearanceOfHints() {
 function keyHintNum(x) {
   for (let i = 0; i < itemNumKeys.length; i++) {
     if (x.textContent === itemNumKeys[i].textContent) {
-      itemNumKeys[i].style.backgroundColor = 'red';
-      setTimeout(() => {
-        itemNumKeys[i].style.backgroundColor = 'aliceblue';
-      }, 3200);
+     changeColorOfVirtualKeys(itemNumKeys[i])
     }
   }
 }
 function keyHintWord(y) {
   for (let i = 0; i < itemKeys.length; i++) {
     if (y.textContent === itemKeys[i].textContent) {
-      itemKeys[i].style.backgroundColor = 'red';
-      setTimeout(() => {
-        itemKeys[i].style.backgroundColor = 'aliceblue';
-      }, 3200);
+      changeColorOfVirtualKeys(itemKeys[i]);
     }
   }
 };
@@ -407,6 +404,7 @@ function logicGames() {
   });
   document.addEventListener('keydown', (e) => {
     sortingThroughHints(e.key.toUpperCase())
+    responseOfVirtualToPhysical(e)
     countClick++
   })
 }
@@ -416,7 +414,6 @@ function sortingThroughHints(symbol) {
   let correctClick = (countClick - mistakesCount) < 0 ? 0 : countClick - mistakesCount;
   user.push(symbol);
     if(simon[correctClick] === user[correctClick]) {
-      gameSounds('./audio/correct_answer.mp3')
       itemGameField[correctClick].style.display = 'block';
     } else {
       user.pop()      
@@ -500,4 +497,27 @@ function startTheGameOver() {
     itemLevel[i].disabled = false;
     itemLevel[i].style.pointerEvents = "inherit";
   }
+}
+
+function responseOfVirtualToPhysical(clickKeyboard) {
+  itemNumKeys.forEach(elem => {
+    if (selectedLevel.textContent === 'EASY' || selectedLevel.textContent === 'DIFFICULT') {
+      if (clickKeyboard.code === `Digit${elem.textContent}`) {
+        clickKeyboard.preventDefault()
+        changeColorOfVirtualKeys(elem)
+      }
+    }   
+  });
+  itemKeys.forEach(elem => {
+    if (selectedLevel.textContent === 'MEDIUM' || selectedLevel.textContent === 'DIFFICULT') {
+      if (clickKeyboard.code === `Key${elem.textContent}`) {
+        changeColorOfVirtualKeys(elem)
+      }
+    }
+  }); 
+}
+
+function changeColorOfVirtualKeys(key) {
+  key.style.backgroundColor = 'chartreuse';
+  setTimeout(() => {key.style.backgroundColor = 'aliceblue';}, 1500);
 }
