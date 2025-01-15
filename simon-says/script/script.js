@@ -111,6 +111,8 @@ let simon = [];
 let selectedLevel;
 let clickRepeat = 0;
 let disabledScreen = false;
+let btnNEXT;
+let btnREPEAT;
 
 let itemNumKeys;
 function addElemNumKeyboard() {
@@ -166,7 +168,7 @@ function addElemRound() {
 }
 roundBlockDisplay.append(...addElemRound());
 
-const arrBasicBtn = ['NEW GAME', 'REPEAT', 'START'];
+const arrBasicBtn = ['NEW GAME', 'REPEAT', 'START', 'NEXT'];
 let itemBasicBtn;
 function addElemBasicBtn() {
   itemBasicBtn = result = [];
@@ -175,6 +177,13 @@ function addElemBasicBtn() {
     basicBtn.append(arrBasicBtn[i]);
     basicBtn.classList.add('btn-basic');
     result.push(basicBtn);
+    if (basicBtn.textContent === 'NEXT') {
+      btnNEXT = basicBtn;
+      btnNEXT.style.display = 'none';
+    }
+    if (basicBtn.textContent === 'REPEAT') {
+      btnREPEAT = basicBtn;
+    }
     if(arrBasicBtn[i] === 'NEW GAME' || arrBasicBtn[i] === 'REPEAT') {
       basicBtn.style.display = 'none';
     }
@@ -242,19 +251,38 @@ itemBasicBtn.forEach(elem => {
         element.style.display = 'block';
       }    
     });
-    if(elem.textContent === 'NEXT') {
-      removeEventListeners()
-      elem.innerHTML = 'REPEAT';
-      continueTheGame()
-    }
     if(elem.textContent === 'NEW GAME') {
       removeEventListeners
       startTheGameOver()
     }
-    if (elem.textContent === 'REPEAT') { 
-    }
   });
 });
+
+btnNEXT.addEventListener('click', () => {
+  countIndex = 0;
+  clickRepeat = 0;
+  removeEventListeners()
+  btnNEXT.style.display = "none";
+  continueTheGame()
+  btnREPEAT.disabled = false;
+  btnREPEAT.classList.remove('disabled-color')
+  btnREPEAT.style.display = 'block';
+  btnNEXT.style.display = 'none'
+})
+
+btnREPEAT.addEventListener("click", () => {
+  simon = [];
+  user = [];
+  countIndex = 0;
+  clickRepeat++
+  removeEventListeners()
+  setTimeout(() => {appearanceOfHints()
+  }, 500);
+  if (clickRepeat != 0) {
+    btnREPEAT.classList.add('disabled-color')
+    btnREPEAT.disabled = true;
+  }
+})
 
 function styleActivLevel() {
   itemLevel.forEach(elem => {
@@ -325,6 +353,7 @@ levelDefault();
 
 function appearanceOfHints() {
   if (countIndex === countRepeat){
+    console.log('Correct Aswer', simon);
     disabledScreen = false;
     itemGameField[countIndex - 1].style.display = 'none'
     cancelClickBan()
@@ -342,13 +371,11 @@ function appearanceOfHints() {
         keyHintWord(itemGameField[countIndex])
         itemGameField[countIndex].style.display = 'block';
         itemGameField[countIndex].classList.add('active');
-        simon.push(itemGameField[countIndex].textContent)        
+        simon.push(itemGameField[countIndex].textContent)
         countIndex++;
-        setTimeout(() => {
-          setTimeout(appearanceOfHints, 3000);
-        }, 500);
+        setTimeout(appearanceOfHints, 3000);
       });
-    }, 16);
+    });
   }
 };
 
@@ -445,7 +472,12 @@ function removeEventListeners() {
 }
 
 function sortingThroughHints(symbol) {
-  itemBasicBtn[1].disabled = true;
+  if (countClick === 0) {
+    itemBasicBtn[0].disabled = true;
+    itemBasicBtn[0].classList.add('disabled-color');
+    itemBasicBtn[1].disabled = true;
+    itemBasicBtn[1].classList.add('disabled-color');
+  }
   let correctClick = (countClick - mistakesCount) < 0 ? 0 : countClick - mistakesCount;
   user.push(symbol);
     if(simon[correctClick] === user[correctClick]) {
@@ -470,17 +502,17 @@ function sortingThroughHints(symbol) {
         modalContent.innerHTML = "Game over. VICTORY!";
         modalBtn.innerHTML = "NEW GAME"
       } else {
-        setTimeout(() => {
-          gameSounds('./audio/correct_round.mp3');
-        }, 1000);
+        gameSounds('./audio/correct_round.mp3');
         disabledScreen = true;
-        itemBasicBtn[1].innerHTML = 'NEXT';
-        itemBasicBtn[1].disabled = false;
+        btnREPEAT.style.display = 'none';
+        btnNEXT.style.display = 'block'
+        itemBasicBtn[1].classList.remove('disabled-color');
       }
     }
 }
 
 function continueTheGame() {
+  itemBasicBtn[0].classList.remove('disabled-color');
   clickRepeat = 0;
   countClick = 0
   countIndex = 0
@@ -495,7 +527,7 @@ function continueTheGame() {
   currentActiveRound++;
   itemRound[currentActiveRound].classList.add('active-round')
   numSymbolsOnField()
-  setTimeout(() => {appearanceOfHints()}, 1000);
+  setTimeout(() => {appearanceOfHints()}, 500);
 }
 
 function gameSounds(urlTrak) {
@@ -508,6 +540,8 @@ function gameSounds(urlTrak) {
 modalBtn.addEventListener('click', () => {
   removeEventListeners()
   modalBlock.style.display = 'none';
+  itemBasicBtn[0].classList.remove('disabled-color');
+  itemBasicBtn[1].classList.remove('disabled-color');
   startTheGameOver()
 });
 
@@ -521,6 +555,7 @@ function startTheGameOver() {
   user = [];
   mistakesCount = 0;
   simon = [];
+  btnREPEAT.disabled = false;
   getFillRandomSymbol()
   itemBasicBtn.forEach(element => {
     if(element.textContent === 'NEW GAME' || element.textContent === 'REPEAT') {
