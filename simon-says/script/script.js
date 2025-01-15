@@ -108,6 +108,9 @@ let mistakesCount = 0;
 let currentActiveRound = 0;
 let countClick = 0;
 let simon = [];
+let selectedLevel;
+let clickRepeat = 0;
+let disabledScreen = false;
 
 let itemNumKeys;
 function addElemNumKeyboard() {
@@ -188,20 +191,26 @@ function keyboardActivation(activLevel) {
       if(activLevel.textContent === "EASY") {
         itemKeys[j].disabled = true;
         itemKeys[j].style.pointerEvents = "none";
+        itemKeys[j].classList.add('disabled-color')
         itemNumKeys[i].disabled = false;
         itemNumKeys[i].style.pointerEvents = "inherit";
+        itemNumKeys[i].classList.remove('disabled-color')
       }
       if(activLevel.textContent === "MEDIUM") {
         itemNumKeys[i].disabled = true;
         itemNumKeys[i].style.pointerEvents = "none";
+        itemNumKeys[i].classList.add('disabled-color')
         itemKeys[j].disabled = false;
         itemKeys[j].style.pointerEvents = "inherit";
+        itemKeys[j].classList.remove('disabled-color')
       }
       if(activLevel.textContent === "DIFFICULT") {
         itemNumKeys[i].disabled = false;
         itemNumKeys[i].style.pointerEvents = "inherit";
+        itemNumKeys[i].classList.remove('disabled-color')
         itemKeys[j].disabled = false;
         itemKeys[j].style.pointerEvents = "inherit";
+        itemKeys[j].classList.remove('disabled-color')
       }
     }
   }
@@ -210,6 +219,7 @@ function keyboardActivation(activLevel) {
 itemLevel.forEach(level => {
   level.addEventListener('click', () => {
     keyboardActivation(level);
+    selectedLevel = level;
   });
 });
 
@@ -220,7 +230,7 @@ itemBasicBtn.forEach(elem => {
         elem.style.display = "none";
         itemLevel[i].disabled = true;
         itemLevel[i].style.pointerEvents = "inherit";
-        itemRound[currentActiveRound].classList.add('active')
+        itemRound[currentActiveRound].classList.add('active-round')
         settingsRound.style.display = 'block';
       }
       numSymbolsOnField()
@@ -233,11 +243,15 @@ itemBasicBtn.forEach(elem => {
       }    
     });
     if(elem.textContent === 'NEXT') {
+      removeEventListeners()
       elem.innerHTML = 'REPEAT';
       continueTheGame()
     }
     if(elem.textContent === 'NEW GAME') {
+      removeEventListeners
       startTheGameOver()
+    }
+    if (elem.textContent === 'REPEAT') { 
     }
   });
 });
@@ -291,14 +305,17 @@ function getFillRandomSymbol() {
 function levelDefault() {
   itemLevel.forEach(levelDef => {
     if(levelDef.textContent === "EASY") {
+      selectedLevel = levelDef;
       levelDef.classList.add('active');
       getFillRandomSymbol();
       for(let i = 0; i < itemNumKeys.length; i++) {
         for(let j = 0; j < itemKeys.length; j++) {
             itemKeys[j].disabled = true;
             itemKeys[j].style.pointerEvents = "none";
+            itemKeys[j].classList.add('disabled-color')
             itemNumKeys[i].disabled = false;
             itemNumKeys[i].style.pointerEvents = "inherit";
+            itemNumKeys[i].classList.remove('disabled-color')
         }
       }
     };
@@ -308,11 +325,14 @@ levelDefault();
 
 function appearanceOfHints() {
   if (countIndex === countRepeat){
+    disabledScreen = false;
     itemGameField[countIndex - 1].style.display = 'none'
     cancelClickBan()
+    logicGames()
   }
   if (countIndex < countRepeat) {
-    clickBan()
+    disabledKeyboard()
+    disabledScreen = true;
     setTimeout(() => {
       requestAnimationFrame(() => {
         if(countIndex > 0) {
@@ -322,7 +342,7 @@ function appearanceOfHints() {
         keyHintWord(itemGameField[countIndex])
         itemGameField[countIndex].style.display = 'block';
         itemGameField[countIndex].classList.add('active');
-        simon.push(itemGameField[countIndex].textContent);
+        simon.push(itemGameField[countIndex].textContent)        
         countIndex++;
         setTimeout(() => {
           setTimeout(appearanceOfHints, 3000);
@@ -336,40 +356,32 @@ function appearanceOfHints() {
 function keyHintNum(x) {
   for (let i = 0; i < itemNumKeys.length; i++) {
     if (x.textContent === itemNumKeys[i].textContent) {
-      itemNumKeys[i].style.backgroundColor = 'red';
-      setTimeout(() => {
-        itemNumKeys[i].style.backgroundColor = 'aliceblue';
-      }, 3200);
+      changeColorOfVirtualKeys(itemNumKeys[i])
     }
   }
 }
 function keyHintWord(y) {
   for (let i = 0; i < itemKeys.length; i++) {
     if (y.textContent === itemKeys[i].textContent) {
-      itemKeys[i].style.backgroundColor = 'red';
-      setTimeout(() => {
-        itemKeys[i].style.backgroundColor = 'aliceblue';
-      }, 3200);
+      changeColorOfVirtualKeys(itemKeys[i])
     }
   }
 };
 
 function numSymbolsOnField() {
   itemRound.forEach(elem => {
-      if (elem.classList.contains('active')) {
+      if (elem.classList.contains('active-round')) {
         countRepeat = (currentActiveRound + 1) * 2;
     }
   });
 };
 
 
-function clickBan() {
+function disabledKeyboard() {
   keyboadBlockElem.classList.add('disabled');
-  document.addEventListener('keydown', (e) => {
-    e.preventDefault()
-  });
   itemBasicBtn.forEach(element => {
     if(element.textContent === 'NEW GAME' || element.textContent === 'REPEAT') {
+      element.classList.add('disabled-color')
       element.disabled = true;
     }    
   });
@@ -382,41 +394,61 @@ function cancelClickBan() {
       keyboardActivation(level)
     }
   });
-  document.addEventListener('keydown', (e) => {
-    e.stopPropagation();
-  });
   itemBasicBtn.forEach(element => {
-    if(element.textContent === 'NEW GAME' || element.textContent === 'REPEAT') {
+    if(element.textContent === 'NEW GAME' || (element.textContent === 'REPEAT' && clickRepeat === 0)) {
+      element.classList.remove('disabled-color')
       element.disabled = false;
     } 
   });
 }
 
-function logicGames() {
-  itemKeys.forEach(wordKey => { 
-    wordKey.addEventListener('click', () => {
-      sortingThroughHints(wordKey.textContent)
-      countClick++
-    })
-  });
-  itemNumKeys.forEach(numKey => {
-    numKey.addEventListener('click', (e) => {
-      sortingThroughHints(numKey.textContent)
-      countClick++
-    })
-  });
-  document.addEventListener('keydown', (e) => {
-    sortingThroughHints(e.key.toUpperCase())
-    countClick++
-  })
+function handleWordKeyClick(event) {
+  sortingThroughHints(event.target.innerHTML);
+  countClick++;
 }
-logicGames()
+
+function handleNumKeyClick(event) {
+  sortingThroughHints(event.target.innerHTML);
+  countClick++;
+}
+
+function handleKeyboard(e) {
+  if (!disabledScreen) {
+    sortingThroughHints(e.key.toUpperCase())
+    responseOfVirtualToPhysical(e)
+    countClick++
+  }
+}
+
+function logicGames() {
+  itemKeys.forEach(wordKey => {
+    wordKey.addEventListener('click', handleWordKeyClick);
+  });
+
+  itemNumKeys.forEach(numKey => {
+    numKey.addEventListener('click', handleNumKeyClick);
+  });
+
+  document.addEventListener('keydown', handleKeyboard);
+}
+
+function removeEventListeners() {
+  itemKeys.forEach(wordKey => {
+    wordKey.removeEventListener('click', handleWordKeyClick);
+  });
+
+  itemNumKeys.forEach(numKey => {
+    numKey.removeEventListener('click', handleNumKeyClick);
+  });
+
+  document.removeEventListener('keydown', handleKeyboard);
+}
 
 function sortingThroughHints(symbol) {
+  itemBasicBtn[1].disabled = true;
   let correctClick = (countClick - mistakesCount) < 0 ? 0 : countClick - mistakesCount;
   user.push(symbol);
     if(simon[correctClick] === user[correctClick]) {
-      gameSounds('./audio/correct_answer.mp3')
       itemGameField[correctClick].style.display = 'block';
     } else {
       user.pop()      
@@ -441,15 +473,17 @@ function sortingThroughHints(symbol) {
         setTimeout(() => {
           gameSounds('./audio/correct_round.mp3');
         }, 1000);
+        disabledScreen = true;
         itemBasicBtn[1].innerHTML = 'NEXT';
+        itemBasicBtn[1].disabled = false;
       }
     }
 }
 
 function continueTheGame() {
+  clickRepeat = 0;
   countClick = 0
-  countIndex = 0;
-  countRepeat = 0;
+  countIndex = 0
   user = [];
   mistakesCount = 0;
   simon = [];
@@ -457,9 +491,9 @@ function continueTheGame() {
     element.style.display = 'none'
   });
   getFillRandomSymbol()
-  itemRound[currentActiveRound].classList.remove('active')
+  itemRound[currentActiveRound].classList.remove('active-round')
   currentActiveRound++;
-  itemRound[currentActiveRound].classList.add('active')
+  itemRound[currentActiveRound].classList.add('active-round')
   numSymbolsOnField()
   setTimeout(() => {appearanceOfHints()}, 1000);
 }
@@ -472,17 +506,18 @@ function gameSounds(urlTrak) {
 }
 
 modalBtn.addEventListener('click', () => {
+  removeEventListeners()
   modalBlock.style.display = 'none';
   startTheGameOver()
 });
 
 function startTheGameOver() {
-  itemRound[currentActiveRound].classList.remove('active')
+  clickRepeat = 0;
+  itemRound[currentActiveRound].classList.remove('active-round')
   currentActiveRound = 0;
-  itemRound[currentActiveRound].classList.add('active')
+  itemRound[currentActiveRound].classList.add('active-round')
   countClick = 0
   countIndex = 0;
-  countRepeat = 0;
   user = [];
   mistakesCount = 0;
   simon = [];
@@ -500,4 +535,27 @@ function startTheGameOver() {
     itemLevel[i].disabled = false;
     itemLevel[i].style.pointerEvents = "inherit";
   }
+}
+
+function responseOfVirtualToPhysical(clickKeyboard) {
+  itemNumKeys.forEach(elem => {
+    if (selectedLevel.textContent === 'EASY' || selectedLevel.textContent === 'DIFFICULT') {
+      if (clickKeyboard.code === `Digit${elem.textContent}`) {
+        clickKeyboard.preventDefault()
+        changeColorOfVirtualKeys(elem)
+      }
+    }   
+  });
+  itemKeys.forEach(elem => {
+    if (selectedLevel.textContent === 'MEDIUM' || selectedLevel.textContent === 'DIFFICULT') {
+      if (clickKeyboard.code === `Key${elem.textContent}`) {
+        changeColorOfVirtualKeys(elem)
+      }
+    }
+  }); 
+}
+
+function changeColorOfVirtualKeys(key) {
+  key.style.backgroundColor = '#0B8F70';
+  setTimeout(() => {key.style.backgroundColor = 'aliceblue';}, 1000);
 }
