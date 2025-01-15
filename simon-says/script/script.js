@@ -252,6 +252,9 @@ itemBasicBtn.forEach(elem => {
       }    
     });
     if(elem.textContent === 'NEW GAME') {
+      itemGameField.forEach(element => {
+        element.style.display = 'none'
+      });
       removeEventListeners
       startTheGameOver()
     }
@@ -473,8 +476,6 @@ function removeEventListeners() {
 
 function sortingThroughHints(symbol) {
   if (countClick === 0) {
-    itemBasicBtn[0].disabled = true;
-    itemBasicBtn[0].classList.add('disabled-color');
     itemBasicBtn[1].disabled = true;
     itemBasicBtn[1].classList.add('disabled-color');
   }
@@ -498,6 +499,9 @@ function sortingThroughHints(symbol) {
         setTimeout(() => {
           gameSounds('./audio/winning_the_game.mp3');
         }, 1500);
+        itemGameField.forEach(element => {
+          element.style.display = 'none'
+        });
         modalBlock.style.display = 'block';
         modalContent.innerHTML = "Game over. VICTORY!";
         modalBtn.innerHTML = "NEW GAME"
