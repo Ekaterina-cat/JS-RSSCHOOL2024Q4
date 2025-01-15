@@ -14,6 +14,16 @@ body {
   width: 100%;
   height: 5rem;
   text-align: center;
+  color: transparent;
+  text-shadow: -8px -8px 0 hsl(166,90%,35%),
+               -7px -7px 0 hsl(166,90%,55%),
+               -6px -6px 0 hsl(166,90%,60%),
+               -5px -5px 0 hsl(166,90%,65%),
+               -4px -4px 0 hsl(166,90%,70%),
+               -3px -3px 0 hsl(166,90%,75%),
+               -2px -2px 0 hsl(166,90%,80%),
+               -1px -1px 0 hsl(166,90%,85%),
+               0 0 0 hsl(166,90%,95%);
 }
 .main{
   width: 100%;
@@ -34,6 +44,12 @@ body {
   justify-content: space-between;
   gap: 1em;
 }
+h2{
+  color: transparent;
+  text-shadow: -8px -8px 0 hsl(166,90%,35%),
+               -7px -7px 0 hsl(166,90%,55%),
+               -6px -6px 0 hsl(166,90%,60%);
+}
 .section-block-settings_btns{
   width: 35%;
   display: flex;
@@ -41,11 +57,23 @@ body {
   justify-content: center;
   gap: 1em;
 }
+.btn-basic.disabled-color {
+  color: #F72105;
+  box-shadow: 0 0px;
+}
 .btn-basic {
   width: 100%;
   height: 100%;
   margin: 0 auto;
   text-align: center;
+  font-weight: bold;
+  cursor: pointer;
+  border: none;
+  border-radius: 10px;
+  text-decoration: none;
+  color: white;
+  background: #06634E;
+  box-shadow: 0 5px 0 #054536;
 }
 .btn-basic:nth-child(3) {
   margin-top: -4.5rem;
@@ -63,28 +91,38 @@ body {
 }
 .btn-level {
   height: 3em;
-  border: solid 2px;
+  font-weight: bold;
   cursor: pointer;
   transition: .7s;
   transform: scale(1);
   position: relative;
   transform-style: preserve-3d;
+  border: none;
+  border-radius: 10px;
+  text-decoration: none;
+  color: white;
+  background: #06634e;
+  box-shadow: 0 5px 0 #054536;
 }
 .active {
-  background-color: brown;
+  color: #F72105;
+  box-shadow: 0 0px;
 }
 .btn-level:hover {
   transform: translateY(-0.1em);
   box-shadow: 0.1em 0.1em rgb(105, 105, 105, 0.8);
 }
-.btn-level:active {
-  background-color: blue;
-}
 .btn-round {
   width: 3rem;
   height:  3rem;
-  border: solid 2px;
+  border: solid 3px  #054536;
   border-radius: 50%;
+  font-weight: bold;
+  font-size: 1.5rem;
+}
+.btn-round.active-round {
+  border: solid 5px  #F72105;
+  color: #F72105;
 }
 .section-block-game{
   width: 95%;
@@ -92,7 +130,7 @@ body {
   margin: 0 auto;
   display: flex;
   justify-content: center;
-  gap: 2rem;
+  gap: 0.5rem;
   padding-top: 1rem;
   padding-bottom: 1rem;
 }
@@ -100,18 +138,19 @@ body {
   display: none;
 }
 .cell-field {
-  width: 4rem;
-  height: 4rem;
+  width: 10%;
+  height: 50%;
   text-align: center;
   padding-top: 0.5rem;
   padding-bottom: 0.5rem;
   font-size: 2rem;
+  font-weight: bold;
 }
 .cell-field:nth-child(odd) {
-  border: solid 5px purple;
+  border: solid 5px #06634E;
 }
 .cell-field:nth-child(even) {
-  border: solid 5px greenyellow;
+  border: solid 5px #054536;
 }
 .section-block-keyboard {
   width: 95%;
@@ -134,13 +173,19 @@ body {
   justify-content: center;
   gap: 1.8em;
 }
+.keyboardNum_list-item.disabled-color,
+.keyboard_list-item.disabled-color{
+  color: rgb(247, 33, 5, 0.5);
+  border-color: rgb(247, 33, 5, 0.5);
+}
 .keyboardNum_list-item,
 .keyboard_list-item {
   height: 2.1em;
   font-weight: bold;
   background-color: aliceblue;
   text-align: center;
-  border: 2px solid black;
+  border: 2px solid #06634E;
+  color: #06634E;
   cursor: pointer;
   transition: .7s;
   transform: scale(1);
@@ -166,14 +211,14 @@ body {
 .keyboardNum_list-item:hover,
 .keyboard_list-item:hover {
   transform: translateY(-0.1em);
-  box-shadow: 0.1em 0.1em rgb(105, 105, 105, 0.8);
+  box-shadow: 0.1em 0.1em rgb(5, 69, 54, 0.8);
 }
 .keyboardNum_list-item:active,
 .keyboard_list-item:active {
   background-color: aliceblue;
 }
 .active-click {
-  background-color: chartreuse;
+  background-color: #0B8F70;
 }
 .section-modal{
   display: none;
@@ -189,10 +234,10 @@ body {
   background-color: rgba(0, 0, 0, 0.4);
 }
 .section-modal-block{
-  width: 50rem;
-  height: 20rem;
+  width: 70%;
+  height: 50%;
   margin: 0 auto;
-  background: linear-gradient(90deg, #D3B791,#FFFFFF);
+  background: linear-gradient(164deg, #0D665B,#228C73,#25C29D);
 }
 .section-modal-block-window {
   width: 60%;
@@ -206,21 +251,21 @@ body {
 .section-modal-window_content {
   font-size: 2rem;
   text-align: center;
-  color: #A52A2A;
+  color: white;
 }
 .section-modal-window_btn {
   width: 10rem;
   height: 4rem;
   cursor: pointer;
-  border: #D3B791 solid 2px;
-  background-color: antiquewhite;
-  color: #A52A2A;
+  border: #0D665B solid 2px;
+  background-color: #25C29D;
+  color: white;
   transition: .7s;
 }
 .section-modal-window_btn:hover {
   background: rgba(0,0,0,0);
   font-weight: bold;
-	box-shadow: inset 0 0 0 3px #D3B791;
+	box-shadow: inset 0 0 0 3px #0D665B;
 }
 .footer {
   width: 100%;
