@@ -512,6 +512,12 @@ function sortingThroughHints(symbol) {
         btnNEXT.style.display = 'block'
         itemBasicBtn[1].classList.remove('disabled-color');
       }
+      itemKeys.forEach(elem => {
+        elem.disabled = true;
+      });
+      itemNumKeys.forEach(elem => {
+        elem.disabled = true;
+      });
     }
 }
 
