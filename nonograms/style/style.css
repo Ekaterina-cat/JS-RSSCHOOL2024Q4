@@ -1,0 +1,77 @@
+html {
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+*, *::before, *::after {
+  box-sizing: inherit;
+}
+body {
+  width: 100%;
+  margin: 0 auto;
+  background-color: #FFE4C4;
+  background-image: url(../img/cub.png);
+  background-position: center;
+}
+.header {
+  width: 100%;
+  margin: 0 auto;
+}
+.header-title {
+  text-align: center;
+}
+.main{
+  width: 100%;
+  margin: 0 auto;
+}
+.section {
+  width: 90%;
+  margin: 0 auto;
+  border: 2px solid black;
+}
+.section-block-level {
+  width: 60%;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+}
+.section-block-level_form-list {
+  width: 100%;
+  background-color: #FFF8DC;
+}
+.section-block-level_form-list-option {
+  background-color: #FFF8DC;
+}
+.section-block-field-timer {
+  width: 80%;
+  height: 60vh;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+}
+.section-block-field-game {
+  width: 95%;
+}
+.section-block-timer{
+  width: 2%;
+  margin: 0 auto;
+  padding-top: 4rem;
+  padding-bottom: 4rem;
+}
+.section-block-control-btn {
+  width: 80%;
+  margin: 0 auto;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+.control-btn {
+  background-color: #FFF8DC;
+}
+
+@media screen and (max-width: 600px) {
+  .section-block-level {
+    width: 80%;
+  }
+}
