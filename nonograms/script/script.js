@@ -35,6 +35,10 @@ const createBlockGameField = document.createElement("div");
 createBlockGameField.classList.add("section-block-field-game");
 createBlockFieldAndTimer.prepend(createBlockGameField);
 
+const createSectionPlayingField = document.createElement("div");
+createSectionPlayingField.classList.add("section-block-field-game_content");
+createBlockGameField.prepend(createSectionPlayingField);
+
 const createBlockTimer = document.createElement("div");
 createBlockTimer.classList.add("section-block-timer");
 createBlockGameField.after(createBlockTimer);
@@ -78,6 +82,9 @@ let btnRandomGame;
 let btnResetGame;
 let btnContinueLastGame;
 let btnChangeTheTopic;
+
+let createRowsPlayingField;
+let createCellPlayingField;
 
 function createElemControlButton() {
   listControlBtn = [];
@@ -412,3 +419,76 @@ let allTasks = {
     leftTips: [[4], [6], [2, 6, 2], [4, 5], [13], [10], [2, 1], [2, 1, 1, 3, 1], [1, 2, 1, 1, 1, 1], [1, 7, 1, 1], [1, 3, 1, 3], [2, 6, 1], [3, 4, 1, 1], [3, 2, 3], [3, 4]]
   }
 }
+
+function createGameBoardElements() {
+  for (let i = 0; i < allTasks.weeper.playingHield.length; i++) {
+    createRowsPlayingField = document.createElement("div");
+    createRowsPlayingField.classList.add("rows-playing-field")
+    createSectionPlayingField.append(createRowsPlayingField);
+    for (let j = 0; j < allTasks.weeper.playingHield[i].length; j++) {
+      createCellPlayingField = document.createElement("button");
+      createCellPlayingField.classList.add("cell-playing-field")
+      createRowsPlayingField.append(createCellPlayingField);
+      createCellPlayingField.innerHTML = allTasks.weeper.playingHield[i][j];
+      if (j === 0) {
+        let verticalLineFirst = document.createElement("div");
+        verticalLineFirst.classList.add("vertical-line");
+        createRowsPlayingField.prepend(verticalLineFirst);
+      }
+      if ((j + 1) % 5 === 0) {
+        let verticalLine = document.createElement("div");
+        verticalLine.classList.add("vertical-line");
+        createRowsPlayingField.append(verticalLine);
+      }
+    }
+    if (i === 0) {
+      let horizontalLineFirst = document.createElement("div");
+      horizontalLineFirst.classList.add("horizontal-line_first");
+      createSectionPlayingField.prepend(horizontalLineFirst);
+    }
+    if ((i + 1) % 5 === 0) {
+      let horizontalLine = document.createElement("div");
+      horizontalLine.classList.add("horizontal-line");
+      createSectionPlayingField.append(horizontalLine);
+    }
+  }
+}
+createGameBoardElements()
+
+function createElementsTopTips() {
+  const createBlockTopTips= document.createElement("div");
+  createBlockTopTips.classList.add("top-tips");
+  createSectionPlayingField.prepend(createBlockTopTips);
+  for (let i = 0; i < allTasks.weeper.topTips.length; i++) {
+    const createTopTipsColumn = document.createElement("div");
+    createTopTipsColumn.classList.add("column-top-tips");
+    createBlockTopTips.append(createTopTipsColumn);
+    for (let j = 0; j < allTasks.weeper.topTips[i].length; j++) {
+      const elemTopTips = document.createElement("p");
+      elemTopTips.classList.add("column-top-tips-item");
+      createTopTipsColumn.append(elemTopTips);
+      elemTopTips.innerHTML = allTasks.weeper.topTips[i][j];
+    }
+    if ((i + 1) % 5 === 0) {
+      let verticalLine = document.createElement("div");
+      verticalLine.classList.add("vertical-line_tips")
+      createBlockTopTips.append(verticalLine);
+    }
+  }
+}
+createElementsTopTips()
+
+function createElementsLeftTips() {
+  document.querySelectorAll('.rows-playing-field').forEach((elem, index) => {
+    const createBlockLeftTips = document.createElement("div");
+    createBlockLeftTips.classList.add("left-tips");
+    elem.prepend(createBlockLeftTips);
+      for (let j = 0; j < allTasks.weeper.leftTips[index].length; j++) {
+        const elemLeftTips = document.createElement("p");
+        elemLeftTips.classList.add("row-left-tips-item");
+        createBlockLeftTips.append(elemLeftTips);
+        elemLeftTips.innerHTML = allTasks.weeper.leftTips[index][j];
+      }
+  });
+}
+createElementsLeftTips()

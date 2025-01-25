@@ -43,20 +43,23 @@ body {
   background-color: #FFF8DC;
 }
 .section-block-field-timer {
-  width: 80%;
+  width: 95%;
   height: 60vh;
-  margin: 0 auto;
   display: flex;
-  justify-content: space-between;
+  flex-direction: column;
 }
 .section-block-field-game {
-  width: 95%;
+  width: 100%;
+}
+.section-block-field-game_content {
+  width: 35rem;
+  margin: 0 auto;
 }
 .section-block-timer{
-  width: 2%;
-  margin: 0 auto;
-  padding-top: 4rem;
-  padding-bottom: 4rem;
+  width: 100%;
+}
+.section-block-timer-content{
+  text-align: center;
 }
 .section-block-control-btn {
   width: 80%;
@@ -69,6 +72,67 @@ body {
 .control-btn {
   background-color: #FFF8DC;
 }
+.top-tips {
+  width: auto;
+  display: flex;
+  align-items: flex-end;
+  padding-left: 9.1rem;
+}
+.column-top-tips {
+  width: 1rem;
+  padding-bottom: 0.1rem;
+}
+.column-top-tips-item {
+  text-align: center;
+  height: 1rem;
+  width: 1rem;
+  margin: 0;
+  font-size: 0.7rem;
+  font-weight: bold;
+}
+.cell-playing-field {
+  width: 1rem;
+  height: 1rem;
+  font-size: 0rem;
+}
+.rows-playing-field{
+  display: flex;
+}
+.left-tips {
+  display: flex;
+  align-items: center;
+  justify-content: end;
+  text-align: end;
+  height: 1rem;
+  width: 9rem;
+  padding-right: 0.5rem;
+}
+.row-left-tips-item {
+  width: 0.8rem;
+  font-size: 0.7rem;
+  font-weight: bold;
+}
+.vertical-line {
+  border-left: 2px solid black;
+  display: inline-block;
+  margin: 0;
+}
+.vertical-line_tips{
+  border-left: 2px solid black;
+  height: 5rem;
+  display: inline-block;
+}
+.horizontal-line_first {
+  border-top: 2px solid black;
+  width: 15.4rem;
+  margin-left: 9rem;
+}
+.horizontal-line {
+  border-top: 2px solid black;
+  width: 20.9rem;
+  margin-left: 3.5rem;
+}
+
 
 @media screen and (max-width: 600px) {
   .section-block-level {
