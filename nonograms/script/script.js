@@ -86,6 +86,10 @@ let btnChangeTheTopic;
 let createRowsPlayingField;
 let createCellPlayingField;
 
+const arrOfEasyLevelGameNames = ["bomb", "clock", "camel", "dino", "ventilator"];
+const arrOfMediumLevelGameNames = ["cup", "cherry", "kettle", "cat", "snowman"];
+const arrOfDiffcultLevelGameNames = ["giza", "halloween", "weeper", "snail", "cowboy"];
+
 function createElemControlButton() {
   listControlBtn = [];
   for (let i = 0; i < arrNameControlBtn.length; i++) {
@@ -123,12 +127,17 @@ const listSelectionGameEasy = document.createElement("select");
 listSelectionGameEasy.classList.add("section-block-level_form-list");
 easyLevelGameSelectionForm.prepend(listSelectionGameEasy);
 
+const disabledElementDropDownEasy = document.createElement("option");
+listSelectionGameEasy.prepend(disabledElementDropDownEasy);
+disabledElementDropDownEasy.innerHTML = "Choose a game..."
+disabledElementDropDownEasy.disabled = true;
+
 let elemsDropDownListEasy;
 function createElemDropDownListEasyLevel() {
   elemsDropDownListEasy = [];
-  for (let i = 0; i < 5; i++) {
+  for (let i = 0; i < arrOfEasyLevelGameNames.length; i++) {
     elemOption = document.createElement("option");
-    elemOption.append(i);
+    elemOption.append(arrOfEasyLevelGameNames[i]);
     elemOption.classList.add("section-block-level_form-list-option");
     elemsDropDownListEasy.push(elemOption);
   }
@@ -144,12 +153,16 @@ const listSelectionGameMedium = document.createElement("select");
 listSelectionGameMedium.classList.add("section-block-level_form-list");
 mediumLevelGameSelectionForm.prepend(listSelectionGameMedium);
 
+const disabledElementDropDownMedium = document.createElement("option");
+listSelectionGameMedium.prepend(disabledElementDropDownMedium);
+disabledElementDropDownMedium.innerHTML = "Choose a game..."
+
 let elemsDropDownListMedium;
 function createElemDropDownListMediumLevel() {
   elemsDropDownListMedium = [];
-  for (let i = 0; i < 5; i++) {
+  for (let i = 0; i < arrOfMediumLevelGameNames.length; i++) {
     elemOption = document.createElement("option");
-    elemOption.append(i);
+    elemOption.append(arrOfMediumLevelGameNames[i]);
     elemOption.classList.add("section-block-level_form-list-option");
     elemsDropDownListMedium.push(elemOption);
   }
@@ -165,12 +178,16 @@ const listSelectionGameDiffcult = document.createElement("select");
 listSelectionGameDiffcult.classList.add("section-block-level_form-list");
 diffcultLevelGameSelectionForm.prepend(listSelectionGameDiffcult);
 
+const disabledElementDropDownDiffcult = document.createElement("option");
+listSelectionGameDiffcult.prepend(disabledElementDropDownDiffcult);
+disabledElementDropDownDiffcult.innerHTML = "Choose a game..."
+
 let elemsDropDownListDiffcult;
 function createElemDropDownListDiffcultLevel() {
   elemsDropDownListDiffcult = [];
-  for (let i = 0; i < 5; i++) {
+  for (let i = 0; i < arrOfDiffcultLevelGameNames.length; i++) {
     elemOption = document.createElement("option");
-    elemOption.append(i);
+    elemOption.append(arrOfDiffcultLevelGameNames[i]);
     elemOption.classList.add("section-block-level_form-list-option");
     elemsDropDownListDiffcult.push(elemOption);
   }

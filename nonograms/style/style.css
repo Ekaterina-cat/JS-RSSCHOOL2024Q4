@@ -44,9 +44,10 @@ body {
 }
 .section-block-field-timer {
   width: 95%;
-  height: 60vh;
+  height: 50vh;
   display: flex;
   flex-direction: column;
+  margin: 2rem auto;
 }
 .section-block-field-game {
   width: 100%;
