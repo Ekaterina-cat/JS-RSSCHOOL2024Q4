@@ -509,6 +509,15 @@ function createElementsLeftTips() {
   });
 }
 
+function createDefaultGameBoard() {
+  currentGame = allTasks.bomb;
+  clearGameBoard();
+  createGameBoardElements();
+  createElementsTopTips();
+  createElementsLeftTips();
+}
+createDefaultGameBoard();
+
 function clearGameBoard() {
   while (createSectionPlayingField.firstChild) {
     createSectionPlayingField.removeChild(createSectionPlayingField.firstChild);
