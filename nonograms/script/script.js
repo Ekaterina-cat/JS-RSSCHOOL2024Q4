@@ -437,16 +437,18 @@ let allTasks = {
   }
 }
 
+let currentGame;
+
 function createGameBoardElements() {
-  for (let i = 0; i < allTasks.weeper.playingHield.length; i++) {
+  for (let i = 0; i < currentGame.playingHield.length; i++) {
     createRowsPlayingField = document.createElement("div");
     createRowsPlayingField.classList.add("rows-playing-field")
     createSectionPlayingField.append(createRowsPlayingField);
-    for (let j = 0; j < allTasks.weeper.playingHield[i].length; j++) {
+    for (let j = 0; j < currentGame.playingHield[i].length; j++) {
       createCellPlayingField = document.createElement("button");
       createCellPlayingField.classList.add("cell-playing-field")
       createRowsPlayingField.append(createCellPlayingField);
-      createCellPlayingField.innerHTML = allTasks.weeper.playingHield[i][j];
+      createCellPlayingField.innerHTML = currentGame.playingHield[i][j];
       if (j === 0) {
         let verticalLineFirst = document.createElement("div");
         verticalLineFirst.classList.add("vertical-line");
@@ -470,21 +472,20 @@ function createGameBoardElements() {
     }
   }
 }
-createGameBoardElements()
 
 function createElementsTopTips() {
   const createBlockTopTips= document.createElement("div");
   createBlockTopTips.classList.add("top-tips");
   createSectionPlayingField.prepend(createBlockTopTips);
-  for (let i = 0; i < allTasks.weeper.topTips.length; i++) {
+  for (let i = 0; i < currentGame.topTips.length; i++) {
     const createTopTipsColumn = document.createElement("div");
     createTopTipsColumn.classList.add("column-top-tips");
     createBlockTopTips.append(createTopTipsColumn);
-    for (let j = 0; j < allTasks.weeper.topTips[i].length; j++) {
+    for (let j = 0; j < currentGame.topTips[i].length; j++) {
       const elemTopTips = document.createElement("p");
       elemTopTips.classList.add("column-top-tips-item");
       createTopTipsColumn.append(elemTopTips);
-      elemTopTips.innerHTML = allTasks.weeper.topTips[i][j];
+      elemTopTips.innerHTML = currentGame.topTips[i][j];
     }
     if ((i + 1) % 5 === 0) {
       let verticalLine = document.createElement("div");
@@ -493,19 +494,47 @@ function createElementsTopTips() {
     }
   }
 }
-createElementsTopTips()
 
 function createElementsLeftTips() {
   document.querySelectorAll('.rows-playing-field').forEach((elem, index) => {
     const createBlockLeftTips = document.createElement("div");
     createBlockLeftTips.classList.add("left-tips");
     elem.prepend(createBlockLeftTips);
-      for (let j = 0; j < allTasks.weeper.leftTips[index].length; j++) {
+      for (let j = 0; j < currentGame.leftTips[index].length; j++) {
         const elemLeftTips = document.createElement("p");
         elemLeftTips.classList.add("row-left-tips-item");
         createBlockLeftTips.append(elemLeftTips);
-        elemLeftTips.innerHTML = allTasks.weeper.leftTips[index][j];
+        elemLeftTips.innerHTML = currentGame.leftTips[index][j];
       }
   });
 }
-createElementsLeftTips()
+
+function clearGameBoard() {
+  while (createSectionPlayingField.firstChild) {
+    createSectionPlayingField.removeChild(createSectionPlayingField.firstChild);
+  }
+}
+
+listSelectionGameEasy.addEventListener('change', (event) => {
+  currentGame = allTasks[event.target.value];
+  clearGameBoard();
+  createGameBoardElements();
+  createElementsTopTips();
+  createElementsLeftTips();
+});
+
+listSelectionGameMedium.addEventListener('change', (event) => {
+  currentGame = allTasks[event.target.value];
+  clearGameBoard();
+  createGameBoardElements();
+  createElementsTopTips();
+  createElementsLeftTips();
+});
+
+listSelectionGameDiffcult.addEventListener('change', (event) => {
+  currentGame = allTasks[event.target.value];
+  clearGameBoard();
+  createGameBoardElements();
+  createElementsTopTips();
+  createElementsLeftTips();
+});
