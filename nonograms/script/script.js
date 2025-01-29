@@ -86,6 +86,7 @@ let btnChangeTheTopic;
 let createRowsPlayingField;
 let createCellPlayingField;
 let cells;
+let randomGameTitle;
 
 const arrOfEasyLevelGameNames = ["bomb", "clock", "camel", "dino", "ventilator"];
 const arrOfMediumLevelGameNames = ["cup", "cherry", "kettle", "cat", "snowman"];
@@ -596,3 +597,28 @@ function checkTheCellsForCorrectFilling() {
     console.log("правильно");
   }
 }
+
+btnShowSolution.addEventListener("click", () => {
+  cells.forEach((cell)=> {
+    if (cell.innerHTML === "1") {
+      cell.style.backgroundColor = "black";
+    }
+  });
+});
+
+function generateRandomGame() {
+  let allGameTitle = [...arrOfEasyLevelGameNames, ...arrOfMediumLevelGameNames, ...arrOfDiffcultLevelGameNames];
+  const randomIndex = Math.floor(Math.random() * allGameTitle.length);
+  randomGameTitle = allTasks[allGameTitle[randomIndex]];
+}
+
+btnRandomGame.addEventListener("click", () => {
+  generateRandomGame();
+  currentGame = randomGameTitle;  
+  clearGameBoard();
+  createGameBoardElements();
+  createElementsTopTips();
+  createElementsLeftTips();
+  cells = document.querySelectorAll(".cell-playing-field");
+  processCellClicks();
+});
