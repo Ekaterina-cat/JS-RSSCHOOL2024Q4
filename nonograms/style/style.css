@@ -133,7 +133,28 @@ body {
   width: 20.9rem;
   margin-left: 3.5rem;
 }
-
+.cross-in-cell {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.cross-in-cell::before,
+.cross-in-cell::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 1rem;
+  height: 0.1rem;
+  background-color: black;
+}
+.cross-in-cell::before {
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+.cross-in-cell::after {
+  transform: translate(-50%, -50%) rotate(-45deg);
+}
 
 @media screen and (max-width: 600px) {
   .section-block-level {

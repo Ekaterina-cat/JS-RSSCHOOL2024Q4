@@ -85,6 +85,7 @@ let btnChangeTheTopic;
 
 let createRowsPlayingField;
 let createCellPlayingField;
+let cells;
 
 const arrOfEasyLevelGameNames = ["bomb", "clock", "camel", "dino", "ventilator"];
 const arrOfMediumLevelGameNames = ["cup", "cherry", "kettle", "cat", "snowman"];
@@ -515,6 +516,8 @@ function createDefaultGameBoard() {
   createGameBoardElements();
   createElementsTopTips();
   createElementsLeftTips();
+  cells = document.querySelectorAll(".cell-playing-field");
+  processCellClicks();
 }
 createDefaultGameBoard();
 
@@ -530,6 +533,8 @@ listSelectionGameEasy.addEventListener('change', (event) => {
   createGameBoardElements();
   createElementsTopTips();
   createElementsLeftTips();
+  cells = document.querySelectorAll(".cell-playing-field");
+  processCellClicks();
 });
 
 listSelectionGameMedium.addEventListener('change', (event) => {
@@ -538,6 +543,8 @@ listSelectionGameMedium.addEventListener('change', (event) => {
   createGameBoardElements();
   createElementsTopTips();
   createElementsLeftTips();
+  cells = document.querySelectorAll(".cell-playing-field");
+  processCellClicks();
 });
 
 listSelectionGameDiffcult.addEventListener('change', (event) => {
@@ -546,4 +553,46 @@ listSelectionGameDiffcult.addEventListener('change', (event) => {
   createGameBoardElements();
   createElementsTopTips();
   createElementsLeftTips();
+  cells = document.querySelectorAll(".cell-playing-field");
+  processCellClicks();
 });
+
+function processCellClicks() {
+  cells.forEach((cell)=> {
+    cell.addEventListener("click", () => {
+      if (!cell.classList.contains("cross-in-cell")) {
+        if (cell.style.backgroundColor === "black") {
+          cell.style.backgroundColor = "";
+        } else {
+          cell.style.backgroundColor = "black";
+        }
+      }
+      checkTheCellsForCorrectFilling();
+    });
+    cell.addEventListener("contextmenu", (event) => {
+      event.preventDefault();
+      if (cell.style.backgroundColor === "black") {
+        cell.style.backgroundColor = "";
+      } else {
+        cell.classList.add("cross-in-cell");
+      }
+    });
+  });
+}
+
+function checkTheCellsForCorrectFilling() {
+  let allCorrect = true;
+
+  cells.forEach(cell => {
+    if (cell.innerHTML === "1" && cell.style.backgroundColor !== "black") {
+      allCorrect = false;
+    }
+    if (cell.innerHTML === "0" && cell.style.backgroundColor === "black") {
+      allCorrect = false;
+    }
+  });
+
+  if (allCorrect) {
+    console.log("правильно");
+  }
+}
