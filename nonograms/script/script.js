@@ -87,6 +87,11 @@ let createRowsPlayingField;
 let createCellPlayingField;
 let cells;
 let randomGameTitle;
+let interval;
+let second = 0;
+let minutes = 0;
+let minuteCountdown;
+let secondCountdown;
 
 const arrOfEasyLevelGameNames = ["bomb", "clock", "camel", "dino", "ventilator"];
 const arrOfMediumLevelGameNames = ["cup", "cherry", "kettle", "cat", "snowman"];
@@ -561,6 +566,9 @@ listSelectionGameDiffcult.addEventListener('change', (event) => {
 function processCellClicks() {
   cells.forEach((cell)=> {
     cell.addEventListener("click", () => {
+      if (!interval) {
+        interval = setInterval(configureTheTimer, 1000);
+      }
       if (!cell.classList.contains("cross-in-cell")) {
         if (cell.style.backgroundColor === "black") {
           cell.style.backgroundColor = "";
@@ -595,6 +603,7 @@ function checkTheCellsForCorrectFilling() {
 
   if (allCorrect) {
     console.log("правильно");
+    clearInterval(interval);
   }
 }
 
@@ -622,3 +631,25 @@ btnRandomGame.addEventListener("click", () => {
   cells = document.querySelectorAll(".cell-playing-field");
   processCellClicks();
 });
+
+function configureTheTimer() {
+  second++;
+  if (second < 10) {
+    secondCountdown = `0${second}`;
+  }
+  if (second > 9) {
+    secondCountdown = second;
+  }
+  minuteCountdown = `0${minutes}`;
+  if (second === 59) {
+    second = 0;
+    minutes++
+    if (minutes < 10) {
+      minuteCountdown = `0${minutes}`
+    }
+    if (minutes > 9) {
+      minuteCountdown = minutes;
+    }
+  }
+  createElemTimer.innerHTML = `${minuteCountdown} : ${secondCountdown}`
+}
