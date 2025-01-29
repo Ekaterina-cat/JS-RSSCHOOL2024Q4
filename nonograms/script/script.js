@@ -612,7 +612,11 @@ btnShowSolution.addEventListener("click", () => {
     if (cell.innerHTML === "1") {
       cell.style.backgroundColor = "black";
     }
+    if (cell.innerHTML === "0") {
+      cell.style.backgroundColor = "";
+    }
   });
+  clearInterval(interval);
 });
 
 function generateRandomGame() {
