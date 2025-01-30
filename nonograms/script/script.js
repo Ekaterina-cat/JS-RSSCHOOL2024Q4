@@ -1,3 +1,5 @@
+const docHtml = document.querySelector("html");
+
 const createBlockHeader = document.createElement("header");
 createBlockHeader.classList.add("header");
 document.body.prepend(createBlockHeader);
@@ -657,3 +659,21 @@ function configureTheTimer() {
   }
   createElemTimer.innerHTML = `${minuteCountdown} : ${secondCountdown}`
 }
+
+btnChangeTheTopic.addEventListener("click", () => {
+  if(localStorage.getItem("theme") === "dark"){
+    localStorage.removeItem("theme");
+  } else {
+    localStorage.setItem("theme", "dark");
+  }
+  changePageTheme()
+});
+
+function changePageTheme() {
+  if(localStorage.getItem("theme") === "dark"){
+    docHtml.classList.add("dark");
+  } else {
+    docHtml.classList.remove("dark");
+  }
+}
+changePageTheme();
