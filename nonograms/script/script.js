@@ -473,6 +473,7 @@ let allTasks = {
 let currentGame;
 
 function createGameBoardElements() {
+  clearTimer();
   for (let i = 0; i < currentGame.playingHield.length; i++) {
     createRowsPlayingField = document.createElement("div");
     createRowsPlayingField.classList.add("rows-playing-field")
@@ -512,8 +513,6 @@ function createElementsTopTips() {
   const createBlockTopTips= document.createElement("div");
   createBlockTopTips.classList.add("top-tips");
   createSectionPlayingField.prepend(createBlockTopTips);
-  console.log(createBlockTopTips.children);
-  
   for (let i = 0; i < currentGame.topTips.length; i++) {
     const createTopTipsColumn = document.createElement("div");
     createTopTipsColumn.classList.add("column-top-tips");
@@ -694,6 +693,14 @@ function configureTheTimer() {
   createElemTimer.innerHTML = `${minuteCountdown} : ${secondCountdown}`
 }
 
+function clearTimer() {
+  clearInterval(interval);
+  interval = undefined;
+  minutes = 0;
+  second = 0;
+  createElemTimer.innerHTML = "00 : 00";
+}
+
 btnChangeTheTopic.addEventListener("click", () => {
   if(localStorage.getItem("theme") === "dark"){
     localStorage.removeItem("theme");
@@ -726,4 +733,11 @@ function changeFieldWidth() {
 
 createModalWindowClose.addEventListener("click", () => {
   createModalBlock.style.display = "";
+});
+
+btnResetGame.addEventListener("click", () => {
+  cells.forEach(cell => {
+    cell.style.backgroundColor = "";
+  });
+  clearTimer();
 });
