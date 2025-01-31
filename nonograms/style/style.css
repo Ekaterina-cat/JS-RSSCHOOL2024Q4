@@ -67,11 +67,14 @@ body {
   margin: 2rem auto;
 }
 .section-block-field-game {
+  height: 100%;
   width: 100%;
+  display: flex;
+  align-items: center;
 }
 .section-block-field-game_content {
-  width: 35rem;
   margin: 0 auto;
+  border: 2px solid black;
 }
 .section-block-timer{
   width: 100%;
@@ -101,16 +104,15 @@ body {
   width: auto;
   display: flex;
   align-items: flex-end;
-  padding-left: 9.1rem;
+  justify-content: flex-end;
+  position: relative;
 }
 .column-top-tips {
-  width: 1rem;
-  padding-bottom: 0.1rem;
+  width: 1.02rem;
 }
 .column-top-tips-item {
   text-align: center;
   height: 1rem;
-  width: 1rem;
   margin: 0;
   font-size: 0.7rem;
   font-weight: bold;
@@ -133,7 +135,7 @@ body {
   text-align: end;
   height: 1rem;
   width: 9rem;
-  padding-right: 0.5rem;
+  padding-right: 0.3rem;
 }
 .row-left-tips-item {
   width: 0.8rem;
@@ -148,20 +150,33 @@ body {
   display: inline-block;
   margin: 0;
 }
-.vertical-line_tips{
+.vertical-line_tips_first {
   border-left: 2px solid black;
-  height: 5rem;
-  display: inline-block;
+  display: block;
+  position: absolute;
+  height: 100%;
+  top: 0;
+  left: 36%;
 }
+.top-tips .vertical-line_tips:nth-child(7),
+.top-tips .vertical-line_tips:nth-child(13),
+.top-tips .vertical-line_tips:nth-child(19) {
+  border-left: 2px solid black;
+  display: block;
+  position: absolute;
+  height: 100%;
+  top: 0;
+}
+.top-tips .vertical-line_tips:nth-child(13) {
+  right: 5.04rem;
+}
+.top-tips .vertical-line_tips:nth-child(19) {
+  right: 10.2rem;
+}
+.horizontal-line,
 .horizontal-line_first {
   border-top: 2px solid black;
-  width: 15.4rem;
-  margin-left: 9rem;
-}
-.horizontal-line {
-  border-top: 2px solid black;
-  width: 20.9rem;
-  margin-left: 3.5rem;
+  width: 100%;
 }
 .cross-in-cell {
   position: relative;

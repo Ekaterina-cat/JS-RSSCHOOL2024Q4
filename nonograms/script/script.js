@@ -94,6 +94,7 @@ let second = 0;
 let minutes = 0;
 let minuteCountdown;
 let secondCountdown;
+let fieldSize;
 
 const arrOfEasyLevelGameNames = ["bomb", "clock", "camel", "dino", "ventilator"];
 const arrOfMediumLevelGameNames = ["cup", "cherry", "kettle", "cat", "snowman"];
@@ -428,6 +429,7 @@ let allTasks = {
     playingHield: [
       [0, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0],
       [0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0],
+      [1, 1, 0, 0, 1, 1, 1, 1, 1, 1, 0, 0, 0, 1, 1],
       [1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1],
       [0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0],
       [0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0],
@@ -454,19 +456,20 @@ function createGameBoardElements() {
     createRowsPlayingField.classList.add("rows-playing-field")
     createSectionPlayingField.append(createRowsPlayingField);
     for (let j = 0; j < currentGame.playingHield[i].length; j++) {
+      fieldSize = currentGame.playingHield[i].length;
       createCellPlayingField = document.createElement("button");
       createCellPlayingField.classList.add("cell-playing-field")
       createRowsPlayingField.append(createCellPlayingField);
       createCellPlayingField.innerHTML = currentGame.playingHield[i][j];
       if (j === 0) {
-        let verticalLineFirst = document.createElement("div");
-        verticalLineFirst.classList.add("vertical-line");
-        createRowsPlayingField.prepend(verticalLineFirst);
+        let verticalLineFirstField = document.createElement("div");
+        verticalLineFirstField.classList.add("vertical-line");
+        createRowsPlayingField.prepend(verticalLineFirstField);
       }
       if ((j + 1) % 5 === 0) {
-        let verticalLine = document.createElement("div");
-        verticalLine.classList.add("vertical-line");
-        createRowsPlayingField.append(verticalLine);
+        let verticalLineField = document.createElement("div");
+        verticalLineField.classList.add("vertical-line");
+        createRowsPlayingField.append(verticalLineField);
       }
     }
     if (i === 0) {
@@ -480,12 +483,15 @@ function createGameBoardElements() {
       createSectionPlayingField.append(horizontalLine);
     }
   }
+  changeFieldWidth()
 }
 
 function createElementsTopTips() {
   const createBlockTopTips= document.createElement("div");
   createBlockTopTips.classList.add("top-tips");
   createSectionPlayingField.prepend(createBlockTopTips);
+  console.log(createBlockTopTips.children);
+  
   for (let i = 0; i < currentGame.topTips.length; i++) {
     const createTopTipsColumn = document.createElement("div");
     createTopTipsColumn.classList.add("column-top-tips");
@@ -496,10 +502,15 @@ function createElementsTopTips() {
       createTopTipsColumn.append(elemTopTips);
       elemTopTips.innerHTML = currentGame.topTips[i][j];
     }
+    if (i === 0) {
+      createVerticalLineFirstTips = document.createElement("div");
+      createVerticalLineFirstTips.classList.add("vertical-line_tips_first")
+      createBlockTopTips.prepend(createVerticalLineFirstTips);
+    }
     if ((i + 1) % 5 === 0) {
-      let verticalLine = document.createElement("div");
-      verticalLine.classList.add("vertical-line_tips")
-      createBlockTopTips.append(verticalLine);
+      createVerticalLineTips = document.createElement("div");
+      createVerticalLineTips.classList.add("vertical-line_tips")
+      createBlockTopTips.append(createVerticalLineTips);
     }
   }
 }
@@ -677,3 +688,15 @@ function changePageTheme() {
   }
 }
 changePageTheme();
+
+function changeFieldWidth() {
+  if (fieldSize === 15) {
+    createSectionPlayingField.style.width = "24.1rem";
+  }
+  if (fieldSize === 10) {
+    createSectionPlayingField.style.width = "16rem";
+  }
+  if (fieldSize === 5) {
+    createSectionPlayingField.style.width = "8rem";
+  }
+}
