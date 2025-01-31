@@ -77,6 +77,28 @@ createNameDiffcultLevel.classList.add("section-block-level_name");
 createBlockDiffcultLevel.prepend(createNameDiffcultLevel);
 createNameDiffcultLevel.innerHTML = "DIFFCULT";
 
+const createModalBlock = document.createElement("section");
+createModalBlock.classList.add("section-modal");
+createSectionGame.after(createModalBlock);
+
+const createModalWindow = document.createElement("div");
+createModalWindow.classList.add("section-modal-window");
+createModalBlock.prepend(createModalWindow);
+
+const createModalContext = document.createElement("h3");
+createModalContext.classList.add("section-modal-window_context");
+createModalWindow.prepend(createModalContext);
+createModalContext.innerHTML = "Congratulations! Crossword solved correctly!";
+
+const createModalWindowLine = document.createElement("div");
+createModalWindowLine.classList.add("section-modal-window_line");
+createModalContext.after(createModalWindowLine);
+
+const createModalWindowClose = document.createElement("div");
+createModalWindowClose.classList.add("section-modal-window_close");
+createModalWindowLine.after(createModalWindowClose);
+createModalWindowClose.innerHTML = "OK";
+
 let arrNameControlBtn = ["solution", "random game", "reset game", "continue last game", "change tne topic"];
 let listControlBtn;
 let btnShowSolution;
@@ -617,6 +639,7 @@ function checkTheCellsForCorrectFilling() {
   if (allCorrect) {
     console.log("правильно");
     clearInterval(interval);
+    createModalBlock.style.display = "block";
   }
 }
 
@@ -700,3 +723,7 @@ function changeFieldWidth() {
     createSectionPlayingField.style.width = "8rem";
   }
 }
+
+createModalWindowClose.addEventListener("click", () => {
+  createModalBlock.style.display = "";
+});
