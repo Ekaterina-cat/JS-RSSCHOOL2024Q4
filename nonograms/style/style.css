@@ -100,6 +100,12 @@ body {
   background-color: #292828;
   color: #FFE4C4;
 }
+.section-block-btn-sound {
+  width: 3rem;
+  height: 3rem;
+  background-position: center;
+  background-size: contain;
+}
 .top-tips {
   width: auto;
   display: flex;

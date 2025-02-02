@@ -1,4 +1,8 @@
 const docHtml = document.querySelector("html");
+const cellFillingSound = new Audio("./media/cell-filling-sound.mp3");
+const soundFillingCross = new Audio("./media/cell-filling-cross.mp3");
+const soundOfClickingOnSolution = new Audio("./media/sound-clicking-solution.mp3");
+const soundOfVictory = new Audio("./media/sound-victory.mp3")
 
 const createBlockHeader = document.createElement("header");
 createBlockHeader.classList.add("header");
@@ -32,6 +36,9 @@ createBlockLevel.after(createBlockFieldAndTimer);
 const createBlockControlBtn = document.createElement("div");
 createBlockControlBtn.classList.add("section-block-control-btn");
 createBlockFieldAndTimer.after(createBlockControlBtn);
+
+const createBlockOffAndOnSound = document.createElement("div");
+createBlockOffAndOnSound.classList.add("section-block-btn-sound");
 
 const createBlockGameField = document.createElement("div");
 createBlockGameField.classList.add("section-block-field-game");
@@ -88,7 +95,6 @@ createModalBlock.prepend(createModalWindow);
 const createModalContext = document.createElement("h3");
 createModalContext.classList.add("section-modal-window_context");
 createModalWindow.prepend(createModalContext);
-createModalContext.innerHTML = "Congratulations! Crossword solved correctly!";
 
 const createModalWindowLine = document.createElement("div");
 createModalWindowLine.classList.add("section-modal-window_line");
@@ -117,6 +123,7 @@ let minutes = 0;
 let minuteCountdown;
 let secondCountdown;
 let fieldSize;
+let isSoundActive = false;
 
 const arrOfEasyLevelGameNames = ["bomb", "clock", "camel", "dino", "ventilator"];
 const arrOfMediumLevelGameNames = ["cup", "cherry", "kettle", "cat", "snowman"];
@@ -150,6 +157,8 @@ function createElemControlButton() {
   return listControlBtn;
 }
 createBlockControlBtn.append(...createElemControlButton());
+createBlockControlBtn.append(createBlockOffAndOnSound);
+createBlockOffAndOnSound.style.backgroundImage = "url('./img/sound-is-on.png')"
 
 const easyLevelGameSelectionForm = document.createElement("form");
 easyLevelGameSelectionForm.classList.add("section-block-level_form");
@@ -600,6 +609,7 @@ listSelectionGameDiffcult.addEventListener('change', (event) => {
 function processCellClicks() {
   cells.forEach((cell)=> {
     cell.addEventListener("click", () => {
+      cellFillingSound.play();
       if (!interval) {
         interval = setInterval(configureTheTimer, 1000);
       }
@@ -618,6 +628,7 @@ function processCellClicks() {
         cell.style.backgroundColor = "";
       } else {
         cell.classList.add("cross-in-cell");
+        soundFillingCross.play();
       }
     });
   });
@@ -636,13 +647,15 @@ function checkTheCellsForCorrectFilling() {
   });
 
   if (allCorrect) {
-    console.log("правильно");
     clearInterval(interval);
+    soundOfVictory.play();
     createModalBlock.style.display = "block";
+    createModalContext.innerHTML = `Great! You solved the nonogram in ${createElemTimer.textContent} seconds!`;
   }
 }
 
 btnShowSolution.addEventListener("click", () => {
+  soundOfClickingOnSolution.play();
   cells.forEach((cell)=> {
     if (cell.innerHTML === "1") {
       cell.style.backgroundColor = "black";
@@ -740,4 +753,30 @@ btnResetGame.addEventListener("click", () => {
     cell.style.backgroundColor = "";
   });
   clearTimer();
+});
+
+function muteTheSound() {
+  if (!isSoundActive) {
+    soundFillingCross.volume = 0.0;
+    soundOfClickingOnSolution.volume = 0.0;
+    soundOfVictory.volume = 0.0;
+    cellFillingSound.volume = 0.0;
+  } else {
+    soundFillingCross.volume = 1.0;
+    soundOfClickingOnSolution.volume = 1.0;
+    soundOfVictory.volume = 1.0;
+    cellFillingSound.volume = 1.0;
+  }
+}
+
+createBlockOffAndOnSound.addEventListener("click", () => {
+  if (createBlockOffAndOnSound.style.backgroundImage === 'url("./img/sound-is-on.png")') {
+    createBlockOffAndOnSound.style.backgroundImage = 'url("./img/sound-in-off.png")';
+    isSoundActive = false;
+    muteTheSound();
+  } else {
+    createBlockOffAndOnSound.style.backgroundImage = 'url("./img/sound-is-on.png")';
+    isSoundActive = true;
+    muteTheSound();
+  }
 });
