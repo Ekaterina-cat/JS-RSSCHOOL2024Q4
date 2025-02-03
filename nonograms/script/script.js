@@ -128,6 +128,7 @@ let isSoundActive = false;
 let correctlyCompletedGames = {};
 let countCorrectlyCompletedGames = 0;
 let arrKeyCorrectlyCompletedGames = [];
+let fieldsWithGameNames;
 
 const arrOfEasyLevelGameNames = ["bomb", "clock", "camel", "dino", "ventilator"];
 const arrOfMediumLevelGameNames = ["cup", "cherry", "kettle", "cat", "snowman"];
@@ -203,7 +204,8 @@ mediumLevelGameSelectionForm.prepend(listSelectionGameMedium);
 
 const disabledElementDropDownMedium = document.createElement("option");
 listSelectionGameMedium.prepend(disabledElementDropDownMedium);
-disabledElementDropDownMedium.innerHTML = "Choose a game..."
+disabledElementDropDownMedium.innerHTML = "Choose a game...";
+disabledElementDropDownMedium.disabled = true;
 
 let elemsDropDownListMedium;
 function createElemDropDownListMediumLevel() {
@@ -228,7 +230,8 @@ diffcultLevelGameSelectionForm.prepend(listSelectionGameDiffcult);
 
 const disabledElementDropDownDiffcult = document.createElement("option");
 listSelectionGameDiffcult.prepend(disabledElementDropDownDiffcult);
-disabledElementDropDownDiffcult.innerHTML = "Choose a game..."
+disabledElementDropDownDiffcult.innerHTML = "Choose a game...";
+disabledElementDropDownDiffcult.disabled = true;
 
 let elemsDropDownListDiffcult;
 function createElemDropDownListDiffcultLevel() {
@@ -583,8 +586,18 @@ function clearGameBoard() {
   }
 }
 
+function resetOtherDropdowns(selectedDropdown) {
+  const allDropDowns = [listSelectionGameEasy, listSelectionGameMedium, listSelectionGameDiffcult];
+  allDropDowns.forEach(dropdown => {
+    if (dropdown !== selectedDropdown) {
+      dropdown.selectedIndex = 0;
+    }
+  });
+}
+
 listSelectionGameEasy.addEventListener('change', (event) => {
   currentGame = allTasks[event.target.value];
+  resetOtherDropdowns(event.target)
   clearGameBoard();
   createGameBoardElements();
   createElementsTopTips();
@@ -595,6 +608,7 @@ listSelectionGameEasy.addEventListener('change', (event) => {
 
 listSelectionGameMedium.addEventListener('change', (event) => {
   currentGame = allTasks[event.target.value];
+  resetOtherDropdowns(event.target)
   clearGameBoard();
   createGameBoardElements();
   createElementsTopTips();
@@ -605,6 +619,7 @@ listSelectionGameMedium.addEventListener('change', (event) => {
 
 listSelectionGameDiffcult.addEventListener('change', (event) => {
   currentGame = allTasks[event.target.value];
+  resetOtherDropdowns(event.target)
   clearGameBoard();
   createGameBoardElements();
   createElementsTopTips();
