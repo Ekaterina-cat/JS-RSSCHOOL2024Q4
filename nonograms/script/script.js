@@ -124,6 +124,9 @@ let minuteCountdown;
 let secondCountdown;
 let fieldSize;
 let isSoundActive = false;
+let correctlyCompletedGames = {};
+let countCorrectlyCompletedGames = 0;
+let arrKeyCorrectlyCompletedGames = [];
 
 const arrOfEasyLevelGameNames = ["bomb", "clock", "camel", "dino", "ventilator"];
 const arrOfMediumLevelGameNames = ["cup", "cherry", "kettle", "cat", "snowman"];
@@ -651,6 +654,8 @@ function checkTheCellsForCorrectFilling() {
     soundOfVictory.play();
     createModalBlock.style.display = "block";
     createModalContext.innerHTML = `Great! You solved the nonogram in ${createElemTimer.textContent} seconds!`;
+    countCorrectlyCompletedGames++;
+    saveProperlyCompletedGame();
   }
 }
 
@@ -780,3 +785,24 @@ createBlockOffAndOnSound.addEventListener("click", () => {
     muteTheSound();
   }
 });
+
+window.addEventListener("load", function() {
+  const latestGamesFromLocalStorage = localStorage.getItem("Correctly Completed Games");
+  if (latestGamesFromLocalStorage) {
+    correctlyCompletedGames = JSON.parse(latestGamesFromLocalStorage);
+    arrKeyCorrectlyCompletedGames = Object.keys(correctlyCompletedGames);
+    countCorrectlyCompletedGames = arrKeyCorrectlyCompletedGames.length;
+  }
+  countCorrectlyCompletedGames++;
+});
+
+function saveProperlyCompletedGame() {
+  let value = String(countCorrectlyCompletedGames);
+  correctlyCompletedGames[value] = createElemTimer.textContent;
+  arrKeyCorrectlyCompletedGames.push(value);
+  if (arrKeyCorrectlyCompletedGames.length > 5) {
+    let keyToRemove = arrKeyCorrectlyCompletedGames.shift();
+    delete correctlyCompletedGames[keyToRemove];
+  }
+  localStorage.setItem("Correctly Completed Games", JSON.stringify(correctlyCompletedGames));
+}
