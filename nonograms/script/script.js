@@ -105,10 +105,11 @@ createModalWindowClose.classList.add("section-modal-window_close");
 createModalWindowLine.after(createModalWindowClose);
 createModalWindowClose.innerHTML = "OK";
 
-let arrNameControlBtn = ["solution", "random game", "reset game", "continue last game", "change tne topic"];
+let arrNameControlBtn = ["solution", "random game", "reset game", "save game", "continue last game", "change tne topic"];
 let listControlBtn;
 let btnShowSolution;
 let btnRandomGame;
+let btnSaveGame;
 let btnResetGame;
 let btnContinueLastGame;
 let btnChangeTheTopic;
@@ -144,6 +145,9 @@ function createElemControlButton() {
     }
     if (btnControl.textContent.toLowerCase() === "random game") {
       btnRandomGame = btnControl;
+    }
+    if (btnControl.textContent.toLowerCase() === "save game") {
+      btnSaveGame = btnControl;
     }
     if (btnControl.textContent.toLowerCase() === "reset game") {
       btnResetGame = btnControl;
@@ -806,3 +810,49 @@ function saveProperlyCompletedGame() {
   }
   localStorage.setItem("Correctly Completed Games", JSON.stringify(correctlyCompletedGames));
 }
+
+function saveGameState() {
+  cells.forEach((cell, index) => {
+    const bgColorCell = cell.style.backgroundColor;
+    const hasCellCross = cell.classList.contains("cross-in-cell");
+    localStorage.setItem(`cell_${index}_color`, bgColorCell);
+    localStorage.setItem(`cell_${index}_cross`, hasCellCross);
+  });
+  localStorage.setItem("last_save_name_game", JSON.stringify(currentGame));
+  clearInterval(interval)
+  localStorage.setItem("last_save_game_time_minutes", minutes);
+  localStorage.setItem("last_save_game_time_second", second);
+}
+
+function loadGameState() {
+  cells.forEach((cell, index) => {
+    const savedBgColorCell = localStorage.getItem(`cell_${index}_color`);
+    const savedHasCellCross = localStorage.getItem(`cell_${index}_cross`) === "true";
+    if (savedBgColorCell) {
+      cell.style.backgroundColor = savedBgColorCell;
+    }
+    if (savedHasCellCross) {
+      cell.classList.add("cross-in-cell");
+    } else {
+      cell.classList.remove("cross-in-cell");
+    }
+  });
+  minutes = localStorage.getItem("last_save_game_time_minutes");
+  second = localStorage.getItem("last_save_game_time_second");
+  configureTheTimer();
+}
+
+btnSaveGame.addEventListener("click", () => {
+  saveGameState();
+});
+
+btnContinueLastGame.addEventListener("click", () => {
+  currentGame = JSON.parse(localStorage.getItem("last_save_name_game"));
+  clearGameBoard();
+  createGameBoardElements();
+  createElementsTopTips();
+  createElementsLeftTips();
+  cells = document.querySelectorAll(".cell-playing-field");
+  processCellClicks();
+  loadGameState();
+});
