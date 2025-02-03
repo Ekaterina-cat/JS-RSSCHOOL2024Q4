@@ -128,7 +128,6 @@ let isSoundActive = false;
 let correctlyCompletedGames = {};
 let countCorrectlyCompletedGames = 0;
 let arrKeyCorrectlyCompletedGames = [];
-let fieldsWithGameNames;
 
 const arrOfEasyLevelGameNames = ["bomb", "clock", "camel", "dino", "ventilator"];
 const arrOfMediumLevelGameNames = ["cup", "cherry", "kettle", "cat", "snowman"];
@@ -160,13 +159,11 @@ function createElemControlButton() {
       btnChangeTheTopic = btnControl;
     }
   }
-  console.log();
-  
   return listControlBtn;
 }
 createBlockControlBtn.append(...createElemControlButton());
 createBlockControlBtn.append(createBlockOffAndOnSound);
-createBlockOffAndOnSound.style.backgroundImage = "url('./img/sound-is-on.png')"
+createBlockOffAndOnSound.style.backgroundImage = "url('./img/sound-is-on.png')";
 
 const easyLevelGameSelectionForm = document.createElement("form");
 easyLevelGameSelectionForm.classList.add("section-block-level_form");
@@ -178,7 +175,7 @@ easyLevelGameSelectionForm.prepend(listSelectionGameEasy);
 
 const disabledElementDropDownEasy = document.createElement("option");
 listSelectionGameEasy.prepend(disabledElementDropDownEasy);
-disabledElementDropDownEasy.innerHTML = "Choose a game..."
+disabledElementDropDownEasy.innerHTML = "Choose a game...";
 disabledElementDropDownEasy.disabled = true;
 
 let elemsDropDownListEasy;
@@ -495,12 +492,12 @@ function createGameBoardElements() {
   clearTimer();
   for (let i = 0; i < currentGame.playingHield.length; i++) {
     createRowsPlayingField = document.createElement("div");
-    createRowsPlayingField.classList.add("rows-playing-field")
+    createRowsPlayingField.classList.add("rows-playing-field");
     createSectionPlayingField.append(createRowsPlayingField);
     for (let j = 0; j < currentGame.playingHield[i].length; j++) {
       fieldSize = currentGame.playingHield[i].length;
       createCellPlayingField = document.createElement("button");
-      createCellPlayingField.classList.add("cell-playing-field")
+      createCellPlayingField.classList.add("cell-playing-field");
       createRowsPlayingField.append(createCellPlayingField);
       createCellPlayingField.innerHTML = currentGame.playingHield[i][j];
       if (j === 0) {
@@ -525,7 +522,7 @@ function createGameBoardElements() {
       createSectionPlayingField.append(horizontalLine);
     }
   }
-  changeFieldWidth()
+  changeFieldWidth();
 }
 
 function createElementsTopTips() {
@@ -544,12 +541,12 @@ function createElementsTopTips() {
     }
     if (i === 0) {
       createVerticalLineFirstTips = document.createElement("div");
-      createVerticalLineFirstTips.classList.add("vertical-line_tips_first")
+      createVerticalLineFirstTips.classList.add("vertical-line_tips_first");
       createBlockTopTips.prepend(createVerticalLineFirstTips);
     }
     if ((i + 1) % 5 === 0) {
       createVerticalLineTips = document.createElement("div");
-      createVerticalLineTips.classList.add("vertical-line_tips")
+      createVerticalLineTips.classList.add("vertical-line_tips");
       createBlockTopTips.append(createVerticalLineTips);
     }
   }
@@ -571,6 +568,7 @@ function createElementsLeftTips() {
 
 function createDefaultGameBoard() {
   currentGame = allTasks.bomb;
+  listSelectionGameEasy.selectedIndex = 1;
   clearGameBoard();
   createGameBoardElements();
   createElementsTopTips();
@@ -591,13 +589,13 @@ function resetOtherDropdowns(selectedDropdown) {
   allDropDowns.forEach(dropdown => {
     if (dropdown !== selectedDropdown) {
       dropdown.selectedIndex = 0;
-    }
+    } 
   });
 }
 
 listSelectionGameEasy.addEventListener('change', (event) => {
   currentGame = allTasks[event.target.value];
-  resetOtherDropdowns(event.target)
+  resetOtherDropdowns(event.target);
   clearGameBoard();
   createGameBoardElements();
   createElementsTopTips();
@@ -608,7 +606,7 @@ listSelectionGameEasy.addEventListener('change', (event) => {
 
 listSelectionGameMedium.addEventListener('change', (event) => {
   currentGame = allTasks[event.target.value];
-  resetOtherDropdowns(event.target)
+  resetOtherDropdowns(event.target);
   clearGameBoard();
   createGameBoardElements();
   createElementsTopTips();
@@ -619,7 +617,7 @@ listSelectionGameMedium.addEventListener('change', (event) => {
 
 listSelectionGameDiffcult.addEventListener('change', (event) => {
   currentGame = allTasks[event.target.value];
-  resetOtherDropdowns(event.target)
+  resetOtherDropdowns(event.target);
   clearGameBoard();
   createGameBoardElements();
   createElementsTopTips();
@@ -648,7 +646,6 @@ function processCellClicks() {
       event.preventDefault();
       if (cell.style.backgroundColor === "black") {
         cell.style.backgroundColor = "";
-      } else {
         cell.classList.add("cross-in-cell");
         soundFillingCross.play();
       }
@@ -687,6 +684,7 @@ btnShowSolution.addEventListener("click", () => {
     if (cell.innerHTML === "0") {
       cell.style.backgroundColor = "";
     }
+    cell.classList.remove("cross-in-cell");
   });
   clearInterval(interval);
 });
@@ -775,6 +773,7 @@ createModalWindowClose.addEventListener("click", () => {
 btnResetGame.addEventListener("click", () => {
   cells.forEach(cell => {
     cell.style.backgroundColor = "";
+    cell.classList.remove("cross-in-cell");
   });
   clearTimer();
 });
@@ -806,7 +805,7 @@ createBlockOffAndOnSound.addEventListener("click", () => {
 });
 
 window.addEventListener("load", function() {
-  const latestGamesFromLocalStorage = localStorage.getItem("Correctly Completed Games");
+  const latestGamesFromLocalStorage = localStorage.getItem("Correctly_Completed_Games");
   if (latestGamesFromLocalStorage) {
     correctlyCompletedGames = JSON.parse(latestGamesFromLocalStorage);
     arrKeyCorrectlyCompletedGames = Object.keys(correctlyCompletedGames);
@@ -823,7 +822,7 @@ function saveProperlyCompletedGame() {
     let keyToRemove = arrKeyCorrectlyCompletedGames.shift();
     delete correctlyCompletedGames[keyToRemove];
   }
-  localStorage.setItem("Correctly Completed Games", JSON.stringify(correctlyCompletedGames));
+  localStorage.setItem("Correctly_Completed_Games", JSON.stringify(correctlyCompletedGames));
 }
 
 function saveGameState() {
