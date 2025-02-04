@@ -3,6 +3,7 @@ const cellFillingSound = new Audio("./media/cell-filling-sound.mp3");
 const soundFillingCross = new Audio("./media/cell-filling-cross.mp3");
 const soundOfClickingOnSolution = new Audio("./media/sound-clicking-solution.mp3");
 const soundOfVictory = new Audio("./media/sound-victory.mp3")
+const soundClearDarkCell = new Audio("./media/sound-clear-dark-cell.mp3");
 
 const createBlockHeader = document.createElement("header");
 createBlockHeader.classList.add("header");
@@ -20,6 +21,7 @@ createBlockHeader.after(createBlockMain);
 const createBlockFooter = document.createElement("footer");
 createBlockFooter.classList.add("footer");
 createBlockMain.after(createBlockFooter);
+createBlockFooter.innerHTML = "2025 Katiaryna Dounar"
 
 const createSectionGame = document.createElement("section");
 createSectionGame.classList.add("section");
@@ -39,6 +41,46 @@ createBlockFieldAndTimer.after(createBlockControlBtn);
 
 const createBlockOffAndOnSound = document.createElement("div");
 createBlockOffAndOnSound.classList.add("section-block-btn-sound");
+
+const createBlockTableRecord = document.createElement("div");
+createBlockTableRecord.classList.add("section-block-record");
+createBlockControlBtn.after(createBlockTableRecord);
+
+const createTitleTableRecord = document.createElement("h2");
+createTitleTableRecord.classList.add("section-block-record-title");
+createBlockTableRecord.prepend(createTitleTableRecord);
+createTitleTableRecord.innerHTML = "Winning Results";
+
+const createBodyTableRecord = document.createElement("div");
+createBodyTableRecord.classList.add("section-block-record-body");
+createTitleTableRecord.after(createBodyTableRecord);
+
+const createBodyTableRecordName = document.createElement("div");
+createBodyTableRecordName.classList.add("section-block-record-body_title");
+createBodyTableRecord.prepend(createBodyTableRecordName);
+
+const createTitleFirstColumnTableRecord = document.createElement("h3");
+createTitleFirstColumnTableRecord.classList.add("title-column-record");
+createBodyTableRecordName.prepend(createTitleFirstColumnTableRecord);
+createTitleFirstColumnTableRecord.innerHTML = "Name Game";
+
+const createBodyTableRecordLevel = document.createElement("div");
+createBodyTableRecordLevel.classList.add("section-block-record-body_level");
+createBodyTableRecordName.after(createBodyTableRecordLevel);
+
+const createTitleSecondColumnTableRecord = document.createElement("h3");
+createTitleSecondColumnTableRecord.classList.add("title-column-record");
+createBodyTableRecordLevel.prepend(createTitleSecondColumnTableRecord);
+createTitleSecondColumnTableRecord.innerHTML = "Level Game";
+
+const createBodyTableRecordTime = document.createElement("div");
+createBodyTableRecordTime.classList.add("section-block-record-body_time");
+createBodyTableRecordLevel.after(createBodyTableRecordTime);
+
+const createTitleThirdColumnTableRecord = document.createElement("h3");
+createTitleThirdColumnTableRecord.classList.add("title-column-record");
+createBodyTableRecordTime.prepend(createTitleThirdColumnTableRecord);
+createTitleThirdColumnTableRecord.innerHTML = "Time Game";
 
 const createBlockGameField = document.createElement("div");
 createBlockGameField.classList.add("section-block-field-game");
@@ -128,6 +170,10 @@ let isSoundActive = false;
 let correctlyCompletedGames = {};
 let countCorrectlyCompletedGames = 0;
 let arrKeyCorrectlyCompletedGames = [];
+let arrForTableRecord = []
+let selectedGameName;
+let selectedLevel;
+let listElemCorrectlyCompletedGames;
 
 const arrOfEasyLevelGameNames = ["bomb", "clock", "camel", "dino", "ventilator"];
 const arrOfMediumLevelGameNames = ["cup", "cherry", "kettle", "cat", "snowman"];
@@ -567,6 +613,8 @@ function createElementsLeftTips() {
 }
 
 function createDefaultGameBoard() {
+  selectedLevel = "Easy";
+  selectedGameName = "bomb";
   currentGame = allTasks.bomb;
   listSelectionGameEasy.selectedIndex = 1;
   clearGameBoard();
@@ -594,7 +642,9 @@ function resetOtherDropdowns(selectedDropdown) {
 }
 
 listSelectionGameEasy.addEventListener('change', (event) => {
-  currentGame = allTasks[event.target.value];
+  selectedLevel = "Easy";
+  selectedGameName = event.target.value
+  currentGame = allTasks[selectedGameName];
   resetOtherDropdowns(event.target);
   clearGameBoard();
   createGameBoardElements();
@@ -605,7 +655,9 @@ listSelectionGameEasy.addEventListener('change', (event) => {
 });
 
 listSelectionGameMedium.addEventListener('change', (event) => {
-  currentGame = allTasks[event.target.value];
+  selectedLevel = "Medium";
+  selectedGameName = event.target.value
+  currentGame = allTasks[selectedGameName];
   resetOtherDropdowns(event.target);
   clearGameBoard();
   createGameBoardElements();
@@ -616,7 +668,9 @@ listSelectionGameMedium.addEventListener('change', (event) => {
 });
 
 listSelectionGameDiffcult.addEventListener('change', (event) => {
-  currentGame = allTasks[event.target.value];
+  selectedLevel = "Diffcult";
+  selectedGameName = event.target.value
+  currentGame = allTasks[selectedGameName];
   resetOtherDropdowns(event.target);
   clearGameBoard();
   createGameBoardElements();
@@ -636,6 +690,7 @@ function processCellClicks() {
       if (!cell.classList.contains("cross-in-cell")) {
         if (cell.style.backgroundColor === "black") {
           cell.style.backgroundColor = "";
+          soundClearDarkCell.play();
         } else {
           cell.style.backgroundColor = "black";
         }
@@ -644,11 +699,9 @@ function processCellClicks() {
     });
     cell.addEventListener("contextmenu", (event) => {
       event.preventDefault();
-      if (cell.style.backgroundColor === "black") {
-        cell.style.backgroundColor = "";
-        cell.classList.add("cross-in-cell");
-        soundFillingCross.play();
-      }
+      cell.style.backgroundColor = "";
+      cell.classList.add("cross-in-cell");
+      soundFillingCross.play();
     });
   });
 }
@@ -672,6 +725,7 @@ function checkTheCellsForCorrectFilling() {
     createModalContext.innerHTML = `Great! You solved the nonogram in ${createElemTimer.textContent} seconds!`;
     countCorrectlyCompletedGames++;
     saveProperlyCompletedGame();
+    fillOutTheTableOfRecordsName();
   }
 }
 
@@ -714,9 +768,9 @@ function configureTheTimer() {
   if (second > 9) {
     secondCountdown = second;
   }
-  minuteCountdown = `0${minutes}`;
-  if (second === 59) {
+  if (second === 60) {
     second = 0;
+    secondCountdown = `0${second}`;
     minutes++
     if (minutes < 10) {
       minuteCountdown = `0${minutes}`
@@ -725,6 +779,7 @@ function configureTheTimer() {
       minuteCountdown = minutes;
     }
   }
+  minuteCountdown = `0${minutes}`;
   createElemTimer.innerHTML = `${minuteCountdown} : ${secondCountdown}`
 }
 
@@ -784,11 +839,13 @@ function muteTheSound() {
     soundOfClickingOnSolution.volume = 0.0;
     soundOfVictory.volume = 0.0;
     cellFillingSound.volume = 0.0;
+    soundClearDarkCell.volume = 0.0;
   } else {
     soundFillingCross.volume = 1.0;
     soundOfClickingOnSolution.volume = 1.0;
     soundOfVictory.volume = 1.0;
     cellFillingSound.volume = 1.0;
+    soundClearDarkCell.volume = 1.0;
   }
 }
 
@@ -808,21 +865,21 @@ window.addEventListener("load", function() {
   const latestGamesFromLocalStorage = localStorage.getItem("Correctly_Completed_Games");
   if (latestGamesFromLocalStorage) {
     correctlyCompletedGames = JSON.parse(latestGamesFromLocalStorage);
-    arrKeyCorrectlyCompletedGames = Object.keys(correctlyCompletedGames);
+    arrKeyCorrectlyCompletedGames = Object.values(correctlyCompletedGames);;
     countCorrectlyCompletedGames = arrKeyCorrectlyCompletedGames.length;
   }
   countCorrectlyCompletedGames++;
 });
 
 function saveProperlyCompletedGame() {
-  let value = String(countCorrectlyCompletedGames);
-  correctlyCompletedGames[value] = createElemTimer.textContent;
-  arrKeyCorrectlyCompletedGames.push(value);
+  correctlyCompletedGames[countCorrectlyCompletedGames] = arrForTableRecord;
+  arrForTableRecord = [selectedGameName, selectedLevel, createElemTimer.textContent];  
+  arrKeyCorrectlyCompletedGames.push(arrForTableRecord);
   if (arrKeyCorrectlyCompletedGames.length > 5) {
     let keyToRemove = arrKeyCorrectlyCompletedGames.shift();
     delete correctlyCompletedGames[keyToRemove];
   }
-  localStorage.setItem("Correctly_Completed_Games", JSON.stringify(correctlyCompletedGames));
+  localStorage.setItem("Correctly_Completed_Games", JSON.stringify(arrKeyCorrectlyCompletedGames));
 }
 
 function saveGameState() {
@@ -870,3 +927,47 @@ btnContinueLastGame.addEventListener("click", () => {
   processCellClicks();
   loadGameState();
 });
+
+function createElemToFillTheTableRecords(strToFill, num) {
+  listElemCorrectlyCompletedGames = [];
+  for (let i = 0; i < strToFill.length; i++) {
+    str = document.createElement("h4");
+    str.append(strToFill[i][num]);
+    str.classList.add("title-correctly-completed-games");
+    listElemCorrectlyCompletedGames.push(str);
+  }
+  return listElemCorrectlyCompletedGames;
+}
+
+function fillOutTheTableOfRecordsName() {
+  clearTableRecord();
+  let dataOnCorrectlyCompletedGames = JSON.parse(localStorage.getItem("Correctly_Completed_Games"));
+  if (dataOnCorrectlyCompletedGames) {
+    dataOnCorrectlyCompletedGames.sort((a, b) => {
+      const timeA = sortTheTableOfRecordsByTime(a[2]);
+      const timeB = sortTheTableOfRecordsByTime(b[2]);
+      return timeA - timeB;
+    });
+    createBodyTableRecordName.append(...createElemToFillTheTableRecords(dataOnCorrectlyCompletedGames, 0));
+    createBodyTableRecordLevel.append(...createElemToFillTheTableRecords(dataOnCorrectlyCompletedGames, 1))
+    createBodyTableRecordTime.append(...createElemToFillTheTableRecords(dataOnCorrectlyCompletedGames, 2));
+  }
+}
+fillOutTheTableOfRecordsName();
+
+function clearTableRecord() {
+  while (createBodyTableRecordName.children.length > 1) {
+    createBodyTableRecordName.removeChild(createBodyTableRecordName.lastElementChild);
+  }
+  while (createBodyTableRecordLevel.children.length > 1) {
+    createBodyTableRecordLevel.removeChild(createBodyTableRecordLevel.lastElementChild);
+  }
+  while (createBodyTableRecordTime.children.length > 1) {
+    createBodyTableRecordTime.removeChild(createBodyTableRecordTime.lastElementChild);
+  }
+}
+
+function sortTheTableOfRecordsByTime(time) {
+  const [min, sec] = time.split(':').map(Number);
+  return min * 60 + sec;
+}
