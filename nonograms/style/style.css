@@ -107,6 +107,9 @@ body {
   background-position: center;
   background-size: contain;
 }
+.dark .section-block-btn-sound {
+  filter: invert(1);
+}
 .top-tips {
   width: auto;
   display: flex;
@@ -246,7 +249,7 @@ body {
   color: cornflowerblue;
 }
 .section-block-record {
-  width: auto;
+  width: 70%;
   height: auto;
   margin: 0 auto;
 }
@@ -256,6 +259,10 @@ body {
   border: 2px solid #292828;
   margin-bottom: 0;
 }
+.dark .section-block-record-title {
+  border: 2px solid #FFE4C4;
+  color: #FFE4C4;
+}
 .section-block-record-body {
   display: flex;
   justify-content: space-around;
@@ -263,16 +270,32 @@ body {
   border-right: 2px solid #292828;
   border-bottom: 2px solid #292828;
 }
+.dark .section-block-record-body {
+  border-left: 2px solid #FFE4C4;
+  border-right: 2px solid #FFE4C4;
+  border-bottom: 2px solid #FFE4C4;
+}
 .title-column-record {
   width: auto;
   text-align: center;
   text-decoration-line: underline;
+}
+.title-correctly-completed-games {
+  font-size: 1.5rem;
+}
+.dark .title-column-record,
+.dark .title-correctly-completed-games {
+  color: #FFE4C4;
 }
 .footer {
   width: 100%;
   height: 5rem;
   text-align: center;
   padding-top: 2rem;
+  font-weight: bold;
+}
+.dark .footer {
+  color: #FFE4C4;
 }
 
 @media screen and (max-width: 600px) {
