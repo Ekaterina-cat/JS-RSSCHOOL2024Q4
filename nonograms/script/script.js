@@ -738,6 +738,12 @@ function checkTheCellsForCorrectFilling() {
 }
 
 btnShowSolution.addEventListener("click", () => {
+  listSelectionGameEasy.disabled = true;
+  listSelectionGameEasy.classList.add("disabled");
+  listSelectionGameMedium.disabled = true;
+  listSelectionGameMedium.classList.add("disabled");
+  listSelectionGameDiffcult.disabled = true;
+  listSelectionGameDiffcult.classList.add("disabled");
   btnChangeTheTopic.disabled = true;
   btnChangeTheTopic.classList.add("disabled");
   btnContinueLastGame.disabled = true;
@@ -756,6 +762,7 @@ btnShowSolution.addEventListener("click", () => {
     }
     cell.classList.remove("cross-in-cell");
     cell.disabled = true;
+    cell.classList.add("disabled");
   });
   clearInterval(interval);
   clearTimer();
@@ -852,6 +859,12 @@ createModalWindowClose.addEventListener("click", () => {
 });
 
 btnResetGame.addEventListener("click", () => {
+  listSelectionGameEasy.disabled = false;
+  listSelectionGameEasy.classList.remove("disabled");
+  listSelectionGameMedium.disabled = false;
+  listSelectionGameMedium.classList.remove("disabled");
+  listSelectionGameDiffcult.disabled = false;
+  listSelectionGameDiffcult.classList.remove("disabled");
   btnChangeTheTopic.disabled = false;
   btnChangeTheTopic.classList.remove("disabled");
   btnContinueLastGame.disabled = false;
@@ -866,6 +879,7 @@ btnResetGame.addEventListener("click", () => {
     cell.style.backgroundColor = "";
     cell.classList.remove("cross-in-cell");
     cell.disabled = false;
+    cell.classList.remove("disabled")
   });
   clearTimer();
 });
