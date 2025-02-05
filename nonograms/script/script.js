@@ -774,11 +774,26 @@ function generateRandomGame() {
   let allGameTitle = [...arrOfEasyLevelGameNames, ...arrOfMediumLevelGameNames, ...arrOfDiffcultLevelGameNames];
   const randomIndex = Math.floor(Math.random() * allGameTitle.length);
   randomGameTitle = allTasks[allGameTitle[randomIndex]];
+  if (randomIndex < 5) {
+    listSelectionGameEasy.selectedIndex = randomIndex + 1;
+    listSelectionGameMedium.selectedIndex = 0;
+    listSelectionGameDiffcult.selectedIndex = 0;
+  }
+  if (randomIndex > 5 && randomIndex < 11) {
+    listSelectionGameMedium.selectedIndex = randomIndex - 4;
+    listSelectionGameEasy.selectedIndex = 0;
+    listSelectionGameDiffcult.selectedIndex = 0;
+  }
+  if (randomIndex > 10 && randomIndex < 16) {
+    listSelectionGameDiffcult.selectedIndex = randomIndex - 9;
+    listSelectionGameEasy.selectedIndex = 0;
+    listSelectionGameMedium.selectedIndex = 0;
+  }
 }
 
 btnRandomGame.addEventListener("click", () => {
   generateRandomGame();
-  currentGame = randomGameTitle;  
+  currentGame = randomGameTitle;
   clearGameBoard();
   createGameBoardElements();
   createElementsTopTips();
@@ -916,7 +931,7 @@ window.addEventListener("load", function() {
   const latestGamesFromLocalStorage = localStorage.getItem("Correctly_Completed_Games");
   if (latestGamesFromLocalStorage) {
     correctlyCompletedGames = JSON.parse(latestGamesFromLocalStorage);
-    arrKeyCorrectlyCompletedGames = Object.values(correctlyCompletedGames);;
+    arrKeyCorrectlyCompletedGames = Object.values(correctlyCompletedGames);
     countCorrectlyCompletedGames = arrKeyCorrectlyCompletedGames.length;
   }
   countCorrectlyCompletedGames++;
@@ -924,7 +939,7 @@ window.addEventListener("load", function() {
 
 function saveProperlyCompletedGame() {
   correctlyCompletedGames[countCorrectlyCompletedGames] = arrForTableRecord;
-  arrForTableRecord = [selectedGameName, selectedLevel, createElemTimer.textContent];  
+  arrForTableRecord = [selectedGameName, selectedLevel, createElemTimer.textContent];
   arrKeyCorrectlyCompletedGames.push(arrForTableRecord);
   if (arrKeyCorrectlyCompletedGames.length > 5) {
     let keyToRemove = arrKeyCorrectlyCompletedGames.shift();
