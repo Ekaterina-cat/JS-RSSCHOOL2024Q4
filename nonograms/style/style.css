@@ -50,6 +50,10 @@ body {
 .section-block-level_form-list {
   width: 100%;
   background-color: #FFF8DC;
+  cursor: pointer;
+}
+.section-block-level_form-list.disabled {
+  pointer-events: none;
 }
 .section-block-level_form-list-option {
   background-color: #FFF8DC;
@@ -152,6 +156,12 @@ body {
   width: 1rem;
   height: 1rem;
   font-size: 0rem;
+}
+.cell-playing-field:hover {
+  cursor: pointer;
+}
+.cell-playing-field.disabled {
+  pointer-events: none;
 }
 .rows-playing-field{
   display: flex;
