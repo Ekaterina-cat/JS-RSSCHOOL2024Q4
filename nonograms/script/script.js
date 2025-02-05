@@ -147,7 +147,7 @@ createModalWindowClose.classList.add("section-modal-window_close");
 createModalWindowLine.after(createModalWindowClose);
 createModalWindowClose.innerHTML = "OK";
 
-let arrNameControlBtn = ["solution", "random game", "reset game", "save game", "continue last game", "change tne topic"];
+let arrNameControlBtn = ["solution", "random game", "reset game", "save game", "continue last game", "change tne theme"];
 let listControlBtn;
 let btnShowSolution;
 let btnRandomGame;
@@ -201,7 +201,7 @@ function createElemControlButton() {
     if (btnControl.textContent.toLowerCase() === "continue last game") {
       btnContinueLastGame = btnControl;
     }
-    if (btnControl.textContent.toLowerCase() === "change tne topic") {
+    if (btnControl.textContent.toLowerCase() === "change tne theme") {
       btnChangeTheTopic = btnControl;
     }
   }
@@ -687,21 +687,29 @@ function processCellClicks() {
       if (!interval) {
         interval = setInterval(configureTheTimer, 1000);
       }
-      if (!cell.classList.contains("cross-in-cell")) {
-        if (cell.style.backgroundColor === "black") {
-          cell.style.backgroundColor = "";
-          soundClearDarkCell.play();
-        } else {
-          cell.style.backgroundColor = "black";
+      if (cell.style.backgroundColor === "black") {
+        cell.style.backgroundColor = "";
+        soundClearDarkCell.play();
+      } else {
+        cell.style.backgroundColor = "black";
+        if (cell.classList.contains("cross-in-cell")) {
+          cell.classList.remove("cross-in-cell");
         }
       }
       checkTheCellsForCorrectFilling();
     });
     cell.addEventListener("contextmenu", (event) => {
       event.preventDefault();
-      cell.style.backgroundColor = "";
-      cell.classList.add("cross-in-cell");
       soundFillingCross.play();
+      if (!cell.classList.contains("cross-in-cell")) {
+        if (cell.style.backgroundColor === "black") {
+          cell.style.backgroundColor = "";
+          cell.classList.add("cross-in-cell");
+        }
+          cell.classList.add("cross-in-cell");
+      } else {
+        cell.classList.remove("cross-in-cell");
+      }
     });
   });
 }
@@ -730,6 +738,14 @@ function checkTheCellsForCorrectFilling() {
 }
 
 btnShowSolution.addEventListener("click", () => {
+  btnChangeTheTopic.disabled = true;
+  btnChangeTheTopic.classList.add("disabled");
+  btnContinueLastGame.disabled = true;
+  btnContinueLastGame.classList.add("disabled");
+  btnRandomGame.disabled = true;
+  btnRandomGame.classList.add("disabled")
+  btnSaveGame.disabled = true;
+  btnSaveGame.classList.add("disabled")
   soundOfClickingOnSolution.play();
   cells.forEach((cell)=> {
     if (cell.innerHTML === "1") {
@@ -739,8 +755,12 @@ btnShowSolution.addEventListener("click", () => {
       cell.style.backgroundColor = "";
     }
     cell.classList.remove("cross-in-cell");
+    cell.disabled = true;
   });
   clearInterval(interval);
+  clearTimer();
+  btnShowSolution.disabled = true;
+  btnShowSolution.classList.add("disabled");
 });
 
 function generateRandomGame() {
@@ -823,12 +843,29 @@ function changeFieldWidth() {
 
 createModalWindowClose.addEventListener("click", () => {
   createModalBlock.style.display = "";
-});
-
-btnResetGame.addEventListener("click", () => {
   cells.forEach(cell => {
     cell.style.backgroundColor = "";
     cell.classList.remove("cross-in-cell");
+    cell.disabled = false;
+  });
+  clearTimer();
+});
+
+btnResetGame.addEventListener("click", () => {
+  btnChangeTheTopic.disabled = false;
+  btnChangeTheTopic.classList.remove("disabled");
+  btnContinueLastGame.disabled = false;
+  btnContinueLastGame.classList.remove("disabled");
+  btnRandomGame.disabled = false;
+  btnRandomGame.classList.remove("disabled");
+  btnSaveGame.disabled = false;
+  btnSaveGame.classList.remove("disabled");
+  btnShowSolution.disabled = false;
+  btnShowSolution.classList.remove("disabled");
+  cells.forEach(cell => {
+    cell.style.backgroundColor = "";
+    cell.classList.remove("cross-in-cell");
+    cell.disabled = false;
   });
   clearTimer();
 });

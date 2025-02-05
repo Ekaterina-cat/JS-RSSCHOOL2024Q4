@@ -96,16 +96,34 @@ body {
 .control-btn {
   height: 3rem;
   background-color: #FFF8DC;
+  transition: 1s;
+}
+.control-btn.disabled {
+  pointer-events: none;
+}
+.control-btn:hover {
+  cursor: pointer;
+  color: #FFE4C4;
+  background-color: #292828;
 }
 .dark .control-btn {
   background-color: #292828;
   color: #FFE4C4;
+}
+.dark .control-btn:hover {
+  color: #292828;
+  background-color: #FFE4C4;
 }
 .section-block-btn-sound {
   width: 3rem;
   height: 3rem;
   background-position: center;
   background-size: contain;
+  transition: 0.8s;
+}
+.section-block-btn-sound:hover {
+  cursor: pointer;
+  transform: scale(1.4);
 }
 .dark .section-block-btn-sound {
   filter: invert(1);
