@@ -174,6 +174,7 @@ let arrForTableRecord = []
 let selectedGameName;
 let selectedLevel;
 let listElemCorrectlyCompletedGames;
+let getIndexOfSelectedElem;
 
 const arrOfEasyLevelGameNames = ["bomb", "clock", "camel", "dino", "ventilator"];
 const arrOfMediumLevelGameNames = ["cup", "cherry", "kettle", "cat", "snowman"];
@@ -642,6 +643,7 @@ function resetOtherDropdowns(selectedDropdown) {
 }
 
 listSelectionGameEasy.addEventListener('change', (event) => {
+  getIndexOfSelectedElem = listSelectionGameEasy.selectedIndex;
   selectedLevel = "Easy";
   selectedGameName = event.target.value
   currentGame = allTasks[selectedGameName];
@@ -655,8 +657,9 @@ listSelectionGameEasy.addEventListener('change', (event) => {
 });
 
 listSelectionGameMedium.addEventListener('change', (event) => {
+  getIndexOfSelectedElem = listSelectionGameMedium.selectedIndex + 5;
   selectedLevel = "Medium";
-  selectedGameName = event.target.value
+  selectedGameName = event.target.value;
   currentGame = allTasks[selectedGameName];
   resetOtherDropdowns(event.target);
   clearGameBoard();
@@ -668,6 +671,7 @@ listSelectionGameMedium.addEventListener('change', (event) => {
 });
 
 listSelectionGameDiffcult.addEventListener('change', (event) => {
+  getIndexOfSelectedElem = listSelectionGameDiffcult.selectedIndex + 10;
   selectedLevel = "Diffcult";
   selectedGameName = event.target.value
   currentGame = allTasks[selectedGameName];
@@ -774,21 +778,7 @@ function generateRandomGame() {
   let allGameTitle = [...arrOfEasyLevelGameNames, ...arrOfMediumLevelGameNames, ...arrOfDiffcultLevelGameNames];
   const randomIndex = Math.floor(Math.random() * allGameTitle.length);
   randomGameTitle = allTasks[allGameTitle[randomIndex]];
-  if (randomIndex < 5) {
-    listSelectionGameEasy.selectedIndex = randomIndex + 1;
-    listSelectionGameMedium.selectedIndex = 0;
-    listSelectionGameDiffcult.selectedIndex = 0;
-  }
-  if (randomIndex > 5 && randomIndex < 11) {
-    listSelectionGameMedium.selectedIndex = randomIndex - 4;
-    listSelectionGameEasy.selectedIndex = 0;
-    listSelectionGameDiffcult.selectedIndex = 0;
-  }
-  if (randomIndex > 10 && randomIndex < 16) {
-    listSelectionGameDiffcult.selectedIndex = randomIndex - 9;
-    listSelectionGameEasy.selectedIndex = 0;
-    listSelectionGameMedium.selectedIndex = 0;
-  }
+  changeDisplayOfDataInForms(randomIndex);
 }
 
 btnRandomGame.addEventListener("click", () => {
@@ -959,6 +949,7 @@ function saveGameState() {
   clearInterval(interval)
   localStorage.setItem("last_save_game_time_minutes", minutes);
   localStorage.setItem("last_save_game_time_second", second);
+  localStorage.setItem("last_save_game_selected_in_the_form_field", getIndexOfSelectedElem);
 }
 
 function loadGameState() {
@@ -975,8 +966,10 @@ function loadGameState() {
     }
   });
   minutes = localStorage.getItem("last_save_game_time_minutes");
-  second = localStorage.getItem("last_save_game_time_second");
+  second = localStorage.getItem("last_save_game_time_second") - 1;
   configureTheTimer();
+  localStorage.getItem("last_save_game_selected_in_the_form_field");
+  changeDisplayOfDataInForms(localStorage.getItem("last_save_game_selected_in_the_form_field") - 1);
 }
 
 btnSaveGame.addEventListener("click", () => {
@@ -1036,4 +1029,28 @@ function clearTableRecord() {
 function sortTheTableOfRecordsByTime(time) {
   const [min, sec] = time.split(':').map(Number);
   return min * 60 + sec;
+}
+
+function changeDisplayOfDataInForms(index) {
+  if (index < 5) {
+    selectedLevel = "Easy";
+    listSelectionGameEasy.selectedIndex = index + 1;
+    selectedGameName = listSelectionGameEasy.options[index + 1].innerHTML;
+    listSelectionGameMedium.selectedIndex = 0;
+    listSelectionGameDiffcult.selectedIndex = 0;
+  }
+  if (index > 5 && index < 11) {
+    selectedLevel = "Medium";
+    listSelectionGameMedium.selectedIndex = index - 4;
+    selectedGameName = listSelectionGameMedium.options[index - 4].innerHTML;
+    listSelectionGameEasy.selectedIndex = 0;
+    listSelectionGameDiffcult.selectedIndex = 0;
+  }
+  if (index > 10 && index < 16) {
+    selectedLevel = "Diffcult";
+    listSelectionGameDiffcult.selectedIndex = index - 9;
+    selectedGameName = listSelectionGameDiffcult.options[index - 9].innerHTML;
+    listSelectionGameEasy.selectedIndex = 0;
+    listSelectionGameMedium.selectedIndex = 0;
+  }
 }
