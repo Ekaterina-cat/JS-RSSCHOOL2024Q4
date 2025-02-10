@@ -9,4 +9,4 @@ My goal is to become a qualified specialist in web development to create intuiti
 I am confident that my desire to learn and my diligence, combined with the knowledge gained from the courses, will help me successfully tackle new tasks and make a significant contribution to the team.  
 Best regards, Ekaterina Dovnar.
 
-[Link to video self-introduction Ekaterina Dovnar:](https://youtu.be/AKQWKpk-rBM) 
+Link to video self-introduction Ekaterina Dovnar: [click here](https://youtu.be/AKQWKpk-rBM) 
