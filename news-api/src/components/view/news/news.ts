@@ -14,9 +14,7 @@ class News {
             if (idx % 2) newsClone?.querySelector('.news__item')?.classList.add('alt');
             const photoElem: HTMLElement | null = newsClone.querySelector('.news__meta-photo');
             if (photoElem) {
-                photoElem.style.backgroundImage = `url(${
-                    item.urlToImage || 'img/news_placeholder.jpg'
-                })`;
+                photoElem.style.backgroundImage = `url(${item.urlToImage || 'img/news_placeholder.jpg'})`;
             }
             const authorElem: HTMLElement | null = newsClone.querySelector('.news__meta-author');
             if (authorElem) {
@@ -24,11 +22,7 @@ class News {
             }
             const dataElem: HTMLElement | null = newsClone.querySelector('.news__meta-date');
             if (dataElem) {
-                dataElem.textContent = item.publishedAt
-                .slice(0, 10)
-                .split('-')
-                .reverse()
-                .join('-');
+                dataElem.textContent = item.publishedAt.slice(0, 10).split('-').reverse().join('-');
             }
             const titleElem: HTMLElement | null = newsClone.querySelector('.news__description-title');
             if (titleElem) {
@@ -51,10 +45,9 @@ class News {
         });
         const newsElem: HTMLElement | null = document.querySelector('.news');
         if (newsElem) {
-          newsElem.innerHTML = '';
-          newsElem.appendChild(fragment);
+            newsElem.innerHTML = '';
+            newsElem.appendChild(fragment);
         }
-        
     }
 }
 
