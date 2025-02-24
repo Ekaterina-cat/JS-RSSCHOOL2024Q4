@@ -1,7 +1,8 @@
+import { DrawNewsType, DrawSourcesType } from '../../types';
 import AppLoader from './appLoader';
 
 class AppController extends AppLoader {
-    getSources(callback: () => void) {
+    getSources(callback: (data: DrawSourcesType) => void) {
         super.getResp(
             {
                 endpoint: 'sources',
@@ -10,7 +11,7 @@ class AppController extends AppLoader {
         );
     }
 
-    getNews(e: PointerEvent, callback: () => void) {
+    getNews(e: Event, callback: (data: DrawNewsType) => void) {
         let target = e.target;
         const newsContainer = e.currentTarget;
 
