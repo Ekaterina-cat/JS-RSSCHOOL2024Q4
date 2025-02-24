@@ -3,7 +3,7 @@ import './news.css';
 
 class News {
     draw(data: NewsType[]) {
-        const news = data.length >= 10 ? data.filter((_item: NewsType, idx: number) => idx < 10) : data;
+        const news = data.length >= 10 ? data.filter((_item, idx) => idx < 10) : data;
 
         const fragment = window.document.createDocumentFragment();
         const newsItemTemp: HTMLTemplateElement | null = document.querySelector('#newsItemTemp');

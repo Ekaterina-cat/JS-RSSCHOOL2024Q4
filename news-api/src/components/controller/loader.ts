@@ -1,11 +1,9 @@
-import { Options, RequestParams } from '../../types';
+import { Method, Options, RequestParams } from '../../types';
 class Loader {
-    baseLink: string;
-    options: Options;
-    constructor(baseLink: string, options: Options) {
-        this.baseLink = baseLink;
-        this.options = options;
-    }
+    constructor(
+        private baseLink: string,
+        private options: Options
+    ) {}
 
     getResp<T>(
         { endpoint, options = {} }: RequestParams,
@@ -26,7 +24,7 @@ class Loader {
         return res;
     }
 
-    makeUrl(options: object = {}, endpoint: string) {
+    private makeUrl(options: Options, endpoint: string) {
         const urlOptions: Options = { ...this.options, ...options };
         let url = `${this.baseLink}${endpoint}?`;
 
@@ -37,7 +35,7 @@ class Loader {
         return url.slice(0, -1);
     }
 
-    load<T>(method: string, endpoint: string, callback: (data: T) => void, options = {}): void {
+    private load<T>(method: Method, endpoint: string, callback: (data: T) => void, options = this.options): void {
         fetch(this.makeUrl(options, endpoint), { method })
             .then(this.errorHandler)
             .then((res) => res.json())

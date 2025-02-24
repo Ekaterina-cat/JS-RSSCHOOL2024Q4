@@ -12,14 +12,11 @@ export interface NewsType {
     content: string;
     publishedAt: string;
 }
-export interface Options {
-    [key: string]: string;
-}
+export type Options = Record<string, string>;
+
 export interface RequestParams {
     endpoint: string;
-    options?: {
-        [key: string]: string | number;
-    };
+    options?: Options;
 }
 export interface SourcesType {
     category: string;
@@ -38,3 +35,4 @@ export interface DrawSourcesType {
     status: string;
     sources: SourcesType[];
 }
+export type Method = 'GET' | 'POST';
