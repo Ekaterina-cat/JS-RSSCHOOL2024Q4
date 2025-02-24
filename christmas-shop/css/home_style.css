@@ -1,0 +1,450 @@
+.btn_link{
+  text-decoration: none;
+  color: #fff;
+}
+
+/*Start Section Hero*/
+
+.section-hero{
+  background-image: url(../img/font_hero.png), url(../img/bg-snow.png);
+  background-position: center;
+  background-size: cover;
+  border-radius: 20px 20px 0 0;
+  padding: 60px 8px;
+  width: 100%;
+  height: 524px;
+}
+.section-hero-container{
+  margin: 0 auto;
+  padding: 60px 0px;
+  width: 430px;
+  height: 404px;
+}
+.section-hero-container_caption{
+  margin-top: 0;
+  margin-bottom: 3%;
+  font: 400 24px/100% 'Allura';
+  letter-spacing: 0.05em;
+  text-align: center;
+  color: #fff;
+}
+.section-hero-container_header{
+  margin-top: 0;
+  margin-bottom: 3%;
+  font: 600 31.9px/149% 'Montserrat';
+  letter-spacing: 0.185em;
+  text-transform: uppercase;
+  text-align: center;
+  color: #fff;
+}
+.section-hero-container_btn{
+  border-radius: 20px;
+  padding: 0.5px 31.5px;
+  width: 235px;
+  height: 56px;
+  background-color: #181c29;
+  margin-bottom: 2.8%;
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+  transition: 1.2s;
+}
+.section-hero-container_btn-text{
+  font: 600 12px/130% 'Montserrat';
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  text-align: center;
+}
+
+/*End Section Hero*/
+
+/*Start Section About*/
+
+.section-about{
+  background-image: url(../img/bg-snow.png);
+  background-position: center;
+  background-size: cover;
+  padding: 60px 8px;
+  width: 100%;
+  height: 648px;
+}
+.section-about-container{
+  margin: 0 auto;
+  border-radius: 20px;
+  width: 89.5%;
+  height: 528px;
+  background: #fff;
+  display: flex;
+  justify-content: space-between;
+}
+.section-about-container_block{
+  padding: 0rem 3.75rem;
+  width: 50%;
+  height: 528px;
+  display: flex;
+  align-items: center;
+}
+.section-about-container_block-content{
+  padding: 60px 0px;
+  width: 82%;
+  height: 328px;
+  max-width: 426px;
+  overflow-wrap: break-word;
+}
+.section-about-container_block-content_caption{
+  font: 400 24px/100% 'Allura';
+  letter-spacing: 0.05em;
+  color: #ff4646;
+  margin-top: 0;
+  margin-bottom: 5%;
+}
+.section-about-container_block-content_header{
+  font: 600 24px/152% 'Montserrat';
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #181c29;
+  margin-top: 0;
+  margin-bottom: 4.5%;
+}
+.section-about-container_block-content_text{
+  font: 400 16px/148% 'Montserrat';
+  color: #181c29;
+}
+.section-about-container_img{
+  border-radius: 20px;
+  width: 50%;
+  height: 100%;
+  background: url(../img/home-page_santa.png);
+  background-position: center;
+}
+
+/*End Section About*/
+
+/*Start Section Slider*/
+
+.section-slider{
+  background-image: url(../img/bg-snow.png);
+  background-position: center;
+  background-size: cover;
+  padding: 60px 8px;
+  width: 100%;
+  height: 488px;
+}
+.section-slider-container{
+  width: 90%;
+  height: 368px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.28em;
+}
+.section-slider-container_title{
+  width: 33%;
+  height: 72px;
+}
+.section-slider-container_title-caption{
+  font: 400 24px/100% 'Allura';
+  letter-spacing: 0.04em;
+  text-align: center;
+  color: #fff;
+  margin-top: 0;
+  margin-bottom: 3%;
+}
+.section-slider-container_title-header{
+  font: 600 24px/152% 'Montserrat';
+  letter-spacing: 0.155em;
+  text-transform: uppercase;
+  text-align: center;
+  color: #fff;
+  margin-top: 0;
+}
+.section-slider-container_row{
+  width: 99.5%;
+  height: 200px;
+}
+.section-slider-container_row-slider{
+  width: 1993px;
+  height: 200px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.section-slider-container_row-slider-item{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.section-slider-container_row-slider-text{
+  font: 600 78px 'Montserrat';
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  text-align: center;
+  color: #fff;
+}
+.section-slider-container_row-slider-item:nth-child(1){
+  width: 404px;
+}
+.section-slider-container_row-slider-item:nth-child(2){
+  width: 550px;
+}
+.section-slider-container_row-slider-item:nth-child(3){
+  width: 444px;
+}
+.section-slider-container_row-slider-item:nth-child(4){
+  width: 535px;
+}
+.section-slider-container_row-slider-item:nth-child(1) > .section-slider-container_row-slider-text{
+  width: 184px;
+}
+.section-slider-container_row-slider-item:nth-child(2) > .section-slider-container_row-slider-text{
+  width: 330px;
+}
+.section-slider-container_row-slider-item:nth-child(3) > .section-slider-container_row-slider-text{
+  width: 224px;
+}
+.section-slider-container_row-slider-item:nth-child(4) > .section-slider-container_row-slider-text{
+  width: 315px;
+}
+.section-slider-container_row-slider-img{
+  border-radius: 20px;
+  width: 200px;
+  height: 200px;
+  background-position: center;
+  background-size: contain;
+}
+.section-slider-container_row-slider-item:nth-child(1) > .section-slider-container_row-slider-img{
+  background-image: url(../img/slider-img1.png);
+}
+.section-slider-container_row-slider-item:nth-child(2) > .section-slider-container_row-slider-img{
+  background-image: url(../img/slider-img2.png);
+}
+.section-slider-container_row-slider-item:nth-child(3) > .section-slider-container_row-slider-img{
+  background-image: url(../img/christmas-tree-ball.png);
+}
+.section-slider-container_row-slider-item:nth-child(4) > .section-slider-container_row-slider-img{
+  background-image: url(../img/fairytale-house.png);
+}
+.section-slider-container_switch{
+  width: 99.5%;
+  height: 56px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 1.2em;
+}
+.section-slider-container_switch-btn{
+  border: 1px solid rgba(255, 255, 255);
+  border-radius: 20px;
+  width: 56px;
+  height: 56px;
+  background-color: rgba(0, 125, 215, 0.0);
+  transition: 1.2s;
+}
+path{
+  transition: 1.2s;
+}
+
+/*End Section Slider*/
+
+/*Start Section Best Gifts*/
+
+.section-gifts{
+  background-image: url(../img/bg-snow.png);
+  background-position: center;
+  background-size: cover;
+  padding: 60px 8px;
+  width: 100%;
+  height: 34.625rem;
+}
+.section-gifts-container{
+  width: 90%;
+  height: 434px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4.5%;
+}
+.section-gifts-container_title{
+  width: 426px;
+  height: 72px;
+  max-width: 426px;
+}
+.section-gifts-container_title-caption{
+  font: 400 24px/102% 'Allura';
+  letter-spacing: 0.05em;
+  text-align: center;
+  color: #fff;
+  margin-top: 0;
+  margin-bottom: 2.9%;
+}
+.section-gifts-container_title-header{
+  font: 600 24px/152% 'Montserrat';
+  letter-spacing: 0.158em;
+  text-transform: uppercase;
+  text-align: center;
+  color: #fff;
+  margin-top: 0;
+}
+.section-gifts-container_cards{
+  width: 79.75rem;
+  height: 342px;
+  display: flex;
+  justify-content: space-between;
+}
+.block-cards_card{
+  border-radius: 20px;
+  width: 310px;
+  height: 342px;
+  background: #ecf3f8;
+  overflow: hidden;
+}
+.block-cards_card-title{
+  border-radius: 20px;
+  padding: 20px;
+  width: 310px;
+  height: 112px;
+  background: #fff;
+}
+.card-title-text{
+  font: 600 12px/130% 'Montserrat';
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  margin-top: 0;
+  margin-bottom: 3.3%;
+}
+.card-title_color-first,
+.card-title_color-third{
+  color: #4361ff;
+}
+.card-title_color-second{
+  color: #06a44f;
+}
+.card-title_color-fourth{
+  color: #ff43f7;
+}
+.card-title-title{
+  font: 600 16px/152% 'Montserrat';
+  letter-spacing: 0.085em;
+  text-transform: uppercase;
+  color: #181c29;
+  margin-top: 0;
+  transition: .7s;
+}
+
+/*End Section Best Gifts*/
+
+/*Start Section CTA*/
+
+.section-cta{
+  border-radius: 0 0 20px 20px;
+  padding: 60px 8px;
+  width: 100%;
+  height: 668px;
+  background: url(../img/bg-snow.png), url(../img/bg-forest.png);
+  background-position: center;
+  background-size: cover;
+}
+.section-cta-container{
+  border-radius: 20px;
+  padding: 60px 0px;
+  width: 1276px;
+  height: 548px;
+  max-width: 1276px;
+  margin: 0 auto;
+}
+.section-cta-container_content{
+  padding: 60px 0px;
+  width: 426px;
+  height: 428px;
+  max-width: 426px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6.6%;
+}
+.section-cta-container_content-header{
+  font: 600 24px/152% 'Montserrat';
+  letter-spacing: 0.158em;
+  text-transform: uppercase;
+  text-align: center;
+  color: #fff;
+  margin-top: 0;
+  margin-bottom: 0;
+  height: 108px;
+}
+.section-cta-container_content-btn{
+  border-radius: 20px;
+  padding: 0.5px 31.5px;
+  width: 235px;
+  height: 56px;
+  background-color: #181c29;
+  margin-bottom: 0;
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+  transition: 1.2s;
+}
+.section-cta-container_content-btn-text{
+  font: 600 12px/130% 'Montserrat';
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  text-align: center;
+}
+.section-cta-container_content-timer{
+  width: 426px;
+  height: 104px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.timer-title{
+  font: 400 24px/100% 'Allura';
+  letter-spacing: 0.05em;
+  text-align: center;
+  color: #fff;
+}
+.timer-block{
+  border-radius: 20px;
+  padding: 8px 12px 12px 12px;
+  width: 344px;
+  height: 72px;
+  background: rgba(255, 255, 255, 0.4);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 2%;
+}
+.timer-block_data{
+  width: 59.5px;
+  height: 52px;
+}
+.timer-block_data-num{
+  font: 600 24px/151% 'Montserrat';
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-align: center;
+  color: #fff;
+  margin-top: 0;
+  margin-bottom: 0;
+  padding-left: 3%;
+}
+.timer-block_data-dimension{
+  font: 600 12px/132% 'Montserrat';
+  letter-spacing: 0.048em;
+  text-transform: uppercase;
+  text-align: center;
+  color: #fff;
+  margin-top: 0;
+  margin-bottom: 0;
+}
+.timer-block_line{
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  width: 20px;
+  height: 0px;
+  transform: rotate(90deg);
+  transform: translateX();
+}
+
+/*End Section CTA*/

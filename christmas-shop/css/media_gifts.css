@@ -1,0 +1,116 @@
+@media screen and (max-width: 1438px){
+  .section-gifts,
+  .section-gifts-block{
+    height: auto;
+  }
+}
+@media screen and (max-width: 768px) {
+  .section-gifts,
+  .section-gifts-block{
+    width: 100%;
+    height: auto;
+  }
+  .section-gifts_bg{
+    width: 100.5%;
+  }
+  .section-gifts-block_cards{
+    width: 100%;
+    justify-content: center;
+    column-gap: 1.55%;
+  }
+  .btn-scrolling-up{
+    border: 1px solid #ff4646;
+    border-radius: 100px;
+    width: 56px;
+    height: 56px;
+    background-color: #fff;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    position: fixed;
+    left: 90%;
+    bottom: 5%;
+  }
+  .btn-scrolling-up_line-rigth,
+  .btn-scrolling-up_line-left{
+    width: 0.5em;
+    height: 0.1rem;
+    background-color: #ff4646;
+    position: relative;
+    bottom: 0.25em;
+  }
+  .btn-scrolling-up_line-rigth{
+    left: 0.85em;
+    transform: rotate(45deg);
+  }
+  .btn-scrolling-up_line-left{
+    right: 0.85em;
+    transform: rotate(-45deg);
+  }
+  .btn-scrolling-up_line-centre{
+    width: 0.9rem;
+    height: 0.1rem;
+    background-color: #ff4646;
+    transform: rotate(90deg);
+  }
+}
+@media screen and (max-width: 648px) {
+  .section-gifts-block_cards{
+    width: 90%;
+  }
+  .btn-scrolling-up{
+    left: 85%;
+  }
+}
+@media screen and (max-width: 490px) {
+  .section-gifts-block_title {
+    width: 90%;
+    height: auto;
+    overflow-wrap: break-word;
+  }
+  .section-gifts-block_tabs{
+    width: 22.125em;
+    justify-content: center;
+    margin-bottom: 3.2%;
+  }
+  .gift-tab{
+    padding: 0.75em 0.5em;
+    text-align: center;
+  }
+  .gift-tab:nth-child(1){
+    width: 41px;
+  }
+  .gift-tab:nth-child(2){
+    width: 92px;
+  }
+  .gift-tab:nth-child(3){
+    width: 102px;
+  }
+  .gift-tab:nth-child(4){
+    width: 119px;
+  }
+}
+@media (hover: hover) {
+  .header-container_menu-list > li:nth-child(1):hover{
+    cursor: auto;
+  }
+  .gift-tab:hover{
+    cursor: pointer;
+    background-color: rgba(255, 255, 255, 0.2);
+  }
+  .gift-tab:nth-child(1):hover{
+    cursor: pointer;
+  }
+  .block-cards_card:hover{
+    cursor: pointer;
+  }
+  .block-cards_card:hover > img{
+    transform: scale(1.2);
+  }
+  .block-cards_card:hover > .block-cards_card-title > .card-title-title{
+    color: #ff4646;
+  }
+  .btn-scrolling-up:hover{
+    cursor: pointer;
+  }
+}
