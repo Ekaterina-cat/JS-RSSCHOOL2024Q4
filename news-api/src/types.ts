@@ -12,3 +12,12 @@ export interface NewsType {
     content: string;
     publishedAt: string;
 }
+export interface Options {
+    [key: string]: string;
+}
+export interface RequestParams {
+    endpoint: string;
+    options?: {
+        [key: string]: string | number;
+    };
+}
