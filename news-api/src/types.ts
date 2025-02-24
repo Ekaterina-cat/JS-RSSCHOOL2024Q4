@@ -21,3 +21,12 @@ export interface RequestParams {
         [key: string]: string | number;
     };
 }
+export interface SourcesType {
+    category: string;
+    country: string;
+    description: string;
+    id: string;
+    language: string;
+    name: string;
+    url: string;
+}
