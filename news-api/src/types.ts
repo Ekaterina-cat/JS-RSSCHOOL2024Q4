@@ -30,3 +30,11 @@ export interface SourcesType {
     name: string;
     url: string;
 }
+export interface DrawNewsType {
+    status: string;
+    articles?: NewsType[];
+}
+export interface DrawSourcesType {
+    status: string;
+    sources: SourcesType[];
+}
