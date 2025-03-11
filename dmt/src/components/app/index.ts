@@ -1,14 +1,14 @@
-import BasicPageContent from "../../common/layout";
+import OptionsPage from "../page/options";
 
 class App {
-    private basicPageContent: BasicPageContent;
+    private contentPage: OptionsPage;
 
     constructor() {
-      this.basicPageContent = new BasicPageContent();
+      this.contentPage = new OptionsPage();
     }
   
     start() {
-      this.basicPageContent.render();
+      this.contentPage.render();
     }
 
 }

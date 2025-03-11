@@ -14,6 +14,10 @@ class HeaderPage extends BasePage {
         headerTitle.textContent = 'Decision Making Tool';
         this.element.appendChild(headerTitle);
     }
+
+    afterElement(content: HTMLElement) {
+        this.element.after(content)
+    }
 }
 
 export default HeaderPage;

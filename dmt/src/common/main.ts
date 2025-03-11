@@ -5,6 +5,14 @@ class BodyPage extends BasePage {
         super('main');
         this.element.className = 'main';
     }
+    
+    render(): HTMLElement {
+        return this.element;
+    }
+
+    appendContent(content: HTMLElement) {
+        this.element.appendChild(content);
+    }
 }
 
 export default BodyPage;

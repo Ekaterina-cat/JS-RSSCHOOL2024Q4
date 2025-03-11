@@ -3,8 +3,8 @@ import HeaderPage from "./header";
 import BodyPage from "./main";
 
 class BasicPageLayout {
-    private headerPage: HeaderPage;
-    private bodyPage: BodyPage;
+    protected headerPage: HeaderPage;
+    protected bodyPage: BodyPage;
     private footerPage: FooterPage;
 
     constructor() {
