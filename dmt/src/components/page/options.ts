@@ -1,26 +1,38 @@
-import BasicPageLayout from "../../common/layout";
-import BodyPage from "../../common/main";
 import Button from "../../common/templates/button";
 import { btnName } from "../../common/templates/variables";
 
-class OptionsPage extends BasicPageLayout{
-    protected bodyPage: BodyPage;
-
-    constructor() {
-        super();
-        this.bodyPage = new BodyPage();
+const buttons = [
+    {
+        onclick: () => {window.location.hash = 'picker'},
+        title: 'start';
     }
+]
+
+
+class OptionsPage {
+    private container: HTMLElement;
+    
+    constructor(container: HTMLElement) {
+        this.container = container;
+    }
+
     render() {
-        console.log(this.headerPage);
-        
-        super.render();
-        const bodyElement = this.bodyPage.render();
+        const buttons = [];
         for (let i = 0; i < btnName.length; i++) {
             const button = new Button();
             button.textContent = btnName[i];
-            this.bodyPage.appendContent(button.btn);
+            
+            if(btnName[i] === 'Start') {
+                button.btn.addEventListener('click', () => {
+                    window.location.hash = 'picker';
+                });
+            }
+            
+            buttons.push(button.btn);
+            this.container.appendChild(button.btn);
         }
-        this.headerPage.afterElement(bodyElement);
+        
+        return this.container;
     }
 }
 

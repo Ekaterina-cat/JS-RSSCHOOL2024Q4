@@ -1,10 +1,10 @@
-import OptionsPage from "../page/options";
+import ChangeHash from "../changehash";
 
 class App {
-    private contentPage: OptionsPage;
+    private contentPage: ChangeHash;
 
     constructor() {
-      this.contentPage = new OptionsPage();
+      this.contentPage = new ChangeHash();
     }
   
     start() {

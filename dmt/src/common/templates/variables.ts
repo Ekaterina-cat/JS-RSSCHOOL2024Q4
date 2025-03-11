@@ -1,1 +1,2 @@
 export const btnName: Array<string> = ['Add Option', 'Pastle list', 'Clear list', 'Save list to file', 'Load list from file', 'Start'];
+export const btnPicker: Array<string> = ['repeat', 'sound', 'time', 'play'];
