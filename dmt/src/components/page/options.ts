@@ -1,19 +1,12 @@
 import Button from "../../common/templates/button";
 import { btnName } from "../../common/templates/variables";
 
-const buttons = [
-    {
-        onclick: () => {window.location.hash = 'picker'},
-        title: 'start';
-    }
-]
 
-
-class OptionsPage {
-    private container: HTMLElement;
+class OptionsPage{
+    container: HTMLElement;
     
-    constructor(container: HTMLElement) {
-        this.container = container;
+    constructor() {
+        this.container = document.createElement('section');
     }
 
     render() {
@@ -29,7 +22,7 @@ class OptionsPage {
             }
             
             buttons.push(button.btn);
-            this.container.appendChild(button.btn);
+            this.container.append(button.btn);
         }
         
         return this.container;

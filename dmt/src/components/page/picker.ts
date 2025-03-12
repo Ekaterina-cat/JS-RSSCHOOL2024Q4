@@ -2,10 +2,10 @@ import Button from "../../common/templates/button";
 import { btnPicker } from "../../common/templates/variables";
 
 class Picker {
-    private container: HTMLElement;
+    container: HTMLElement;
     
-    constructor(container: HTMLElement) {
-        this.container = container;
+    constructor() {
+        this.container = document.createElement('section');
     }
 
     render() {
@@ -14,7 +14,7 @@ class Picker {
             const button = new Button();
             button.textContent = btnPicker[i];
             
-            if(btnPicker[i] === 'Start') {
+            if(btnPicker[i] === 'play') {
                 button.btn.addEventListener('click', () => {
                     window.location.hash = 'picker';
                 });

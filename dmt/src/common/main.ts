@@ -11,7 +11,7 @@ class BodyPage extends BasePage {
     }
 
     appendContent(content: HTMLElement) {
-        this.element.appendChild(content);
+        this.element.append(content);
     }
 }
 

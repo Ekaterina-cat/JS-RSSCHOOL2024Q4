@@ -1,15 +1,9 @@
-import ChangeHash from "../changehash";
+import Routes from "../../common/routes";
 
 class App {
-    private contentPage: ChangeHash;
-
-    constructor() {
-      this.contentPage = new ChangeHash();
-    }
-  
+    route = new Routes();
     start() {
-      this.contentPage.render();
+      document.body.append(this.route.container!)
     }
-
 }
 export default App;
