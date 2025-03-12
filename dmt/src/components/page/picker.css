@@ -1,0 +1,35 @@
+.section-picker {
+    margin: 0 auto;
+    width: 60%;
+    display: grid;
+    place-items: center;
+    justify-items: center;
+    gap: 0.5em;
+    grid-template-areas:
+    "A B C"
+    "D D D";
+    /* "E E E"
+    "F F F"; */
+}
+.btn-picker {
+    width: 4em;
+    height: 4em;
+}
+.btn-picker:nth-child(2) {
+    grid-area: A;
+}
+.btn-picker:nth-child(3) {
+    grid-area: B;
+}
+.btn-picker:nth-child(4) {
+    grid-area: C;
+}
+.btn-picker:nth-child(5) {
+    grid-area: D;
+}
+/* .btn:nth-child(5) {
+    grid-area: E;
+}
+.btn:nth-child(1) {
+    grid-area: F;
+} */

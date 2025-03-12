@@ -7,6 +7,9 @@ class Button {
         this.btn = document.createElement('button');
         this.btn.className = 'btn';
     }
+    addClassName(className: string) {
+        this.btn.classList.add(className)
+    }
     set textContent(content: string) {
         this.btn.textContent = content;
     }

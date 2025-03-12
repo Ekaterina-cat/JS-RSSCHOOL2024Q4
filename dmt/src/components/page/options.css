@@ -1,0 +1,55 @@
+.section-option{
+    width: 70%;
+    margin: 0 auto;
+    display: grid;
+    place-items: center;
+    gap: 0.5em;
+    grid-template-areas:
+    "A A"
+    "B B"
+    "C C"
+    "D D"
+    "E F"
+    "G G";
+}
+.list {
+    width: 95%;
+    padding: 0;
+    height: auto;
+    list-style: none;
+    grid-area: A;
+}
+.item {
+    height: 3em;
+}
+.btn-option {
+    height: 3em;
+}
+.btn-option:nth-child(2) { 
+    grid-area: B; 
+}
+.btn-option:nth-child(3) {
+    grid-area: C;
+}
+.btn-option:nth-child(4) {
+    grid-area: D;
+}
+.btn-option:nth-child(5) {
+    grid-area: E;
+}
+.btn-option:nth-child(6) {
+    grid-area: F;
+}
+.btn-option:nth-child(7) {
+    grid-area: G;
+}
+.btn-option:nth-child(2),
+.btn-option:nth-child(3),
+.btn-option:nth-child(4),
+.btn-option:nth-child(7) {
+    width: 95%;
+}
+.btn-option:nth-child(5),
+.btn-option:nth-child(6) {
+    width: 90%;
+}

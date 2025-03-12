@@ -1,13 +1,12 @@
-class ListItem {
+import './templates.css'
+
+export class ListItem {
     private li: HTMLLIElement;
 
     constructor() {
         this.li = document.createElement('li');
+        this.li.className = 'item'
     }
-    addClass(className: string): void {
-        this.li.classList.add(className);
-    }
-
     getElement(): HTMLElement {
         return this.li;
     }
@@ -18,6 +17,7 @@ class UnorderedList {
 
     constructor() {
         this.ul = document.createElement('ul');
+        this.ul.className = 'list';
     }
     
     addItem(item: ListItem): void {

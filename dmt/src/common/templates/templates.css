@@ -1,7 +1,17 @@
-.btn {
-    width: 20em;
-    height: 10em;
+.btn,
+.item {
+    text-align: center;
+    transition: 0.5s;
+    background-size: 200% auto;
+    color: white;
+    border: none;
+    box-shadow: 0 0 20px #EEE;
+    border-radius: 10px;
+    background-image: linear-gradient(to right, #22402A 0%, #2E8B57 51%, #22402A 100%);
+    font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+    font-size: 1.5em;
 }
 .btn:hover {
     cursor: pointer;
+    background-position: right center;
 }
