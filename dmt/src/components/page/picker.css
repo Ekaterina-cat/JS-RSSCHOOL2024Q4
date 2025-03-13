@@ -15,17 +15,18 @@
     width: 4em;
     height: 4em;
 }
-.btn-picker:nth-child(2) {
+.btn-picker:nth-child(1) {
     grid-area: A;
 }
-.btn-picker:nth-child(3) {
+.btn-picker:nth-child(2) {
     grid-area: B;
 }
-.btn-picker:nth-child(4) {
+.btn-picker:nth-child(3) {
     grid-area: C;
 }
-.btn-picker:nth-child(5) {
+.btn-picker:nth-child(4) {
     grid-area: D;
+    width: 100%;
 }
 /* .btn:nth-child(5) {
     grid-area: E;

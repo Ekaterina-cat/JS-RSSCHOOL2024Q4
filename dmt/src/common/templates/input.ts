@@ -1,32 +1,22 @@
-import './templates.css'
+class Input {
+    public input: HTMLInputElement;
 
-export class ListItem {
-    private li: HTMLLIElement;
-
-    constructor() {
-        this.li = document.createElement('li');
-        this.li.className = 'item'
-    }
-    getElement(): HTMLElement {
-        return this.li;
+    constructor(type: string, placeholder: string) {
+        this.input = document.createElement('input');
+        this.input.type = type;
+        this.input.placeholder = placeholder;
     }
 
-}
-class UnorderedList {
-    private ul: HTMLUListElement;
-
-    constructor() {
-        this.ul = document.createElement('ul');
-        this.ul.className = 'list';
-    }
-    
-    addItem(item: ListItem): void {
-        this.ul.appendChild(item.getElement());
+    addClassName(className: string) {
+        this.input.classList.add(className);
     }
 
-    getElement(): HTMLUListElement {
-        return this.ul;
+    appendTo(parent: HTMLElement) {
+        parent.appendChild(this.input);
+    }
+    setAttribute(name: string, value: string) {
+        this.input.setAttribute(name, value)
     }
 }
 
-export default UnorderedList;
+export default Input;

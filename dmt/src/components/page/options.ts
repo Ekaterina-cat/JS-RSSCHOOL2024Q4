@@ -1,5 +1,6 @@
+import ExtendedListItem from "../../common/extededListItem";
 import Button from "../../common/templates/button";
-import UnorderedList, { ListItem } from "../../common/templates/input";
+import UnorderedList from "../../common/templates/list";
 import { btnName } from "../../common/templates/variables";
 import './options.css'
 
@@ -15,7 +16,7 @@ class OptionsPage{
     }
 
     render() {
-        const listItem = new ListItem();
+        const listItem = new ExtendedListItem();
         this.unorderedList.addItem(listItem);
         this.container.prepend(this.unorderedList.getElement());
         
