@@ -1,22 +1,19 @@
-import BasePage from "./templates";
 import './header.css';
+import HTMLElementCreate from './templates/htmlelement';
 
-class HeaderPage extends BasePage {
+class HeaderPage {
+    header: HTMLElementCreate;
+    h1: HTMLElementCreate;
+
     constructor() {
-        super('header');
-        this.element.className = 'header';
-        this.createHeaderTitle();
+        this.header = new HTMLElementCreate('header', {class: 'header'});
+        this.h1 = new HTMLElementCreate('h1', {class: 'header-title'})
     }
-
-    createHeaderTitle() {
-        const headerTitle = document.createElement('h1');
-        headerTitle.className = 'header-title';
-        headerTitle.textContent = 'Decision Making Tool';
-        this.element.appendChild(headerTitle);
-    }
-
-    afterElement(content: HTMLElement) {
-        this.element.after(content)
+    render() {
+        this.h1.appendTo(this.header.getElement());
+        const headerElement = this.header.getElement();
+        document.body.append(headerElement);
+        return headerElement;
     }
 }
 

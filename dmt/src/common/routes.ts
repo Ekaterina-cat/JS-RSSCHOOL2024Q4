@@ -1,6 +1,6 @@
 import OptionsPage from "../components/page/options";
 import Picker from "../components/page/picker";
-import BodyPage from "./main";
+import BasicPageLayout from "./layout";
 import { Route } from "./templates/type";
 
 const routes: Route[] = [
@@ -16,7 +16,8 @@ const routes: Route[] = [
 class Routes {
     container: HTMLElement | null = null;
     constructor() {
-        this.container = new BodyPage().render();
+        const layout = new BasicPageLayout();
+        this.container = layout.render();
         if (routes[0].component && this.container) {
             this.container.append(routes[0].component);
         }

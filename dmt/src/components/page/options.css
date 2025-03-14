@@ -60,8 +60,7 @@ input[type=number] {
     appearance: textfield;
 }
 .btn-del {
-    height: 2em;
-    font-size: 1em;
+    height: 1.5em;
 }
 .btn-option {
     height: 3em;

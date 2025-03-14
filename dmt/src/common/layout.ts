@@ -1,22 +1,24 @@
 import FooterPage from "./footer";
 import HeaderPage from "./header";
-import BodyPage from "./main";
 
 class BasicPageLayout {
     protected headerPage: HeaderPage;
-    protected bodyPage: BodyPage;
+    container: HTMLElement;
     private footerPage: FooterPage;
 
     constructor() {
         this.headerPage = new HeaderPage();
-        this.bodyPage = new BodyPage();
+        this.container = document.createElement('main');
         this.footerPage = new FooterPage();
     }
 
     render() {
-        this.headerPage.render();
-        this.bodyPage.render();
-        this.footerPage.render();
+        document.body.append(this.headerPage.render());
+        document.body.append(this.container);
+        setTimeout(() => {           
+            document.body.append(this.footerPage.render());
+        }, 1);
+        return this.container;
     }
 }
 

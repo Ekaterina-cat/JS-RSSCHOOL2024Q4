@@ -1,9 +1,15 @@
-import BasePage from "./templates";
+import HTMLElementCreate from "./templates/htmlelement";
 
-class FooterPage extends BasePage {
+class FooterPage {
+    footer: HTMLElementCreate;
+
     constructor() {
-        super('footer');
-        this.element.className = 'footer';
+        this.footer = new HTMLElementCreate('footer', {class: 'footer'})
+    }
+    render() {
+        const footerElement = this.footer.getElement();
+        document.body.append(footerElement);
+        return footerElement;
     }
 }
 
