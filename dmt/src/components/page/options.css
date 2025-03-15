@@ -26,6 +26,7 @@
     align-items: center;
     padding-left: 10px;
     padding-right: 10px;
+    margin-bottom: .2em;
     gap: .2em;
 }
 .label {

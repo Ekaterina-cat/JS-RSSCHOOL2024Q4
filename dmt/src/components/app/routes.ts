@@ -1,7 +1,7 @@
-import OptionsPage from "../components/page/options";
-import Picker from "../components/page/picker";
-import BasicPageLayout from "./layout";
-import { Route } from "./templates/type";
+import OptionsPage from "../page/options";
+import Picker from "../page/picker";
+import BasicPageLayout from "../../common/layout";
+import { Route } from "../../common/templates/type";
 
 const routes: Route[] = [
     {

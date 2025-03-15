@@ -1,4 +1,4 @@
-import './header.css';
+import './layout.css';
 import HTMLElementCreate from './templates/htmlelement';
 
 class HeaderPage {
@@ -7,7 +7,7 @@ class HeaderPage {
 
     constructor() {
         this.header = new HTMLElementCreate('header', {class: 'header'});
-        this.h1 = new HTMLElementCreate('h1', {class: 'header-title'})
+        this.h1 = new HTMLElementCreate('h1', {class: 'header-title'}, 'Decision Making Tool')
     }
     render() {
         this.h1.appendTo(this.header.getElement());

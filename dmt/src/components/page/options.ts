@@ -1,41 +1,35 @@
-import HTMLElementCreate from "../../common/templates/htmlelement";
-import { btnName } from "../../common/templates/variables";
+import Button from "../../common/button";
+import EventEmitter from "../../common/eventemitter";
+import ListManager from "../../common/listmanager";
 import './options.css'
 
 class OptionsPage{
     container: HTMLElement;
-    list: HTMLElementCreate;
-    li: HTMLElementCreate;
-    label: HTMLElementCreate;
-    inputText: HTMLElementCreate;
-    inputNum: HTMLElementCreate
-    btnDel: HTMLElementCreate;
-    btn: HTMLElementCreate[];
+    list: ListManager;
+    btnGroup: Button;
+    eventEmitter: EventEmitter;
     
     constructor() {
         this.container = document.createElement('section');
         this.container.className = 'section-option';
-        this.list = new HTMLElementCreate('ul', {class: 'list'});
-        this.li = new HTMLElementCreate('li', {class: 'item'});
-        this.label = new HTMLElementCreate('label', {class: 'label'})
-        this.inputText = new HTMLElementCreate('input', {type: 'text', class: 'input-text', placeholder: 'Title'});
-        this.inputNum = new HTMLElementCreate('input', {type: 'number', class: 'input-number', placeholder: 'Weight'})
-        this.btnDel = new HTMLElementCreate('button', {class: 'btn btn-del'}, 'Delete');
-        this.btn = btnName.map(btnData =>
-            new HTMLElementCreate('button', { class: btnData.class }, btnData.textContent)
-        );
+        this.list = new ListManager();
+        this.eventEmitter = new EventEmitter();
+        this.btnGroup = new Button(this.eventEmitter);
+
+        this.eventEmitter.on('addOption', (serialNumber: number) => {
+            this.list.addListItem(serialNumber);
+        });
+        this.eventEmitter.on('clearList', () => {
+            this.list.clearList();
+        });
+        this.list.addListItem(1);
+        this.eventEmitter.on('saveList', () => {
+            this.list.getInputs();
+        });
     }
 
     render(): HTMLElement {
-        this.li.getElement().append(this.label.getElement());
-        this.li.getElement().append(this.inputText.getElement());
-        this.li.getElement().append(this.inputNum.getElement());
-        this.li.getElement().append(this.btnDel.getElement());
-        this.list.getElement().append(this.li.getElement());
-        this.container.append(this.list.getElement());
-        this.btn.forEach(button => {
-            this.container.append(button.getElement());
-        });
+        this.container.append(this.list.getListElement(), ...this.btnGroup.getElement());
         return this.container;
     }
 }

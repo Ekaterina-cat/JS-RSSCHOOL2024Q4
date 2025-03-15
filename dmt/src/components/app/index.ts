@@ -1,4 +1,4 @@
-import Routes from "../../common/routes";
+import Routes from "./routes";
 
 class App {
     route = new Routes();

@@ -1,5 +1,6 @@
 import FooterPage from "./footer";
 import HeaderPage from "./header";
+import './layout.css'
 
 class BasicPageLayout {
     protected headerPage: HeaderPage;
