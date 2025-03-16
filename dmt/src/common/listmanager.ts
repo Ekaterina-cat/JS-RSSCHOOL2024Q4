@@ -1,3 +1,4 @@
+import FileHandler from "./filehandler";
 import List from "./list";
 
 class ListManager extends List {
@@ -14,12 +15,14 @@ class ListManager extends List {
             Array.from(elem.children).forEach(i => {
                 if (i instanceof HTMLInputElement) {
                     itemData[i.className] = i.value;
+                } else if (i instanceof HTMLLabelElement) {
+                    itemData[i.className] = i.textContent || '';
                 }
             });
             data.push(itemData);
             console.log(data);
         });
-        // fs.writeFileSync('listData.json', JSON.stringify(data, null, 2));
+        FileHandler.saveListToFile(data);
     }
 }
 

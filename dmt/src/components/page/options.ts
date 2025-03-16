@@ -26,7 +26,7 @@ class OptionsPage{
             this.list.clearList();
         });
         this.list.addListItem(1);
-        this.eventEmitter.on('saveList', () => {
+        this.eventEmitter.on('save', () => {
             this.list.getInputs();
         });
         this.eventEmitter.on('modalOrPicker', () => {

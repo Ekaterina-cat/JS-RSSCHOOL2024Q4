@@ -28,6 +28,7 @@ class Button {
                     this.eventEmit.emit('addOption', this.serialNumber);
                 }
                 if(elem.textContent === 'Clear list') {
+                    this.serialNumber = 0;
                     this.eventEmit.emit('clearList');
                 }
                 if(elem.textContent === 'Save list to file') {
@@ -35,6 +36,12 @@ class Button {
                 }
                 if(elem.textContent === 'Start') {
                     this.eventEmit.emit('modalOrPicker');
+                }
+                if(elem.textContent === 'Save list to file') {
+                    this.eventEmit.emit('save');
+                }
+                if(elem.textContent === 'Load list from file') {
+                    this.eventEmit.emit('load');
                 }
             })
         })
