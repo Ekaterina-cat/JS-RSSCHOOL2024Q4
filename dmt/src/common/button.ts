@@ -33,6 +33,9 @@ class Button {
                 if(elem.textContent === 'Save list to file') {
                     this.eventEmit.emit('saveList');
                 }
+                if(elem.textContent === 'Start') {
+                    this.eventEmit.emit('modalOrPicker');
+                }
             })
         })
     }
