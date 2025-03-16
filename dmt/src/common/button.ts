@@ -43,6 +43,9 @@ class Button {
                 if(elem.textContent === 'Load list from file') {
                     this.eventEmit.emit('load');
                 }
+                if(elem.textContent === 'Pastle list') {
+                    this.eventEmit.emit('pastle');
+                }
             })
         })
     }

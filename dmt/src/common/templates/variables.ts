@@ -6,3 +6,11 @@ export const btnName = [
     {textContent: 'Load list from file', id: 'btnLoad', class: 'btn btn-option'}, 
     {textContent: 'Start', id: 'btnStart', class: 'btn btn-option'}
 ];
+
+export const modalPastel: string = `
+Paste a list of new options in a CSV-like format:
+
+title,1                 -> | title                 | 1 |
+title with whitespace,2 -> | title with whitespace | 2 |
+title , with , commas,3 -> | title , with , commas | 3 |
+title with "quotes",4   -> | title with "quotes"   | 4 |`;

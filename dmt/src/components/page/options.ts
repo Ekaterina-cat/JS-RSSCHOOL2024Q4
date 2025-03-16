@@ -1,7 +1,9 @@
 import Button from "../../common/button";
 import EventEmitter from "../../common/eventemitter";
 import ListManager from "../../common/listmanager";
+import ModalWindowPastel from "../../common/modalPastel";
 import ModalWindow from "../../common/modalwindow";
+import { OptionsPageEvent } from "../../common/optionPageEvent";
 import './options.css'
 
 class OptionsPage{
@@ -10,7 +12,9 @@ class OptionsPage{
     btnGroup: Button;
     eventEmitter: EventEmitter;
     modalWin: ModalWindow;
-    
+    modalPastel: ModalWindowPastel;
+    eventManager: OptionsPageEvent;
+
     constructor() {
         this.container = document.createElement('section');
         this.container.className = 'section-option';
@@ -18,24 +22,13 @@ class OptionsPage{
         this.eventEmitter = new EventEmitter();
         this.btnGroup = new Button(this.eventEmitter);
         this.modalWin = new ModalWindow();
-
-        this.eventEmitter.on('addOption', (serialNumber: number) => {
-            this.list.addListItem(serialNumber);
-        });
-        this.eventEmitter.on('clearList', () => {
-            this.list.clearList();
-        });
-        this.list.addListItem(1);
-        this.eventEmitter.on('save', () => {
-            this.list.getInputs();
-        });
-        this.eventEmitter.on('modalOrPicker', () => {
-            this.modalWin.render().style.display = 'block';
-        });
+        this.modalPastel = new ModalWindowPastel();
+        
+        this.eventManager = new OptionsPageEvent(this);
     }
 
     render(): HTMLElement {
-        this.container.append(this.list.getListElement(), ...this.btnGroup.getElement(), this.modalWin.render());
+        this.container.append(this.list.getListElement(), ...this.btnGroup.getElement());
         return this.container;
     }
 }
