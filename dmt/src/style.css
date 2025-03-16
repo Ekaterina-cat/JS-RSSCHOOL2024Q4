@@ -10,3 +10,25 @@ body {
   margin: 0 auto;
   min-height: 100vh;
 }
+.error-message {
+  position: fixed;
+  top: 30%;
+  left: 40%;
+  font-size: 2em;
+}
+.error-btn {
+  position: fixed;
+  top: 40%;
+  left: 40%;
+  cursor: pointer;
+  padding: 1rem;
+  transition: 0.5s;
+  background-size: 200% auto;
+  color: white;
+  border: none;
+  box-shadow: 0 0 20px #EEE;
+  border-radius: 10px;
+  background-image: linear-gradient(to right, #22402A 0%, #2E8B57 51%, #22402A 100%);
+  font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+  font-size: 1.5em;
+}
