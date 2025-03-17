@@ -3,26 +3,39 @@ import List from "./list";
 
 class ListManager extends List {
     constructor() {
-        super()
+        super();
     }
 
     getInputs() {
+        const data = this.extractData();
+        FileHandler.saveListToFile(data);
+    }
+
+    checklist() {
+        const data = this.extractData(true);
+        return data;
+    }
+
+    private extractData(checkLength: boolean = false): { [key: string]: string }[] {
         const arr = this.list.element.children;
-        console.log(arr);
         const data: { [key: string]: string }[] = [];
         Array.from(arr).forEach(elem => {
             const itemData: { [key: string]: string } = {};
             Array.from(elem.children).forEach(i => {
                 if (i instanceof HTMLInputElement) {
-                    itemData[i.className] = i.value;
+                    if (!checkLength || i.value.length !== 0) {
+                        itemData[i.className] = i.value;
+                    }
                 } else if (i instanceof HTMLLabelElement) {
                     itemData[i.className] = i.textContent || '';
                 }
             });
-            data.push(itemData);
+            if (!checkLength || Object.keys(itemData).length >= 2) {
+                data.push(itemData);
+            }
             console.log(data);
         });
-        FileHandler.saveListToFile(data);
+        return data;
     }
 }
 
