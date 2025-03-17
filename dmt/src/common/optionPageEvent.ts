@@ -24,9 +24,13 @@ export class OptionsPageEvent {
         });
 
         this.optionsPage.eventEmitter.on('modalOrPicker', () => {
-            // this.optionsPage.container.append(this.optionsPage.modalWin.render());
-            // this.optionsPage.modalWin.render().style.display = 'block';
-            window.location.hash = 'picker'
+            if(this.optionsPage.list.checklist().length >= 2) {
+                window.location.hash = 'picker';                
+            } else {
+                this.optionsPage.container.append(this.optionsPage.modalWin.render());
+                this.optionsPage.modalWin.render().style.display = 'block';
+            }
+            return this.optionsPage.list.checklist();
         });
 
         this.optionsPage.eventEmitter.on('pastle', () => {

@@ -30,6 +30,21 @@ class List {
             ulChild.removeChild(ulChild.firstChild);
         }
     }
+    checklist() {
+        const arr = this.list.element.children;
+        const data: { [key: string]: string }[] = [];
+        Array.from(arr).forEach(elem => {
+            const itemData: { [key: string]: string } = {};
+            Array.from(elem.children).forEach(i => {
+                if ((i instanceof HTMLInputElement) && i.value.length !== 0) {
+                    itemData[i.className] = i.value;
+                }
+            });
+            if(Object.keys(itemData).length >= 2) data.push(itemData);
+            console.log(data);
+        });
+        return data;
+    }
 }
 
 export default List;
