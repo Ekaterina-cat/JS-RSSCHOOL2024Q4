@@ -1,4 +1,5 @@
 import CanvasElement from "../../common/canvas";
+import CanvasSector from "../../common/canvassector";
 import HTMLElementCreate from "../../common/templates/htmlelement";
 import './picker.css'
 
@@ -26,7 +27,7 @@ class Picker {
         this.inputTime = new HTMLElementCreate('input', {type: 'number', class: 'picker-input-time', value: '16'}, '16')
         this.btnPlay = new HTMLElementCreate('button', {class: 'btn btn-picker'});
         this.strChoice = new HTMLElementCreate('p', {class: 'str-choise'});
-        this.canvas = new CanvasElement();
+        this.canvas = new CanvasSector();
     }
 
     render() {

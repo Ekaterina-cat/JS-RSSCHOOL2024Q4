@@ -1,11 +1,14 @@
 import OptionsPage from "../components/page/options";
+import Picker from "../components/page/picker";
 
 export class OptionsPageEvent {
     private optionsPage: OptionsPage;
+    picker: Picker;
 
     constructor(optionsPage: OptionsPage) {
         this.optionsPage = optionsPage;
         this.setupEventListeners();
+        this.picker = new Picker();
     }
 
     private setupEventListeners(): void {
@@ -24,13 +27,14 @@ export class OptionsPageEvent {
         });
 
         this.optionsPage.eventEmitter.on('modalOrPicker', () => {
-            if(this.optionsPage.list.checklist().length >= 2) {
-                window.location.hash = 'picker';                
+            const data = this.optionsPage.list.checklist();
+            const sectorCount = data.length;
+            if (sectorCount >= 2) {
+                window.location.hash = 'picker';
             } else {
                 this.optionsPage.container.append(this.optionsPage.modalWin.render());
                 this.optionsPage.modalWin.render().style.display = 'block';
             }
-            return this.optionsPage.list.checklist();
         });
 
         this.optionsPage.eventEmitter.on('pastle', () => {
