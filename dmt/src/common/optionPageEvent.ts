@@ -28,13 +28,13 @@ export class OptionsPageEvent {
 
         this.optionsPage.eventEmitter.on('modalOrPicker', () => {
             const data = this.optionsPage.list.checklist();
-            const sectorCount = data.length;
-            if (sectorCount >= 2) {
-                window.location.hash = 'picker';
+            if(data.length >= 2) {
+                window.location.hash = 'picker';                
             } else {
                 this.optionsPage.container.append(this.optionsPage.modalWin.render());
                 this.optionsPage.modalWin.render().style.display = 'block';
             }
+            return this.optionsPage.list.checklist();
         });
 
         this.optionsPage.eventEmitter.on('pastle', () => {

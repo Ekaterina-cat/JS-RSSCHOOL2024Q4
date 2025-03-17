@@ -30,7 +30,7 @@ class ListManager extends List {
                     itemData[i.className] = i.textContent || '';
                 }
             });
-            if (!checkLength || Object.keys(itemData).length >= 2) {
+            if (!checkLength || Object.keys(itemData).length >= 3) {
                 data.push(itemData);
             }
             console.log(data);
