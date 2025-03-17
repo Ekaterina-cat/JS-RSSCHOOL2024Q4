@@ -1,7 +1,7 @@
 import Button from "../../common/button";
 import EventEmitter from "../../common/eventemitter";
 import ListManager from "../../common/listmanager";
-import ModalWindowPastel from "../../common/modalPastel";
+import ModalWindowPastel from "../../common/modalpastel";
 import ModalWindow from "../../common/modalwindow";
 import { OptionsPageEvent } from "../../common/optionPageEvent";
 import './options.css'
