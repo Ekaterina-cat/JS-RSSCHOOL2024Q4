@@ -9,6 +9,9 @@ class ErrorPages {
         this.container = document.body;
         this.errorMessage = new HTMLElementCreate('p', { class: 'error-message' }, 'Страница не найдена');
         this.errorBtn = new HTMLElementCreate('button', { class: 'error-btn' }, 'Return to the Option page');
+        this.errorBtn.getElement().addEventListener('click', () => {
+           window.location.hash = '';
+        });
     }
 
     render() {

@@ -13,6 +13,11 @@ class ModalWindowPastel extends ModalWindow {
         this.modalBtn2 = new HTMLElementCreate('button', { class: 'modal-btn' }, 'Confirm');
         this.modalBtn.getElement().addEventListener('click', () => {
             this.removeModal();
+            this.handleConfirm();
+        });
+        this.modalBtn2.getElement().addEventListener('click', () => {
+            this.removeModal();
+            this.handleConfirm();
         });
     }
 
@@ -26,6 +31,10 @@ class ModalWindowPastel extends ModalWindow {
     removeModal(): void {
         const modalWin = this.modal.getElement();
         modalWin.remove();
+    }
+    handleConfirm(): void {
+        const textareaElement = this.modalText.getElement() as HTMLTextAreaElement;
+        textareaElement.value = ''
     }
 }
 

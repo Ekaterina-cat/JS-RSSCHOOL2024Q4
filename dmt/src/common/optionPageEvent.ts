@@ -24,8 +24,9 @@ export class OptionsPageEvent {
         });
 
         this.optionsPage.eventEmitter.on('modalOrPicker', () => {
-            this.optionsPage.container.append(this.optionsPage.modalWin.render());
-            this.optionsPage.modalWin.render().style.display = 'block';
+            // this.optionsPage.container.append(this.optionsPage.modalWin.render());
+            // this.optionsPage.modalWin.render().style.display = 'block';
+            window.location.hash = 'picker'
         });
 
         this.optionsPage.eventEmitter.on('pastle', () => {

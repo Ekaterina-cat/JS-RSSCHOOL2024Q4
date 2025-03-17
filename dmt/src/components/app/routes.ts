@@ -31,6 +31,8 @@ class Routes {
                     }
                 }
                 const activeRoute = routes.find(route => route.path === hash);
+                console.log(activeRoute);
+                
                 if (!activeRoute || !activeRoute.component) throw new Error(`Маршрут для ${hash} не найден`);
                 if (this.container) this.container.append(activeRoute.component);
             } catch (error) {
