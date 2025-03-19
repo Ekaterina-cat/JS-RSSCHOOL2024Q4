@@ -12,10 +12,6 @@ class FileHandler {
         a.click();
         document.body.removeChild(a);
     }
-
-    // static loadListFromFile() {
-        
-    // }
 }
 
 export default FileHandler;

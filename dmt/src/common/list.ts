@@ -7,11 +7,13 @@ class List {
         this.list = new HTMLElementCreate('ul', { class: 'list' });
     }
 
-    addListItem(serialNumber: number): void {
+    addListItem(serialNumber: number, inputText: string, inputNumber: string, label:string = `#${serialNumber}`): void {
         const newLi = new HTMLElementCreate('li', { class: 'item' });
-        const newLabel = new HTMLElementCreate('label', { class: 'label', for: `option-${serialNumber}` }, `#${serialNumber}`);
-        const newInputText = new HTMLElementCreate('input', { type: 'text', class: 'input-text', id: `option-${serialNumber}`, placeholder: 'Title', value: '', autocomplete: "off" });
-        const newInputNum = new HTMLElementCreate('input', { type: 'number', class: 'input-number', placeholder: 'Weight', value: '' });
+        const labelValue = label || `#${serialNumber}`;
+        const inputValue = inputText || '';
+        const newLabel = new HTMLElementCreate('label', { class: 'label', for: `option-${serialNumber}` }, labelValue);
+        const newInputText = new HTMLElementCreate('input', { type: 'text', class: 'input-text', id: `option-${serialNumber}`, placeholder: 'Title', value: inputValue, autocomplete: "off" });
+        const newInputNum = new HTMLElementCreate('input', { type: 'number', class: 'input-number', placeholder: 'Weight', value: inputNumber });
         const newBtnDel = new HTMLElementCreate('button', { class: 'btn btn-del' }, 'Delete');
 
         newBtnDel.getElement().addEventListener('click', () => {
