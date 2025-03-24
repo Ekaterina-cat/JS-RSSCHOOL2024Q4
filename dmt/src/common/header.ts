@@ -9,7 +9,7 @@ class HeaderPage {
         this.header = new HTMLElementCreate('header', {class: 'header'});
         this.h1 = new HTMLElementCreate('h1', {class: 'header-title'}, 'Decision Making Tool')
     }
-    render() {
+    public render() {
         this.h1.appendTo(this.header.getElement());
         const headerElement = this.header.getElement();
         document.body.append(headerElement);

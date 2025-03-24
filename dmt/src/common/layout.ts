@@ -13,7 +13,7 @@ class BasicPageLayout {
         this.footerPage = new FooterPage();
     }
 
-    render() {
+    public render() {
         document.body.append(this.headerPage.render());
         document.body.append(this.container);
         setTimeout(() => {           

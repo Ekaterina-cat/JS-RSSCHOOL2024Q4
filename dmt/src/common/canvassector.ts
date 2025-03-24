@@ -7,7 +7,7 @@ class CanvasSector extends CanvasElement {
         this.sectorCount = 0;
     }
 
-    drawSector(radius: number, startAngle: number, endAngle: number, color: string) {
+    private drawSector(radius: number, startAngle: number, endAngle: number, color: string) {
         const centerX = this.canvas.width / 2;
         const centerY = this.canvas.height / 2;
         this.context.beginPath();
@@ -18,7 +18,7 @@ class CanvasSector extends CanvasElement {
         this.context.stroke();
     }
 
-    render() {
+    public render() {
         if (this.sectorCount === 0) {
             return this.canvas;
         }

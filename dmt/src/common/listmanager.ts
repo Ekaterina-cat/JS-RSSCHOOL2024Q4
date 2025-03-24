@@ -1,17 +1,17 @@
 import FileHandler from "./filehandler";
 import List from "./list";
 
-class ListManager extends List {
+export class ListManager extends List {
     constructor() {
         super();
     }
 
-    getInputs() {
+    public getInputs() {
         const data = this.extractData();
         FileHandler.saveListToFile(data);
     }
 
-    checklist() {
+    public checklist() {
         const data = this.extractData(true);
         return data;
     }
@@ -38,5 +38,3 @@ class ListManager extends List {
         return data;
     }
 }
-
-export default ListManager;

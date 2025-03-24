@@ -1,19 +1,7 @@
-import OptionsPage from "../page/options";
-import Picker from "../page/picker";
 import BasicPageLayout from "../../common/layout";
-import { Route } from "../../common/templates/type";
 import ErrorPages from "../page/error";
+import { routes } from "../../common/templates/variables";
 
-const routes: Route[] = [
-    {
-        path: '',
-        component: new OptionsPage().render(),
-    },
-    {
-        path: 'picker',
-        component: new Picker().render(),
-    }
-]
 class Routes {
     container: HTMLElement | null = null;
     errorPage: ErrorPages;

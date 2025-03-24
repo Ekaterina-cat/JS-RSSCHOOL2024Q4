@@ -13,7 +13,7 @@ class CanvasElement {
         }
     }
 
-    drawCircle(radius: number, color: string) {
+    private drawCircle(radius: number, color: string) {
         const centerX = this.canvas.width / 2;
         const centerY = this.canvas.height / 2;
         this.context.beginPath();
@@ -23,7 +23,7 @@ class CanvasElement {
         this.context.stroke();
     }
     
-    getRandomColor(): string {
+    protected getRandomColor(): string {
         const letters = '0123456789ABCDEF';
         let color = '#';
         for (let i = 0; i < 6; i++) {
@@ -32,7 +32,7 @@ class CanvasElement {
         return color;
     }
 
-    render() {
+    public render() {
         const randomColor = this.getRandomColor();
         this.drawCircle(250, randomColor);
         this.drawCircle(25, 'grey');

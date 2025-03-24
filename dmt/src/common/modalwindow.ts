@@ -17,13 +17,13 @@ class ModalWindow {
         });
     }
 
-    render() {
+    public render() {
         const modalWin = this.modal.getElement();
         modalWin.append(this.modalContent.getElement());
         this.modalContent.getElement().append(this.modalText.getElement(), this.modalBtn.getElement());
         return modalWin;
     }
-    removeModal(): void {
+    public removeModal(): void {
         const modalWin = this.modal.getElement();
         modalWin.remove();
     }

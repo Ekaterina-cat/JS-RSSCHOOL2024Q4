@@ -7,7 +7,7 @@ class List {
         this.list = new HTMLElementCreate('ul', { class: 'list' });
     }
 
-    addListItem(serialNumber: number, inputText: string, inputNumber: string, label:string = `#${serialNumber}`): void {
+    public addListItem(serialNumber: number, inputText: string, inputNumber: string, label:string = `#${serialNumber}`): void {
         const newLi = new HTMLElementCreate('li', { class: 'item' });
         const labelValue = label || `#${serialNumber}`;
         const inputValue = inputText || '';
@@ -23,10 +23,10 @@ class List {
         newLi.getElement().append(newLabel.getElement(), newInputText.getElement(), newInputNum.getElement(), newBtnDel.getElement());
         this.list.getElement().append(newLi.getElement());
     }
-    getListElement(): HTMLElement {
+    public getListElement(): HTMLElement {
         return this.list.getElement();
     }
-    clearList(): void {
+    public clearList(): void {
         const ulChild = this.list.getElement();
         while (ulChild.firstChild) {
             ulChild.removeChild(ulChild.firstChild);

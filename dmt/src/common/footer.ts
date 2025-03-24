@@ -6,7 +6,7 @@ class FooterPage {
     constructor() {
         this.footer = new HTMLElementCreate('footer', {class: 'footer'})
     }
-    render() {
+    public render() {
         const footerElement = this.footer.getElement();
         document.body.append(footerElement);
         return footerElement;

@@ -2,7 +2,7 @@ import ModalWindow from "./modalwindow";
 import HTMLElementCreate from "./templates/htmlelement";
 import { modalPastel } from "./templates/variables";
 
-class ModalWindowPastel extends ModalWindow {
+export class ModalWindowPastel extends ModalWindow {
     modalBtn2: HTMLElementCreate;
     constructor() {
         super();
@@ -21,21 +21,19 @@ class ModalWindowPastel extends ModalWindow {
         });
     }
 
-    render() {
+    public render() {
         const modalWin = this.modal.getElement();
         modalWin.append(this.modalContent.getElement());
         this.modalContent.getElement().append(this.modalText.getElement(), this.modalBtn.getElement(), this.modalBtn2.getElement());
         return modalWin;
     }
 
-    removeModal(): void {
+    public removeModal(): void {
         const modalWin = this.modal.getElement();
         modalWin.remove();
     }
-    handleConfirm(): void {
+    private handleConfirm(): void {
         const textareaElement = this.modalText.getElement() as HTMLTextAreaElement;
         textareaElement.value = ''
     }
 }
-
-export default ModalWindowPastel;

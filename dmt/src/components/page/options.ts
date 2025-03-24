@@ -1,7 +1,7 @@
-import Button from "../../common/button";
+import { ButttonEvent } from "../../common/buttonevent";
 import EventEmitter from "../../common/eventemitter";
-import ListManager from "../../common/listmanager";
-import ModalWindowPastel from "../../common/modalpastel";
+import { ListManager } from "../../common/listmanager";
+import { ModalWindowPastel } from "../../common/modalpastel";
 import ModalWindow from "../../common/modalwindow";
 import { OptionsPageEvent } from "../../common/optionPageEvent";
 import './options.css'
@@ -9,7 +9,7 @@ import './options.css'
 class OptionsPage{
     container: HTMLElement;
     list: ListManager;
-    btnGroup: Button;
+    btnGroup: ButttonEvent;
     eventEmitter: EventEmitter;
     modalWin: ModalWindow;
     modalPastel: ModalWindowPastel;
@@ -20,14 +20,14 @@ class OptionsPage{
         this.container.className = 'section-option';
         this.list = new ListManager();
         this.eventEmitter = new EventEmitter();
-        this.btnGroup = new Button(this.eventEmitter);
+        this.btnGroup = new ButttonEvent(this.eventEmitter);
         this.modalWin = new ModalWindow();
         this.modalPastel = new ModalWindowPastel();
         
         this.eventManager = new OptionsPageEvent(this);
     }
 
-    render(): HTMLElement {
+    public render(): HTMLElement {
         this.container.append(this.list.getListElement(), ...this.btnGroup.getElement());
         return this.container;
     }

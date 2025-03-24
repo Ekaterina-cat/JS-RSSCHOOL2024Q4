@@ -29,7 +29,7 @@ class Picker {
         this.canvas = new CanvasElement();
     }
 
-    render() {
+    public render() {
         this.label.getElement().append(this.textTime.getElement(), this.inputTime.getElement())
         this.container.append(this.btnRepeat.getElement(), this.btnSound.getElement(), this.label.getElement(), this.btnPlay.getElement(), this.strChoice.getElement(), this.canvas.render());
         return this.container;
