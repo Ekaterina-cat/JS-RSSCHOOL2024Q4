@@ -8,7 +8,7 @@ class EventEmitter {
         this.events[event].push(listener);
     }
 
-    public emit(event: string, ...args: any[]) {
+    public emit(event: string, ...args: unknown[]) {
         if(this.events[event]) {
             this.events[event].forEach(listener => listener(...args))
         }
