@@ -1,5 +1,6 @@
 import CreatePathSwitchButtons from '../components/buttonpath';
 import CreateHTMLElement from '../core/htmlelement';
+import './pages.css';
 
 class CreateWinners {
   container: CreateHTMLElement;
