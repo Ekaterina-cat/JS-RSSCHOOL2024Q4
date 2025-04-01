@@ -1,4 +1,4 @@
-import CreateGarage from "./pages/garage";
+import CreateGarage from './pages/garage';
 
 class App {
   container: CreateGarage;

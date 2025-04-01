@@ -1,18 +1,18 @@
 class EventEmitter {
-    private events: { [key: string]: Function[] } = {};
-    
-    public on(event: string, listener: Function) {
-        if (!this.events[event]) {
-            this.events[event] = [];
-        }
-        this.events[event].push(listener);
-    }
+  private events: { [key: string]: Function[] } = {};
 
-    public emit(event: string, ...args: unknown[]) {
-        if(this.events[event]) {
-            this.events[event].forEach(listener => listener(...args))
-        }
+  public on(event: string, listener: Function) {
+    if (!this.events[event]) {
+      this.events[event] = [];
     }
+    this.events[event].push(listener);
+  }
+
+  public emit(event: string, ...args: unknown[]) {
+    if (this.events[event]) {
+      this.events[event].forEach((listener) => listener(...args));
+    }
+  }
 }
 
 export default EventEmitter;
