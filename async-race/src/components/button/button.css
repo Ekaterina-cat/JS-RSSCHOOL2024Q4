@@ -1,10 +1,12 @@
 .btns-paths,
-.btns-actions {
+.btns-actions,
+.btn-nav {
     display: flex;
     gap: 2rem;
 }
 .btn-path,
-.btn-action {
+.btn-action,
+.btn-nav {
     background-color: #2E8B57;
     border: 0.125rem solid #3CB371;
     color: white;
@@ -21,7 +23,8 @@
     font-weight: bold;
 }
 .btn-path:hover,
-.btn-action:hover {
+.btn-action:hover,
+.btn-nav:hover {
     box-shadow: 0 0.125rem #205F3E;
     transform: translateY(0.125rem);
 }

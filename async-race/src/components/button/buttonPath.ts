@@ -12,7 +12,7 @@ class CreatePathSwitchButtons {
       window.location.hash = '';
     });
     this.btnWinners.getElement().addEventListener('click', () => {
-      window.location.hash = 'winners'
+      window.location.hash = 'winners';
     });
   }
   render() {

@@ -1,4 +1,4 @@
-import CreatePathSwitchButtons from '../components/button/buttonpath';
+import CreatePathSwitchButtons from '../components/button/buttonPath';
 import CreateHTMLElement from '../core/htmlelement';
 import './pages.css';
 

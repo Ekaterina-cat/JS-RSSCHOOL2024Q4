@@ -1,0 +1,39 @@
+.containerCar {
+    width: 10rem;
+    height: 7rem;
+    display: grid;
+    grid-template-areas:
+    "A B C"
+    "D E E";
+    gap: 0.2rem;
+    align-items: center;
+}
+.btn-select {
+    grid-area: A;
+    width: 7rem;
+    height: 1.5rem;
+}
+.btn-remove {
+    grid-area: B;
+    width: 7rem;
+    height: 1.5rem;
+}
+.name-car {
+    grid-area: C;
+    margin: 0;
+}
+.btn-start {
+    grid-area: D;
+    width: 4rem;
+    justify-self: end;
+}
+.btn-stop {
+    grid-area: E;
+    width: 4rem;
+}
+.car__image {
+    width: 7rem;
+}
+.car__image path {
+    fill: red;
+}

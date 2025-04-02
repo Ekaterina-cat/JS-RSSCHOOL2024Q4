@@ -2,8 +2,8 @@ import Routes from './core/router';
 
 class App {
   route = new Routes();
-    start() {
-      document.body.append(this.route.container!)
-    }
+  start() {
+    document.body.append(this.route.container!);
+  }
 }
 export default App;

@@ -4,7 +4,9 @@
 }
 .title-cars,
 .btn-create,
-.btn-update {
+.btn-update,
+.btn-start,
+.btn-stop {
     border: 1px solid #2E8B57;
     border-radius: 3px;
     padding: 8px;
@@ -16,12 +18,16 @@
     color: black;
 }
 .btn-create,
-.btn-update {
+.btn-update,
+.btn-start,
+.btn-stop {
     color: #2E8B57;
     transition: .7s;
 }
 .btn-create:hover,
-.btn-update:hover {
+.btn-update:hover,
+.btn-start:hover,
+.btn-stop:hover {
     cursor: pointer;
     background-color: #2E8B57;
     color: white;
@@ -31,7 +37,9 @@
     outline: none;
 }
 .btn-create:active,
-.btn-update:active {
+.btn-update:active,
+.btn-start:active,
+.btn-stop:active {
     background-color: #F0F8F5;
 }
 .input-color {
