@@ -1,5 +1,5 @@
-import CreateHTMLElement from '../core/htmlelement';
-import './style/actionsinput.css';
+import CreateHTMLElement from '../../core/htmlelement';
+import './actionsinput.css';
 
 class CarsForm {
   inputCreate;

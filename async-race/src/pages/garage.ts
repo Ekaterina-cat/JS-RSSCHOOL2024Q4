@@ -1,6 +1,6 @@
-import { CreateCars, UpdateCars } from '../components/actionsoncars';
-import CreateActionButtons from '../components/buttonaction';
-import CreatePathSwitchButtons from '../components/buttonpath';
+import CreateActionButtons from '../components/button/buttonaction';
+import CreatePathSwitchButtons from '../components/button/buttonpath';
+import { CreateCars, UpdateCars } from '../components/input/actionsoncars';
 import CreateHTMLElement from '../core/htmlelement';
 import './pages.css';
 
