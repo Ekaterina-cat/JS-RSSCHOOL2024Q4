@@ -12,17 +12,17 @@ class CreateGarage {
   btnAction: CreateActionButtons;
 
   constructor() {
-    this.container = new CreateHTMLElement('main', { class: 'main' });
+    this.container = new CreateHTMLElement('section', { class: 'section' });
     this.btnPath = new CreatePathSwitchButtons();
     this.createMashine = new CreateCars();
     this.updateMachine = new UpdateCars();
     this.btnAction = new CreateActionButtons();
   }
-  render() {
+  render(): HTMLElement {
     this.container
       .getElement()
       .append(this.btnPath.render(), this.createMashine.render(), this.updateMachine.render(), this.btnAction.render());
-    document.body.append(this.container.getElement());
+    return this.container.getElement();
   }
 }
 export default CreateGarage;

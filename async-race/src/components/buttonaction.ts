@@ -1,5 +1,5 @@
 import CreateHTMLElement from '../core/htmlelement';
-import './button.css';
+import './style/button.css';
 
 class CreateActionButtons {
   btnRace: CreateHTMLElement;

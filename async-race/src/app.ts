@@ -1,12 +1,9 @@
-import CreateGarage from './pages/garage';
+import Routes from './core/router';
 
 class App {
-  container: CreateGarage;
-  constructor() {
-    this.container = new CreateGarage();
-  }
-  start() {
-    return this.container.render();
-  }
+  route = new Routes();
+    start() {
+      document.body.append(this.route.container!)
+    }
 }
 export default App;
