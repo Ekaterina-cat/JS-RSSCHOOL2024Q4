@@ -1,23 +1,21 @@
 import CreateHTMLElement from '../../core/htmlelement';
-import './actionsinput.css';
+import './actionsInput.css';
 
 class CarsForm {
-  inputCreate;
-  inputColorCreate;
+  inputCreate= new CreateHTMLElement('input', { class: 'title-cars', type: 'text' });
+  inputColorCreate = new CreateHTMLElement('input', { class: 'input-color', type: 'color' });
+  container = new CreateHTMLElement('div', { class: 'action-for-cars' });
   btnCreate;
 
   constructor(buttonText: string, buttonClass: string) {
-    this.inputCreate = new CreateHTMLElement('input', { class: 'title-cars', type: 'text' });
-    this.inputColorCreate = new CreateHTMLElement('input', { class: 'input-color', type: 'color' });
     this.btnCreate = new CreateHTMLElement('button', { class: buttonClass }, buttonText);
   }
-
-  render() {
-    const container = new CreateHTMLElement('div', { class: 'action-for-cars' });
-    container
+  
+  render(): HTMLElement {
+    this.container
       .getElement()
       .append(this.inputCreate.getElement(), this.inputColorCreate.getElement(), this.btnCreate.getElement());
-    return container.getElement();
+    return this.container.getElement();
   }
 }
 

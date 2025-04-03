@@ -7,24 +7,16 @@ import CreateHTMLElement from '../core/htmlelement';
 import './pages.css';
 
 class CreateGarage {
-  container: CreateHTMLElement;
-  btnPath: CreatePathSwitchButtons;
-  createMashine: CreateCars;
-  updateMachine: UpdateCars;
-  btnAction: CreateActionButtons;
-  containerGarage: CreateContainerGarage;
-  btnNav: CreateButtonsNav;
+  container = new CreateHTMLElement('section', { class: 'section' });
+  btnPath = new CreatePathSwitchButtons();
+  createMashine = new CreateCars();
+  updateMachine = new UpdateCars();
+  btnAction = new CreateActionButtons();
+  containerGarage = new CreateContainerGarage(1, 2);
+  btnNav= new CreateButtonsNav();
 
-  constructor() {
-    this.container = new CreateHTMLElement('section', { class: 'section' });
-    this.btnPath = new CreatePathSwitchButtons();
-    this.createMashine = new CreateCars();
-    this.updateMachine = new UpdateCars();
-    this.containerGarage = new CreateContainerGarage(1, 2);
-    this.btnAction = new CreateActionButtons();
-
-    this.btnNav = new CreateButtonsNav();
-  }
+  constructor() {}
+  
   render(): HTMLElement {
     this.container
       .getElement()

@@ -3,13 +3,11 @@ import CreateHTMLElement from '../core/htmlelement';
 import './pages.css';
 
 class CreateWinners {
-  container: CreateHTMLElement;
-  btnPath: CreatePathSwitchButtons;
+  container = new CreateHTMLElement('section', { class: 'section' });
+  btnPath = new CreatePathSwitchButtons();
 
-  constructor() {
-    this.container = new CreateHTMLElement('section', { class: 'section' });
-    this.btnPath = new CreatePathSwitchButtons();
-  }
+  constructor() {}
+  
   render(): HTMLElement {
     this.container.getElement().append(this.btnPath.render());
     return this.container.getElement();
