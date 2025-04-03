@@ -1,6 +1,6 @@
 import CreateHTMLElement from '../../core/htmlelement';
 import { dataForCarSvg } from '../varitable';
-import './styleContainerCars.css'
+import './styleContainerCars.css';
 
 class CreateContainerCar {
   btnSelect = new CreateHTMLElement('button', { class: 'btn-select' }, 'SELECT');

@@ -13,10 +13,10 @@ class CreateGarage {
   updateMachine = new UpdateCars();
   btnAction = new CreateActionButtons();
   containerGarage = new CreateContainerGarage(1, 2);
-  btnNav= new CreateButtonsNav();
+  btnNav = new CreateButtonsNav();
 
   constructor() {}
-  
+
   render(): HTMLElement {
     this.container
       .getElement()

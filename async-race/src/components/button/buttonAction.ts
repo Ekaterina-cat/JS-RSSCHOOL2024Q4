@@ -10,7 +10,9 @@ class CreateActionButtons {
   constructor() {}
 
   render(): HTMLElement {
-    this.container.getElement().append(this.btnRace.getElement(), this.btnReset.getElement(), this.btnGenerate.getElement());
+    this.container
+      .getElement()
+      .append(this.btnRace.getElement(), this.btnReset.getElement(), this.btnGenerate.getElement());
     return this.container.getElement();
   }
 }

@@ -7,7 +7,7 @@ class CreateWinners {
   btnPath = new CreatePathSwitchButtons();
 
   constructor() {}
-  
+
   render(): HTMLElement {
     this.container.getElement().append(this.btnPath.render());
     return this.container.getElement();
