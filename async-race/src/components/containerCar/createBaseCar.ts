@@ -5,7 +5,7 @@ class CreateBaseCar {
   containerCar: CreateHTMLElement;
 
   constructor() {
-    this.containerCar = new CreateHTMLElement('div', { class: 'garage-container' });
+    this.containerCar = new CreateHTMLElement('div', { class: 'cars-container' });
   }
 
   public async getCarsGarage(): Promise<HTMLElement> {

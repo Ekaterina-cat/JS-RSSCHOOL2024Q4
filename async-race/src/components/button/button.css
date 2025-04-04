@@ -6,7 +6,9 @@
 }
 .btn-path,
 .btn-action,
-.btn-nav {
+.btn-nav,
+.btn-select,
+.btn-remove {
     background-color: #2E8B57;
     border: 0.125rem solid #3CB371;
     color: white;
@@ -24,7 +26,9 @@
 }
 .btn-path:hover,
 .btn-action:hover,
-.btn-nav:hover {
+.btn-nav:hover,
+.btn-select:hover,
+.btn-remove:hover {
     box-shadow: 0 0.125rem #205F3E;
     transform: translateY(0.125rem);
 }
