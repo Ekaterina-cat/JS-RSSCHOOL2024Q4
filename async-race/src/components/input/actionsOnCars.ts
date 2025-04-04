@@ -3,7 +3,7 @@ import CreateHTMLElement from '../../core/htmlelement';
 import './actionsInput.css';
 
 export class CarsForm {
-  inputCreate = new CreateHTMLElement('input', { class: 'title-cars', type: 'text'});
+  inputCreate = new CreateHTMLElement('input', { class: 'title-cars', type: 'text' });
   inputColorCreate = new CreateHTMLElement('input', { class: 'input-color', type: 'color' });
   container = new CreateHTMLElement('div', { class: 'action-for-cars' });
   btnCreate;

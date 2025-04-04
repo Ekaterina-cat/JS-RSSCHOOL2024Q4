@@ -63,7 +63,7 @@ export const dataForCarSvg = `
 export const routes: Route[] = [
   {
     path: '',
-    component: new CreateGarage().render(),
+    component: await new CreateGarage().render(),
   },
   {
     path: 'winners',

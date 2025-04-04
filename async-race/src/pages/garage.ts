@@ -17,18 +17,24 @@ class CreateGarage {
 
   constructor() {}
 
-  render(): HTMLElement {
-    this.container
-      .getElement()
-      .append(
-        this.btnPath.render(),
-        this.createMashine.render(),
-        this.updateMachine.render(),
-        this.btnAction.render(),
-        this.containerGarage.render(),
-        this.btnNav.render()
-      );
-    return this.container.getElement();
+  async render(): Promise<HTMLElement> {
+    const mainContainerPage = this.container.getElement();
+    while (mainContainerPage.firstChild) {
+      mainContainerPage.removeChild(mainContainerPage.firstChild);
+  }
+    const elementsPage = await Promise.all([
+      this.btnPath.render(),
+      this.createMashine.render(),
+      this.updateMachine.render(),
+      this.btnAction.render(),
+      this.containerGarage.render(),
+      this.btnNav.render(),
+    ]);
+    elementsPage.forEach((elemHTML) => {
+      mainContainerPage.append(elemHTML);
+    });
+
+    return mainContainerPage;
   }
 }
 export default CreateGarage;

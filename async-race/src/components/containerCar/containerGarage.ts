@@ -1,12 +1,12 @@
 import EventEmitter from '../../core/eventemitter';
 import CreateHTMLElement from '../../core/htmlelement';
 import { GaragePageEvent } from './eventGarage';
-import CreateContainerCar from './containerCars';
+import CreateBaseCar from './createBaseCar';
 
 class CreateContainerGarage {
   titleContainer: CreateHTMLElement;
   namePage: CreateHTMLElement;
-  containerCar = new CreateContainerCar;
+  containerCar = new CreateBaseCar();
   container = new CreateHTMLElement('section', { class: 'containerGarage' });
   eventEmitter = new EventEmitter();
   eventManager: GaragePageEvent;
@@ -17,10 +17,10 @@ class CreateContainerGarage {
     this.eventManager = new GaragePageEvent(this);
   }
 
-  render(): HTMLElement {
-    this.container
-      .getElement()
-      .append(this.titleContainer.getElement(), this.namePage.getElement(), this.containerCar.render());
+  async render(): Promise<HTMLElement> {
+    this.container.getElement().append(this.titleContainer.getElement(), this.namePage.getElement());
+    const carsContainer = await this.containerCar.getCarsGarage();
+    this.container.getElement().append(carsContainer);
     return this.container.getElement();
   }
 }
