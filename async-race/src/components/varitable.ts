@@ -60,6 +60,24 @@ export const dataForCarSvg = `
   </g>
   </svg>`;
 
+export const dataForFlag = `
+  <svg class="flag__image" width="60" height="60" xmlns="http://www.w3.org/2000/svg">
+    <rect x="5" y="5" width="2.5" height="50" fill="gray" /> 
+    <rect x="7.5" y="5" width="50" height="25" fill="white" /> 
+    <rect x="7.5" y="5" width="8.33" height="6.25" fill="black" />
+    <rect x="15.83" y="11.25" width="8.33" height="6.25" fill="black" />
+    <rect x="24.16" y="5" width="8.33" height="6.25" fill="black" />
+    <rect x="32.49" y="11.25" width="8.33" height="6.25" fill="black" />
+    <rect x="40.82" y="5" width="8.33" height="6.25" fill="black" />
+    <rect x="49.15" y="11.25" width="8.33" height="6.25" fill="black" />
+    <rect x="7.5" y="17.5" width="8.33" height="6.25" fill="black" />
+    <rect x="15.83" y="23.75" width="8.33" height="6.25" fill="black" />
+    <rect x="24.16" y="17.5" width="8.33" height="6.25" fill="black" />
+    <rect x="32.49" y="23.75" width="8.33" height="6.25" fill="black" />
+    <rect x="40.82" y="17.5" width="8.33" height="6.25" fill="black" />
+    <rect x="49.15" y="23.75" width="8.33" height="6.25" fill="black" />
+  </svg>`
+
 export const routes: Route[] = [
   {
     path: '',

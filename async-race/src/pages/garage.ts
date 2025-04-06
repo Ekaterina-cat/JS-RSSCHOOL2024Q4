@@ -21,7 +21,7 @@ class CreateGarage {
     const mainContainerPage = this.container.getElement();
     while (mainContainerPage.firstChild) {
       mainContainerPage.removeChild(mainContainerPage.firstChild);
-  }
+    }
     const elementsPage = await Promise.all([
       this.btnPath.render(),
       this.createMashine.render(),

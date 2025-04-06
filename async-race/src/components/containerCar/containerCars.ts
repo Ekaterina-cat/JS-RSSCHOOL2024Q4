@@ -1,5 +1,5 @@
 import CreateHTMLElement from '../../core/htmlelement';
-import { dataForCarSvg } from '../varitable';
+import { dataForCarSvg, dataForFlag } from '../varitable';
 import './styleContainerCars.css';
 
 class CreateContainerCar {
@@ -9,14 +9,16 @@ class CreateContainerCar {
   btnStart = new CreateHTMLElement('button', { class: 'btn-start' }, 'START');
   btnStop = new CreateHTMLElement('button', { class: 'btn-stop' }, 'STOP');
   container = new CreateHTMLElement('div', { class: 'containerCar' });
+  line = new CreateHTMLElement('div', { class: 'line' });
   carSvg: HTMLElement;
+  flagSvg : HTMLElement;
 
   constructor(nameCar: string, colorCar: string) {
     this.titleCar = new CreateHTMLElement('h4', { class: 'name-car' }, nameCar);
     const parser = new DOMParser();
-    const svgElement = parser.parseFromString(dataForCarSvg, 'image/svg+xml').documentElement;
-    this.carSvg = svgElement;
+    this.carSvg = parser.parseFromString(dataForCarSvg, 'image/svg+xml').documentElement;
     this.carSvg.style.fill = colorCar;
+    this.flagSvg = parser.parseFromString(dataForFlag, 'image/svg+xml').documentElement;
   }
   render(): HTMLElement {
     this.container
@@ -27,7 +29,9 @@ class CreateContainerCar {
         this.titleCar.getElement(),
         this.btnStart.getElement(),
         this.btnStop.getElement(),
-        this.carSvg
+        this.carSvg,
+        this.line.getElement(),
+        this.flagSvg
       );
     return this.container.getElement();
   }

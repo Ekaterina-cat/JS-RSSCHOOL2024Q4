@@ -17,6 +17,7 @@
     "D E E";
     gap: 0.2rem;
     align-items: center;
+    position: relative;
 }
 .btn-select {
     grid-area: A;
@@ -58,4 +59,15 @@
 }
 .car__image {
     width: 7rem;
+}
+.line {
+    border-top: 2px dotted #000;
+    width: 100%;
+    position: absolute;
+    bottom: -0.5rem;
+}
+.flag__image {
+    position: absolute;
+    bottom: -0.7rem;
+    right: 0;
 }
