@@ -11,7 +11,7 @@ class CreateContainerCar {
   container = new CreateHTMLElement('div', { class: 'containerCar' });
   line = new CreateHTMLElement('div', { class: 'line' });
   carSvg: HTMLElement;
-  flagSvg : HTMLElement;
+  flagSvg: HTMLElement;
 
   constructor(nameCar: string, colorCar: string) {
     this.titleCar = new CreateHTMLElement('h4', { class: 'name-car' }, nameCar);

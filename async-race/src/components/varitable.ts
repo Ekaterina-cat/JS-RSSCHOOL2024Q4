@@ -76,7 +76,7 @@ export const dataForFlag = `
     <rect x="32.49" y="23.75" width="8.33" height="6.25" fill="black" />
     <rect x="40.82" y="17.5" width="8.33" height="6.25" fill="black" />
     <rect x="49.15" y="23.75" width="8.33" height="6.25" fill="black" />
-  </svg>`
+  </svg>`;
 
 export const routes: Route[] = [
   {

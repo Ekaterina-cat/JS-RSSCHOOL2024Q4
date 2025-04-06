@@ -1,8 +1,9 @@
+import { CreateCars } from '../components/button/btnCreateCar';
+import { UpdateCars } from '../components/button/btnUpdateCars';
 import CreateActionButtons from '../components/button/buttonAction';
 import CreateButtonsNav from '../components/button/buttonNav';
 import CreatePathSwitchButtons from '../components/button/buttonPath';
 import CreateContainerGarage from '../components/containerCar/containerGarage';
-import { CreateCars, UpdateCars } from '../components/input/actionsOnCars';
 import CreateHTMLElement from '../core/htmlelement';
 import './pages.css';
 
