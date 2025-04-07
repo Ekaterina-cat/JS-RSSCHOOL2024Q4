@@ -16,7 +16,7 @@ class CreateBaseCar {
         return this.containerCar.getElement();
       }
       data.forEach((carData) => {
-        const car = this.createCarElement(carData.name, carData.color);
+        const car = this.createCarElement(carData.name, carData.color, carData.id);
         this.containerCar.getElement().append(car);
       });
     } catch (error) {
@@ -25,8 +25,8 @@ class CreateBaseCar {
     return this.containerCar.getElement();
   }
 
-  createCarElement(name: string, color: string): HTMLElement {
-    const car = new CreateContainerCar(name, color);
+  createCarElement(name: string, color: string, idCar: number): HTMLElement {
+    const car = new CreateContainerCar(name, color, idCar);
     return car.render();
   }
 }

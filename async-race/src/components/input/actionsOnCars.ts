@@ -10,7 +10,7 @@ export class CarsForm {
   container = new CreateHTMLElement('div', { class: 'action-for-cars' });
   btnCreate;
   eventEmitter = new EventEmitter();
-  cars: CarInfo[] = [];;
+  cars: CarInfo[] = [];
 
   constructor(buttonText: string, buttonClass: string) {
     this.btnCreate = new CreateHTMLElement('button', { class: buttonClass }, buttonText);
@@ -30,7 +30,7 @@ export class CarsForm {
 
         this.eventEmitter.emit('addNewCar', [newCar]);
       } catch (error) {
-        console.error('Ошибка при создании машины:', error);
+        console.error('Error creating machine:', error);
       }
     });
   }

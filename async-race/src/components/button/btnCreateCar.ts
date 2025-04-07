@@ -19,7 +19,7 @@ export class CreateCars extends CarsForm {
     try {
       const container = await this.createBaseCar.getCarsGarage();
       car.forEach((carData) => {
-        const carElement = this.createCarElement(carData.name, carData.color);
+        const carElement = this.createCarElement(carData.name, carData.color, carData.id);
         container.append(carElement);
       });
     } catch (error) {
@@ -27,8 +27,8 @@ export class CreateCars extends CarsForm {
     }
   }
 
-  createCarElement(name: string, color: string): HTMLElement {
-    const car = new CreateContainerCar(name, color);
+  createCarElement(name: string, color: string, idCar: number): HTMLElement {
+    const car = new CreateContainerCar(name, color, idCar);
     return car.render();
   }
 }
