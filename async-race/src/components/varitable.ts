@@ -78,13 +78,15 @@ export const dataForFlag = `
     <rect x="49.15" y="23.75" width="8.33" height="6.25" fill="black" />
   </svg>`;
 
-export const routes: Route[] = [
-  {
-    path: '',
-    component: await new CreateGarage().render(),
-  },
-  {
-    path: 'winners',
-    component: new CreateWinners().render(),
-  },
-];
+export async function fetchRoutes(): Promise<Route[]> {
+  return [
+    {
+      path: '',
+      component: await new CreateGarage().render(),
+    },
+    {
+      path: 'winners',
+      component: new CreateWinners().render(),
+    },
+  ];
+}
