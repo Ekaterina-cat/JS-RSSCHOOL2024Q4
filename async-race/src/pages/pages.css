@@ -1,5 +1,6 @@
 .section {
-    margin: 1rem;
+    margin: 1rem auto;
+    width: 95vw;
     display: flex;
     flex-direction: column;
     gap: 2rem;
