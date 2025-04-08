@@ -8,3 +8,8 @@ export interface CarInfo {
   color: string;
   id: number;
 }
+
+export interface CarState {
+  velocity: number;
+  distance: number;
+}

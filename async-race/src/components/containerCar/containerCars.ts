@@ -1,5 +1,6 @@
 import CreateHTMLElement from '../../core/htmlelement';
 import RemoveCar from '../button/btnRemoveCar';
+import StartCar from '../button/btnStartCar';
 import { dataForCarSvg, dataForFlag } from '../varitable';
 import './styleContainerCars.css';
 
@@ -7,7 +8,7 @@ class CreateContainerCar {
   btnSelect = new CreateHTMLElement('button', { class: 'btn-select' }, 'SELECT');
   btnRemove: RemoveCar;
   titleCar: CreateHTMLElement;
-  btnStart = new CreateHTMLElement('button', { class: 'btn-start' }, 'START');
+  btnStart = new StartCar;
   btnStop = new CreateHTMLElement('button', { class: 'btn-stop' }, 'STOP');
   container: CreateHTMLElement;
   line = new CreateHTMLElement('div', { class: 'line' });

@@ -13,7 +13,7 @@ class CreateGarage {
   createMashine = new CreateCars();
   updateMachine = new UpdateCars();
   btnAction = new CreateActionButtons();
-  containerGarage = new CreateContainerGarage(1, 2);
+  containerGarage = new CreateContainerGarage(1, 1);
   btnNav = new CreateButtonsNav();
 
   constructor() {}
