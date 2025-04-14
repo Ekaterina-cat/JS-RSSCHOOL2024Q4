@@ -1,3 +1,9 @@
+:root {
+  --color-frame: #FF00FF;
+  --color-gradient: linear-gradient(45deg, #FF00FF, #FF0000, #FFFF00, #00FFFF, #0000FF);
+  --color-gradient-inversion: linear-gradient(45deg, #0000FF, #00FFFF, #FFFF00, #FF0000, #FF00FF);
+  --font: 'Courier New', Courier, monospace;
+}
 html{
   box-sizing: border-box;
   scroll-behavior: smooth;

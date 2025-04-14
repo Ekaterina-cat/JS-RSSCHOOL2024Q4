@@ -6,7 +6,7 @@
     gap: 1rem;
     width: 40vw;
     padding: 1rem;
-    border: 2px solid #FF00FF;
+    border: 2px solid var(--color-frame);
 }
 .input {
     width: 100%;
@@ -14,13 +14,14 @@
 .text_legend{
     font-size: 2rem;
     font-weight: bold;
-    background: linear-gradient(45deg, #FF00FF, #FF0000, #FFFF00, #00FFFF, #0000FF);
+    font-family: var(--font);
+    background: var(--color-gradient);
     background-clip: text;
     -webkit-text-fill-color: transparent;
 }
 .fields-group {
     width: 100%;
-    border: 2px solid #FF00FF;
+    border: 2px solid var(--color-frame);
 }
 .fields-group .block_enter:first-of-type {
     margin-bottom: 1rem;
@@ -33,7 +34,8 @@
     width: 10rem;
     font-size: 1.5rem;
     font-weight: bold;
-    background: linear-gradient(45deg, #0000FF, #00FFFF, #FFFF00, #FF0000, #FF00FF);
+    font-family: var(--font);
+    background: var(--color-gradient-inversion);
     background-clip: text;
     -webkit-text-fill-color: transparent;
 }
@@ -45,15 +47,15 @@
     text-decoration: none;
     color: #2C2C2C;
     font-weight: bold;
-    background: linear-gradient(45deg, #FF00FF, #FF0000, #FFFF00, #00FFFF, #0000FF);
-    box-shadow: 0 5px 0 #FF00FF;
+    background: var(--color-gradient);
+    box-shadow: 0 5px 0 var(--color-frame);
     cursor: pointer;
     transition: all 0.3s ease;
 }
 .btn:hover {
     transform: translateY(5px);
     box-shadow: none;
-    background: linear-gradient(45deg, #0000FF, #00FFFF, #FFFF00, #FF0000, #FF00FF);
+    background: var(--color-gradient-inversion);
 }
 .btn_login.disabled {
     color: rgba(44, 44, 44, 0.7);

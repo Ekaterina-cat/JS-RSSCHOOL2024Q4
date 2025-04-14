@@ -9,15 +9,50 @@
 .footer_chat {
     height: 4rem;
     display: flex;
-    border: 2px solid #FF00FF;
+    border: 2px solid var(--color-frame);
     justify-content: space-around;
     align-items: center;
     border-radius: .8rem;
 }
 .header_chat_content {
-    width: 70%;
+    width: 60%;
     display: flex;
-    gap: 40%;
+    gap: 35%;
+}
+.header_chat_username {
+    font-size: 1.5rem;
+    font-weight: bold;
+    font-family: var(--font);
+    background: var(--color-gradient);
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+.header_chat_title {
+    font-size: 1.5rem;
+    font-weight: bold;
+    font-family: var(--font);
+    background: var(--color-gradient);
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+.btn {
+    width: 7rem;
+    height: 2.5rem;
+    border: none;
+    border-radius: 0.8rem;
+    text-decoration: none;
+    color: #2C2C2C;
+    font-weight: bold;
+    font-family: var(--font);
+    background: var(--color-gradient);
+    box-shadow: 0 5px 0 #FF00FF;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+.btn:hover {
+    transform: translateY(5px);
+    box-shadow: none;
+    background: var(--color-gradient-inversion);
 }
 .content_chat {
     display: flex;
@@ -27,7 +62,7 @@
 .container_message {
     width: 50vw;
     height: 60vh;
-    border: 2px solid #FF00FF;
+    border: 2px solid var(--color-frame);
     border-radius: .8rem;
 }
 .container_contact {
@@ -37,6 +72,22 @@
 }
 .name_developer {
     text-decoration: none;
+    font-family: var(--font);
+    font-weight: bold;
+    font-size: 1.5rem;
+    background: var(--color-gradient);
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    cursor: pointer;
+    transition: all .5s ease;
+}
+.name_developer:hover {
+    background: var(--color-gradient-inversion);
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+.year_creation {
+    font-family: var(--font);
 }
 .input_search {
     margin-top: .5rem;
