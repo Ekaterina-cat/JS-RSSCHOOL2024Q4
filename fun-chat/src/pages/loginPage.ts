@@ -1,5 +1,6 @@
 import CreateButtonInfo from '../components/buttons/buttonInfo';
 import CreateButtonForLogin from '../components/buttons/buttonLogin';
+import CreateModalWindow from '../components/createModalWindow';
 import FormInputHandler from '../components/inputs/checkValueValidation';
 import CreateInputForName from '../components/inputs/inputForName';
 import CreateInputForPassword from '../components/inputs/inputForPassword';
@@ -16,8 +17,14 @@ class CreateFormLogin {
   containerForEnterPassword = new CreateInputForPassword().render();
   btnLogin = new CreateButtonForLogin().render();
   btnInfo = new CreateButtonInfo().render();
+  modalWin = new CreateModalWindow().render();
 
-  constructor() {}
+  constructor() {
+    this.btnInfo.addEventListener('click', () => {
+        this.modalWin.style.display = 'block';
+        document.body.style.overflow = 'hidden';
+      });
+  }
   formInputHandler: FormInputHandler | null = null;
 
   render() {
@@ -25,7 +32,7 @@ class CreateFormLogin {
       .getElement()
       .append(this.elemLegend.getElement(), this.containerForEnterName, this.containerForEnterPassword);
     this.containerForm.getElement().append(this.elemFieldste.getElement(), this.btnLogin, this.btnInfo);
-    this.container.getElement().append(this.containerForm.getElement());
+    this.container.getElement().append(this.containerForm.getElement(), this.modalWin);
     this.formInputHandler = new FormInputHandler(
       this.containerForEnterName,
       this.containerForEnterPassword,
