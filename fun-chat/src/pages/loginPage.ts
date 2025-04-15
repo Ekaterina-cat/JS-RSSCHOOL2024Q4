@@ -1,5 +1,6 @@
 import CreateButtonInfo from "../components/buttons/buttonInfo";
 import CreateButtonForLogin from "../components/buttons/buttonLogin";
+import FormInputHandler from "../components/inputs/checkValueValidation";
 import CreateInputForName from "../components/inputs/inputForName";
 import CreateInputForPassword from "../components/inputs/inputForPassword";
 import CreateHTMLElement from "../core/createHTMLElements";
@@ -17,12 +18,19 @@ class CreateFormLogin {
     btnInfo = new CreateButtonInfo().render();
 
     constructor() {}
+    formInputHandler: FormInputHandler | null = null;
 
     render() {
-        this.elemFieldste.getElement().append(this.elemLegend.getElement(), this.containerForEnterName, this.containerForEnterPassword)
-        this.containerForm.getElement().append(this.elemFieldste.getElement(), this.btnLogin, this.btnInfo);
-        this.container.getElement().append(this.containerForm.getElement());
-       return this.container.getElement();
+      this.elemFieldste.getElement().append(this.elemLegend.getElement(), this.containerForEnterName, this.containerForEnterPassword);
+      this.containerForm.getElement().append(this.elemFieldste.getElement(), this.btnLogin, this.btnInfo);
+      this.container.getElement().append(this.containerForm.getElement());
+      this.formInputHandler = new FormInputHandler(
+        this.containerForEnterName,
+        this.containerForEnterPassword,
+        this.btnLogin
+      );
+  
+      return this.container.getElement();
     }
 }
 

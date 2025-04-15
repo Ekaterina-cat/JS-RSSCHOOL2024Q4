@@ -2,8 +2,9 @@ import CreateFormLogin from "../pages/loginPage";
 
 class App {
     container = new CreateFormLogin();
-    start() {
-        document.body.append(this.container.render())
+    async start() {
+        const renderedElement = await this.container.render();
+        document.body.append(renderedElement);
     }
   }
   export default App;

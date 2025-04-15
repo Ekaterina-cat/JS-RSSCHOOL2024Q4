@@ -1,9 +1,11 @@
 import CreateHTMLElement from "../../core/createHTMLElements";
 
 class CreateButtonForLogin {
-    buttonlogic = new CreateHTMLElement('button', { class: 'btn btn_login', disabled: String(true) }, 'LOG IN TO THE APP');
+    buttonlogic = new CreateHTMLElement('button', { class: 'btn btn_login', disabled: 'true' }, 'LOG IN TO THE APP');
+    button = this.buttonlogic.getElement() as HTMLButtonElement;
 
     constructor() {
+        this.button.disabled = true;
         this.buttonlogic.getElement().classList.add('disabled');
     }
     

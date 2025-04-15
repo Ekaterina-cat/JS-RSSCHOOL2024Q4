@@ -39,6 +39,9 @@
     background-clip: text;
     -webkit-text-fill-color: transparent;
 }
+.input_for_password.disabled-input {
+    cursor: not-allowed;
+}
 .btn {
     width: 70%;
     height: 3rem;
