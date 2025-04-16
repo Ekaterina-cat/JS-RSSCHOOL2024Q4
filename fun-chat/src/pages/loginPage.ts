@@ -38,7 +38,6 @@ class CreateFormLogin {
       this.containerForEnterPassword,
       this.btnLogin
     );
-
     return this.container.getElement();
   }
 }

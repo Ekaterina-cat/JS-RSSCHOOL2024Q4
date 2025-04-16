@@ -9,7 +9,11 @@ class CreateHeaderChat {
   titleChat = new CreateHTMLElement('label', { class: 'header_chat_title' }, 'FUN CHAT');
   btnInfoChat = new CreateButtonInfo().render();
   btnExit = new CreateButtonExit().render();
-  constructor() {}
+
+  constructor(getUserName: string) {
+    this.username = new CreateHTMLElement('label', { class: 'header_chat_username' }, `USER: ${getUserName}`);
+  }
+
   render(): HTMLElement {
     this.contentHeaderChat.getElement().append(this.username.getElement(), this.titleChat.getElement());
     this.containerHeaderChat.getElement().append(this.contentHeaderChat.getElement(), this.btnInfoChat, this.btnExit);

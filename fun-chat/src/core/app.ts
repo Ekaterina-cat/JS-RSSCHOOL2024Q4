@@ -1,10 +1,9 @@
-import CreateFormLogin from '../pages/loginPage';
+import Routes from './routes';
 
 class App {
-  container = new CreateFormLogin();
-  async start() {
-    const renderedElement = await this.container.render();
-    document.body.append(renderedElement);
+  route = new Routes();
+  start() {
+    document.body.append(this.route.container!);
   }
 }
 export default App;

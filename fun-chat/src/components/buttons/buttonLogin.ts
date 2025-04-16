@@ -7,6 +7,9 @@ class CreateButtonForLogin {
   constructor() {
     this.button.disabled = true;
     this.buttonlogic.getElement().classList.add('disabled');
+    this.buttonlogic.getElement().addEventListener('click', () => {
+      window.location.hash = 'chatpage';
+    });
   }
 
   render(): HTMLElement {
