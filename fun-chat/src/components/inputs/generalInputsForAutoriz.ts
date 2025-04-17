@@ -24,13 +24,6 @@ class CreateInputForAutoriz {
     });
   }
 
-  getValue(): Promise<string> {
-    return new Promise((resolve) => {
-      const value = this.inputElem.value.trim();
-      resolve(value);
-    });
-  }
-
   render(): HTMLElement {
     this.blockEnterName.getElement().append(this.nameLabel.getElement(), this.input.getElement());
     return this.blockEnterName.getElement();

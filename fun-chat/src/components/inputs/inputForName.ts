@@ -16,11 +16,6 @@ class CreateInputForName extends CreateInputForAutoriz {
     });
     this.addFocusEventListener(this.infoText.getElement());
   }
-
-  async getValue() {
-    const value = await super.getValue();
-    return value;
-  }
 }
 
 export default CreateInputForName;

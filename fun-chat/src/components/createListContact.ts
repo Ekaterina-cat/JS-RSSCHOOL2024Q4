@@ -3,7 +3,7 @@ import CreateHTMLElement from '../core/createHTMLElements';
 class CreateListContacts {
   listContacts = new CreateHTMLElement('ul', { class: 'list_contacts' });
 
-  constructor() {}
+    constructor() {}
   
   render(): HTMLElement {
     return this.listContacts.getElement();
