@@ -35,24 +35,10 @@
     background-clip: text;
     -webkit-text-fill-color: transparent;
 }
-.btn {
-    width: 7rem;
-    height: 2.5rem;
-    border: none;
-    border-radius: 0.8rem;
-    text-decoration: none;
-    color: #2C2C2C;
-    font-weight: bold;
-    font-family: var(--font);
-    background: var(--color-gradient);
-    box-shadow: 0 5px 0 #FF00FF;
-    cursor: pointer;
-    transition: all 0.3s ease;
-}
-.btn:hover {
-    transform: translateY(5px);
-    box-shadow: none;
-    background: var(--color-gradient-inversion);
+.btn_exit,
+.btn-info_chat {
+    width: 8rem;
+    height: 2rem;
 }
 .content_chat {
     display: flex;
@@ -69,6 +55,39 @@
     display: flex;
     flex-direction: column;
     align-items: center;
+}
+.container_message {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+.container-message_header {
+    border-bottom: 1px solid;
+    height: 10%;
+    margin: 1%;
+}
+.container-message_info {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.container-message_info_text {
+    text-align: center;
+}
+.container-message_submit {
+    margin: 1%;
+    display: flex;
+    justify-content: space-around;
+    gap: .5rem;
+    border-top: 1px solid;
+    padding: 2% .5% 0;
+}
+.dialog-input-field {
+    width: 70%;
+}
+.btn-send {
+    width: 5rem;
+    height: 2rem;
 }
 .name_developer {
     text-decoration: none;

@@ -4,12 +4,12 @@ import CreateInputForAutoriz from './generalInputsForAutoriz';
 class CreateInputForPassword extends CreateInputForAutoriz {
   infoText = new CreateHTMLElement(
     'div',
-    { class: 'text-hint', type: 'password', name: 'password' },
+    { class: 'text-hint' },
     'Latin letters and number. More than 4 characters'
   );
 
   constructor() {
-    super('input_for_password', 'Password', 'Enter the password');
+    super('input_for_password', 'Password', 'Enter the password', 'password');
     (this.inputElem as HTMLInputElement).disabled = true;
     this.inputElem.classList.add('disabled-input');
     this.initializeInput();

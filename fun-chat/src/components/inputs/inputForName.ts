@@ -5,7 +5,7 @@ class CreateInputForName extends CreateInputForAutoriz {
   infoText = new CreateHTMLElement('div', { class: 'text-hint' }, 'Only latin letters. More than 4 characters');
 
   constructor() {
-    super('input_for_name', 'Name', 'Enter a name');
+    super('input_for_name', 'Name', 'Enter a name', 'text');
     this.initializeInput();
   }
 

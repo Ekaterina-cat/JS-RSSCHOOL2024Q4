@@ -2,10 +2,11 @@ import CreateHTMLElement from '../../core/createHTMLElements';
 import CreateModalWindow from '../createModalWindow';
 
 class CreateButtonInfo {
-  buttonlogic = new CreateHTMLElement('button', { class: 'btn btn_info' }, 'INFORMATION');
+  buttonlogic: CreateHTMLElement;
   modalWin = new CreateModalWindow();
 
-  constructor() {
+  constructor(classBtn: string) {
+    this.buttonlogic = new CreateHTMLElement('button', { class: `btn ${classBtn}` }, 'INFORMATION');
     this.buttonlogic.getElement().addEventListener('click', () => {
       this.modalWin.render().style.display = 'block';
     });

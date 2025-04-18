@@ -7,7 +7,7 @@ class CreateHeaderChat {
   contentHeaderChat = new CreateHTMLElement('article', { class: 'header_chat_content' });
   username= new CreateHTMLElement('label', { class: 'header_chat_username' });
   titleChat = new CreateHTMLElement('label', { class: 'header_chat_title' }, 'FUN CHAT');
-  btnInfoChat = new CreateButtonInfo().render();
+  btnInfoChat = new CreateButtonInfo('btn-info_chat').render();
   btnExit = new CreateButtonExit().render();
 
   constructor() {}

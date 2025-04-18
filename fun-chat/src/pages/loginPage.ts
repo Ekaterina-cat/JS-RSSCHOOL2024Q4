@@ -16,7 +16,7 @@ class CreateFormLogin {
   containerForEnterName = new CreateInputForName().render();
   containerForEnterPassword = new CreateInputForPassword().render();
   btnLogin = new CreateButtonForLogin().render();
-  btnInfo = new CreateButtonInfo().render();
+  btnInfo = new CreateButtonInfo('btn-info_autoriz').render();
   modalWin = new CreateModalWindow().render();
 
   constructor() {

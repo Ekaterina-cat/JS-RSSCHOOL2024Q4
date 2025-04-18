@@ -43,8 +43,6 @@
     cursor: not-allowed;
 }
 .btn {
-    width: 70%;
-    height: 3rem;
     border: none;
     border-radius: 0.8rem;
     text-decoration: none;
@@ -73,4 +71,9 @@
     cursor: not-allowed;
     transition: none;
     transform: none;
+}
+.btn_login,
+.btn-info_autoriz {
+    width: 70%;
+    height: 3rem;
 }

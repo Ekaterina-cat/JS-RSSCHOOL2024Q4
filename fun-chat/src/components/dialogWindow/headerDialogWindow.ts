@@ -1,7 +1,7 @@
 import CreateHTMLElement from '../../core/createHTMLElements';
 
 class CreateHeaderDialogWindow {
-  container = new CreateHTMLElement('aticle');
+  container = new CreateHTMLElement('aticle', { class: 'container-message_header' });
 
   constructor() {}
   
