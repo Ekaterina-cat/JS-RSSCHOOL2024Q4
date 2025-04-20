@@ -29,6 +29,7 @@ class FormInputHandler {
             (this.btnLogin as HTMLButtonElement).disabled = false;
             this.btnLogin.addEventListener('click', async () => {
               await this.server.sendLoginRequest(this.codeId.generate(), inputName.value, inputPassword.value);
+              await this.server.getAllAuthenticatedUsers();
             });
           }
         });

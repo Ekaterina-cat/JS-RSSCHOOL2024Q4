@@ -18,3 +18,10 @@ export async function fetchRoutes(): Promise<Route[]> {
     },
   ];
 }
+
+export interface UserResponse {
+  type: string;
+  payload: {
+    users: string[];
+  };
+}
