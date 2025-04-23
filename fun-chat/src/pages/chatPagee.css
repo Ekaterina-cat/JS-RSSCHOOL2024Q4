@@ -80,9 +80,15 @@
     justify-content: space-between;
 }
 .container-message_header {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
     border-bottom: 1px solid;
     height: 10%;
     margin: 1%;
+}
+.container-message_header-status {
+    color: red;
 }
 .container-message_info {
     display: flex;

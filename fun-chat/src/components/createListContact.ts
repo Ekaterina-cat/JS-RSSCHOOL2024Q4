@@ -12,6 +12,13 @@ class CreateListContacts {
         listItem.getElement().classList.add('item_inactive');
         listItem.getElement().textContent = `${contact.login}`; 
         this.listContacts.getElement().append(listItem.getElement());
+        listItem.getElement().addEventListener('click', () => {
+          const clickedText = listItem.getElement().textContent;
+          eventEmmiter.emit('CLEAR_INPUT_AND_DISABLE_BTN');
+          eventEmmiter.emit('SELECT_USER', clickedText);
+          eventEmmiter.emit('STATUS_USER', 'offline');
+          eventEmmiter.emit('REMOVE_DISABLED_BTN');
+        });
       });
     });
   }

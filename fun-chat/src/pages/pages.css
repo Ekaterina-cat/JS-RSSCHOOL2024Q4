@@ -58,7 +58,8 @@
     box-shadow: none;
     background: var(--color-gradient-inversion);
 }
-.btn_login.disabled {
+.btn_login.disabled,
+.btn-send.disabled {
     color: rgba(44, 44, 44, 0.7);
     font-weight: bold;
     background: linear-gradient(45deg, 

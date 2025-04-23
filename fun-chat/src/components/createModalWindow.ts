@@ -4,9 +4,7 @@ import './styleModalWin.css'
 class CreateModalWindow {
     modal = new CreateHTMLElement('dialog', { class: 'modal', style: 'display: none;' });
     modalContent = new CreateHTMLElement('div', { class: 'modal-content' });
-    modalText = new CreateHTMLElement('span', { class: 'modal-text' }, `For authorization:
-        1. The Name field must contain only Latin characters,
-        2. The Password field must contain Latin characters or numbers, or Latin characters and numbers0`);
+    modalText = new CreateHTMLElement('span', { class: 'modal-text' }, `The application was written by Katsiaryna Dounar as part of the JavaScript/Front-end course 2024Q4 RSScholl`);
     modalBtn = new CreateHTMLElement('button', { class: 'modal-btn' }, 'Go back');
     constructor() {
         this.modalBtn.getElement().addEventListener('click', () => {
