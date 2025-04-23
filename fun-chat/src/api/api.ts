@@ -1,9 +1,10 @@
+import { Response } from "../components/type";
 import { APP_EVENTS } from "../const/appEvents";
 import eventEmmiter from "../core/event";
 
 class Api {
   socket = new WebSocket('ws://localhost:4000');
-  onLogin(response: any) {
+  onLogin(response: Response<{ user: { login: string } }>) {
     console.log('Полученные данные с сервера:', response);
     if (response.payload.user.login) {
       eventEmmiter.emit(APP_EVENTS.USER_LOGIN, response.payload.user.login);
@@ -11,7 +12,7 @@ class Api {
       throw Error ('Invalid response from server');
     }
   }
-  onInactive(response: any) {
+  onInactive(response: Response<{ users: { login: string }[] }>) {
     console.log('Получить данные о неактивных:', response);
     if (response.payload.users) {
         eventEmmiter.emit(APP_EVENTS.USER_INACTIVE, response.payload.users);

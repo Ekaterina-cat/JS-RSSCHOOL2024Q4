@@ -6,8 +6,8 @@ class CreateListContacts {
   listContacts = new CreateHTMLElement('ul', { class: 'list_contacts' });
 
   constructor() {
-    eventEmmiter.on(APP_EVENTS.USER_INACTIVE, (allContacts: any) => {
-      allContacts.forEach((contact: any) => {
+    eventEmmiter.on(APP_EVENTS.USER_INACTIVE, (allContacts: { login: string }[]) => {
+      allContacts.forEach((contact: { login: string }) => {
         const listItem = new CreateHTMLElement('li', { class: 'list_contacts-item' });
         listItem.getElement().classList.add('item_inactive');
         listItem.getElement().textContent = `${contact.login}`; 

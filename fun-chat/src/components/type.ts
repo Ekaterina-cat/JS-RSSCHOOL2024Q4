@@ -19,9 +19,7 @@ export async function fetchRoutes(): Promise<Route[]> {
   ];
 }
 
-export interface UserResponse {
+export type Response<T> = {
   type: string;
-  payload: {
-    users: string[];
-  };
-}
+  payload: T;
+};
