@@ -26,7 +26,7 @@ class FormInputHandler {
             (this.btnLogin as HTMLButtonElement).disabled = false;
             this.btnLogin.addEventListener('click', async () => {
               await API_SOCKET.sendLoginRequest(uuID(), inputName.value, inputPassword.value);
-              await API_SOCKET.getAllAuthenticatedUsers();
+              await API_SOCKET.getAllAuthenticatedUsers(uuID());
             });
           }
         });

@@ -5,20 +5,31 @@ class Api {
   socket = new WebSocket('ws://localhost:4000');
   onLogin(response: any) {
     console.log('Полученные данные с сервера:', response);
-            if (response.payload && response.payload.user && response.payload.user.login) {
-              eventEmmiter.emit(APP_EVENTS.USER_LOGIN, response.payload.user.login);
-            } else {
-              throw Error ('Invalid response from server');
-            }
+    if (response.payload.user.login) {
+      eventEmmiter.emit(APP_EVENTS.USER_LOGIN, response.payload.user.login);
+    } else {
+      throw Error ('Invalid response from server');
+    }
+  }
+  onInactive(response: any) {
+    console.log('Получить данные о неактивных:', response);
+    if (response.payload.users) {
+        eventEmmiter.emit(APP_EVENTS.USER_INACTIVE, response.payload.users);
+    } else {
+      throw Error ('Invalid response from server');
+    }
   }
   constructor() {
     this.connect();
     this.socket.onmessage = (event) => {
       const response = JSON.parse(event.data);
       switch (response.type) {
-        case 'USER_LOGIN': {
+        case 'USER_LOGIN': 
             this.onLogin(response);
-        }
+            break;
+        case 'USER_INACTIVE': 
+          this.onInactive(response);
+          break;
       }
     };
   }
@@ -35,9 +46,9 @@ class Api {
     };
     this.socket.send(JSON.stringify(request));
   }
-  async getAllAuthenticatedUsers(): Promise<void> {
+  async getAllAuthenticatedUsers(codeID: string) {
     const request = {
-      id: "123",
+      id: codeID,
       type: "USER_INACTIVE",
       payload: null,
     };

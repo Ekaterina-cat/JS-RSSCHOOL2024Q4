@@ -1,5 +1,5 @@
 import CreateHTMLElement from '../core/createHTMLElements';
-import CreateListContacts from './createListContact';
+import listAllContacts from './createListContact';
 import CreateContentDialogWindow from './dialogWindow/contentDialogWindow';
 import CreateHeaderDialogWindow from './dialogWindow/headerDialogWindow';
 import CreateFormSubmitDialogWindow from './dialogWindow/submitDialogWindow';
@@ -9,7 +9,6 @@ class CreateContentChat {
   containerContacts = new CreateHTMLElement('aside', { class: 'container_contact' });
   containerMessage = new CreateHTMLElement('article', { class: 'container_message' });
   inputSearch = new CreateHTMLElement('input', { class: 'input_search', placeholder: 'Search...' });
-  listContacts = new CreateListContacts().render();
   headerContainerMessage = new CreateHeaderDialogWindow().render();
   contentContainerMessage = new CreateContentDialogWindow().render();
   formSubmitMessage = new CreateFormSubmitDialogWindow().render();
@@ -17,7 +16,7 @@ class CreateContentChat {
   constructor() {}
   
   render(): HTMLElement {
-    this.containerContacts.getElement().append(this.inputSearch.getElement(), this.listContacts);
+    this.containerContacts.getElement().append(this.inputSearch.getElement(), listAllContacts.render());
     this.containerMessage
       .getElement()
       .append(this.headerContainerMessage, this.contentContainerMessage, this.formSubmitMessage);

@@ -1,3 +1,4 @@
 export enum APP_EVENTS {
     USER_LOGIN = 'USER_LOGIN',
+    USER_INACTIVE = 'USER_INACTIVE'
 }
