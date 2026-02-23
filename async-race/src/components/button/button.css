@@ -1,0 +1,38 @@
+.btns-paths,
+.btns-actions,
+.btn-nav {
+    display: flex;
+    gap: 2rem;
+}
+.btn-path,
+.btn-action,
+.btn-nav,
+.btn-select,
+.btn-remove {
+    background-color: #2E8B57;
+    border: 0.125rem solid #3CB371;
+    color: white;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+    font-size: 1rem;
+    margin: 0.25rem 0.125rem;
+    cursor: pointer;
+    border-radius: 0.75rem;
+    box-shadow: 0 0.25rem #205F3E;
+    transition: box-shadow 0.2s, transform 0.2s;
+    font-weight: bold;
+}
+.btn-path,
+.btn-action,
+.btn-nav {
+    padding: 0.9375rem 2rem;
+}
+.btn-path:hover,
+.btn-action:hover,
+.btn-nav:hover,
+.btn-select:hover,
+.btn-remove:hover {
+    box-shadow: 0 0.125rem #205F3E;
+    transform: translateY(0.125rem);
+}

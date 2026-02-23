@@ -1,0 +1,60 @@
+.action-for-cars {
+    display: flex;
+    gap: 1rem;
+}
+.title-cars,
+.btn-create,
+.btn-update,
+.btn-start,
+.btn-stop {
+    border: 1px solid #2E8B57;
+    border-radius: 3px;
+    padding: 8px;
+    font-size: 14px;
+    background-color: #FFFFFF;
+    transition: border-color 0.3s, color 0.3s;
+}
+.title-cars {
+    color: black;
+}
+.btn-create,
+.btn-update,
+.btn-start,
+.btn-stop {
+    color: #2E8B57;
+    transition: .7s;
+}
+.btn-create:hover,
+.btn-update:hover,
+.btn-start:hover,
+.btn-stop:hover {
+    cursor: pointer;
+    background-color: #2E8B57;
+    color: white;
+}
+.title-cars:focus {
+    border-color: #3CB371;
+    outline: none;
+}
+.btn-create:active,
+.btn-update:active,
+.btn-start:active,
+.btn-stop:active {
+    background-color: #F0F8F5;
+}
+.input-color {
+    width: 5rem;
+    height: 3rem;
+    padding: 0.125rem;
+    border: 0.125rem solid #2E8B57;
+    border-radius: 5px;
+    cursor: pointer;
+    background-color: #FFFFFF;
+    appearance: none;
+    -webkit-appearance: none;
+}
+
+.input-color::-webkit-color-swatch {
+    border: 0;
+    border-radius: 0.2rem;
+}
