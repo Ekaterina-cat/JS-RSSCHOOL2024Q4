@@ -1,0 +1,80 @@
+.container_form {
+    margin: 10rem auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    width: 40vw;
+    padding: 1rem;
+    border: 2px solid var(--color-frame);
+}
+.input {
+    width: 100%;
+}
+.text_legend{
+    font-size: 2rem;
+    font-weight: bold;
+    font-family: var(--font);
+    background: var(--color-gradient);
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+.fields-group {
+    width: 100%;
+    border: 2px solid var(--color-frame);
+}
+.fields-group .block_enter:first-of-type {
+    margin-bottom: 1rem;
+}
+.block_enter {
+    width: 100%;
+    display: flex;
+}
+.name_label {
+    width: 10rem;
+    font-size: 1.5rem;
+    font-weight: bold;
+    font-family: var(--font);
+    background: var(--color-gradient-inversion);
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+.input_for_password.disabled-input {
+    cursor: not-allowed;
+}
+.btn {
+    border: none;
+    border-radius: 0.8rem;
+    text-decoration: none;
+    color: #2C2C2C;
+    font-weight: bold;
+    background: var(--color-gradient);
+    box-shadow: 0 5px 0 var(--color-frame);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+.btn:hover {
+    transform: translateY(5px);
+    box-shadow: none;
+    background: var(--color-gradient-inversion);
+}
+.btn_login.disabled,
+.btn-send.disabled {
+    color: rgba(44, 44, 44, 0.7);
+    font-weight: bold;
+    background: linear-gradient(45deg, 
+        rgba(255, 0, 255, 0.5),
+        rgba(255, 0, 0, 0.5),
+        rgba(255, 255, 0, 0.5),
+        rgba(0, 255, 255, 0.5),
+        rgba(0, 0, 255, 0.5));
+    box-shadow: none;
+    cursor: not-allowed;
+    transition: none;
+    transform: none;
+}
+.btn_login,
+.btn-info_autoriz {
+    width: 70%;
+    height: 3rem;
+}
